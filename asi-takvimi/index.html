@@ -950,15 +950,15 @@ footer{padding:80px var(--gut) 22px}
     var out=[],skip=[],dn=function(k){return S.done[k]===true};
     var nat=function(m){return addM(B,m)};
     function put(v,dose,natural,min,note,kind){
-      var date=mx(T,natural||T,min);out.push({date:date,v:v,dose:dose,kind:kind||((natural&&natural>=T)?'takvim':'gec'),note:note||''});return date;
+      var date=mx(T,natural||T,min);out.push({date:date,v:v,dose:dose,kind:kind||(A>=216||(natural&&natural!==T&&natural>=T)?'takvim':'gec'),note:note||''});return date;
     }
 
     if(A>=216){ /* erişkin: Bakanlık kartının erişkin yüzü + GBP Genelgesi Td kuralı */
       var ad=S.adult,last;
-      if(!ad.td3){last=put('Td','1. doz',T);last=put('Td','2. doz',T,addM(last,1));put('Td','3. doz',T,addM(last,6),'Sonra 10 yılda bir Td')}
-      else if(!ad.td10) put('Td','Rapel',T,null,'Sonra 10 yılda bir Td');
-      else skip.push('Td: son 10 yıl içinde yapılmış; 10 yılda bir tekrarlanır.');
-      if(S.cond.geb) put('Tdab','Gebelikte','',null,'Uygulama haftasını hekiminiz belirler','takvim');
+      var gb=S.cond.geb,gn='Gebelikte; uygulama haftasını hekiminiz belirler';
+      if(!ad.td3){last=put(gb?'Tdab':'Td','1. doz',T,null,gb?gn+' (Td serisinin 1. dozu yerine)':'');last=put('Td','2. doz',T,addM(last,1));put('Td','3. doz',T,addM(last,6),'Sonra 10 yılda bir Td')}
+      else if(!ad.td10) put(gb?'Tdab':'Td','Rapel',T,null,gb?gn:'Sonra 10 yılda bir Td');
+      else{skip.push('Td: son 10 yıl içinde yapılmış; 10 yılda bir tekrarlanır.');if(gb)put('Tdab','Gebelikte',T,null,gn)}
       var r65=A>=780;
       if((r65||S.cond.kro)&&!ad.pnk) put('Pnömokok','',T,null,r65?'65 yaş ve üzeri':'Risk grubu: uygun aşıyı hekiminiz seçer');
       if(S.cond.kro){['Hepatit B','Hepatit A','Meningokok','Suçiçeği','KKK'].forEach(function(v){put(v,'',T,null,'Risk grubundaki erişkinlere önerilir; gerekliliğini hekiminiz değerlendirir','hekim')})}
@@ -967,8 +967,8 @@ footer{padding:80px var(--gut) 22px}
       /* --- Difteri-boğmaca-tetanos-polio-Hib omurgası --- */
       var dk=['dtp1','dtp2','dtp3','dtp4','dtp5'],dm=[2,4,6,18,48],last=null,D=0;
       dk.forEach(function(k,i){if(dn(k)){D++;last=nat(dm[i])}});
-      var prod=function(d){var a=ageM(B,d);return a<60?'DaBT-İPA-Hib-HepB':(a<156?'DaBT-İPA':'Tdab (ya da Td)')};
-      var dose=function(min,label,natural,note){var date=mx(T,natural||T,min);out.push({date:date,v:prod(date),dose:label,kind:(natural&&natural>=T)?'takvim':'gec',note:note||''});last=date;return date};
+      var prod=function(d,l){var a=ageM(B,d);if(/48/.test(l))return a<156?'DaBT-İPA':'Tdab (ya da Td)';return a<60?'DaBT-İPA-Hib-HepB':(a<156?'DaBT-İPA':'Tdab (ya da Td)')};
+      var dose=function(min,label,natural,note){var date=mx(T,natural||T,min);out.push({date:date,v:prod(date,label),dose:label,kind:(natural&&natural>=T)?'takvim':'gec',note:note||''});last=date;return date};
       if(A<156){
         if(A<12){
           var gaps=[null,{d:28},{d:28},{m:6},{m:6}],lb=['I','II','III','Rapel (18. ay)','Rapel (48. ay)'];
@@ -993,7 +993,7 @@ footer{padding:80px var(--gut) 22px}
 
       /* --- Hepatit B --- */
       var hb=(dn('hepb0')?1:0)+(old?(dn('hepb1')?1:0)+(dn('hepb2')?1:0):['dtp1','dtp2','dtp3','dtp4'].filter(dn).length);
-      if(!dn('hepb0')&&days<=3){put('Hep-B','Doğum dozu',B,null,'İlk 72 saat içinde (tercihen ilk 24 saat)');hb++}
+      if(!dn('hepb0')&&days<=3){put('Hep-B','Doğum dozu',B,null,'İlk 72 saat içinde (tercihen ilk 24 saat)','takvim');hb++}
       var hb6=out.filter(function(x){return x.v==='DaBT-İPA-Hib-HepB'}).length;
       if(hb+hb6<3&&days>3){
         var nh=3-hb-hb6,f=null,lh=null;
@@ -1049,7 +1049,7 @@ footer{padding:80px var(--gut) 22px}
       if(!o.ok)return;var st=S.oz[o.k];
       if(st==='yapildi'){skip.push(o.n+': yapılmış olarak işaretlendi.');return}
       if(st!=='ekle')return;
-      o.plan().forEach(function(x){out.push({date:x[0],v:o.n,dose:x[1],kind:'ozel',note:'Bakanlık takviminde yok'})});
+      var kart=o.k==='grip'&&A>=216&&(S.cond.geb||S.cond.kro||A>=780);o.plan().forEach(function(x){out.push({date:x[0],v:o.n,dose:x[1],kind:kart?'takvim':'ozel',note:kart?'Bakanlık kartında: '+(S.cond.geb?'gebeler':(A>=780?'65 yaş ve üzeri':'risk grubu')):'Bakanlık takviminde yok'})});
     });
 
     /* --- engel durumları --- */
@@ -1073,7 +1073,7 @@ footer{padding:80px var(--gut) 22px}
     var ac=activeConds(),h='';
     h+='<h3>Aşı planı</h3><p class="lead">'+esc(ageTxt(S.dob,TODAY))+' · '+(S.sex==='k'?'Kız / kadın':'Erkek')+' · Hazırlanma: '+fmt.format(TODAY)+'</p>';
     h+='<div class="p-head"><div><b>'+n('gec')+'</b><span>Gecikmiş doz</span></div><div><b>'+n('takvim')+'</b><span>Takvimdeki doz</span></div><div><b>'+n('ozel')+'</b><span>Özel aşı dozu</span></div><div><b>'+keys.length+'</b><span>Aşı günü</span></div></div>';
-    if(ac.length) h+='<div class="alert"><b>Hekime başvurun.</b> Seçtiğiniz durumlar nedeniyle “hekim kararı” yazan aşıları aile hekiminiz değerlendirmeden yaptırmayın.</div>';
+    if(ac.length) h+='<div class="alert"><b>Hekime başvurun.</b> '+(o.some(function(x){return x.hk})?'Seçtiğiniz durumlar nedeniyle “hekim kararı” yazan aşıları aile hekiminiz değerlendirmeden yaptırmayın.':'Seçtiğiniz durum için aşılardan önce aile hekiminizle görüşün.')+'</div>';
     if(n('gec')) h+='<div class="alert" style="background:var(--sun);color:var(--ink)"><b style="color:var(--ink)">Gecikmiş aşılar ilk fırsatta yapılır.</b> Aradan uzun süre geçse de aşılamaya kalınan yerden devam edilir; tarihler en kısa aralıklara göre hesaplandı.</div>';
     if(!keys.length) h+='<p class="lead">Planlanacak aşı kalmadı.</p>';
     h+='<ol class="visits">'+keys.map(function(k,i){

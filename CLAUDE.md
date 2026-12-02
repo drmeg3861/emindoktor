@@ -20,7 +20,7 @@ Cloudflare Pages GitHub uygulaması yalnızca bu depoya yetkili.
 - `index.html` — ana sayfa (Klinik araçlar, Tıbbi hipnoz eğitimi, Sosyal medya)
 - `ahurapor/index.html` — AHU Rapor uygulaması (tek dosya HTML + JS)
 - `ahurapor/skrs.json` — ticari preparatlar, değişiklik listesi, Medula verisi
-- `asi-takvimi/index.html` — Sağlık Bakanlığı Ulusal Çocukluk Dönemi Aşılama Takvimi (2026 kartı, 1 Eylül 2026 güncellemesi; v3 görünüm). Kaynak: dosyaism.saglik.gov.tr …/ek2026-ulusal-cocukluk-donemi-asilama-takvimipdf.pdf. Bakanlık kartı değişince tablo + "yaşa göre" listesi + öne çıkanlar elle güncellenir.
+- `asi-takvimi/index.html` — Sağlık Bakanlığı Ulusal Çocukluk Dönemi Aşılama Takvimi (2026 kartı, 1 Eylül 2026 güncellemesi; v3 görünüm). Kaynak: dosyaism.saglik.gov.tr …/ek2026-ulusal-cocukluk-donemi-asilama-takvimipdf.pdf. Bakanlık kartı değişince tablo + "yaşa göre" listesi + öne çıkanlar elle güncellenir. Sayfadaki 4 adımlı "Kişisel aşı planı" (ön kontrol → geçmiş aşılar → özel aşılar → plan) GBP Genelgesi 2008/14 ve SPD 2026 sayfalarına dayanır; kurallar sayfadaki tek `<script>` içinde (build()).
 - `tools/` — SKRS/enteral veri üretim betikleri (Python)
 
 ## AHU Rapor — kurallar

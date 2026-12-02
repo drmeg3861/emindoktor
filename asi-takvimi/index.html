@@ -104,7 +104,7 @@ table.tk{width:100%;min-width:980px;border-collapse:collapse;table-layout:fixed}
 .tk th,.tk td{border-bottom:1px solid var(--line);padding:0;text-align:center;vertical-align:middle}
 .tk thead th{padding:22px 4px 16px;border-bottom:1px solid var(--ink);font-weight:400}
 .tk thead th b{display:block;font:400 34px/1 var(--serif)}
-.tk thead th b.w{font-size:24px;text-transform:uppercase;padding-top:6px}
+.tk thead th b.w{font-size:20px;text-transform:uppercase;padding-top:6px}
 .tk thead th small{display:block;margin-top:6px;font:500 11px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 .tk th.vx{width:250px;text-align:left;padding:16px 16px 16px 0}
 .tk thead th.vx{font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);vertical-align:bottom}
@@ -267,7 +267,7 @@ footer{padding:80px var(--gut) 22px}
   .sec h2{font-size:15px}
   #takvim>header{display:none}
   .legend{padding:4px 0;border:0;gap:6px 16px}
-  .legend span{font-size:8.5px}
+  .legend span{font-size:8.5px;white-space:nowrap}
   .legend i{width:16px;height:10px}
   .tw{padding:0;overflow:visible}
   table.tk{min-width:0}
@@ -279,14 +279,16 @@ footer{padding:80px var(--gut) 22px}
   .tk tbody th.vx{padding:4px 8px 4px 0}
   .tk tbody th.vx b{font-size:11px}
   .tk tbody th.vx small{font-size:8px;margin-top:1px}
-  .tk td{height:30px;padding:3px 2px}
+  .tk td{height:28px;padding:3px 2px}
   .ds{height:22px;font-size:8.5px}
   .ds.p{font-size:13px}
   .ds.n::after{font-size:6.5px;top:-6px;padding:1px 3px}
   .tnote{padding:4px 0 0;font-size:8.5px}
   #eriskin{break-before:avoid}
   .adult{margin:0;gap:0}
-  .adult article{min-height:0;padding:6px 8px;gap:4px}
+  .adult article{min-height:0;padding:6px 8px;display:block}
+  .adult article>.k{display:none}
+  .adult h3{margin-bottom:3px}
   .adult h3{font-size:12px}
   .adult li{font-size:9px;padding:2px 0}
   .adult li small{display:none}
@@ -294,7 +296,8 @@ footer{padding:80px var(--gut) 22px}
   .src{margin:6px 0 0;display:block;background:none}
   .src>div{padding:0}
   .src>div:first-child{display:none}
-  .src li{padding:1px 0;font-size:8px;grid-template-columns:18px 1fr;border:0}
+  .src ol{display:flex;flex-wrap:wrap;gap:2px 18px}
+  .src li{padding:1px 0;font-size:8px;grid-template-columns:18px auto;border:0}
   .src li::before{font-size:8px}
   .src li small{display:none}
   .src .warn{margin:4px 0 0;padding:4px 8px;font-size:8.5px}
@@ -318,7 +321,7 @@ footer{padding:80px var(--gut) 22px}
     <div class="i-ft">
       <div><span class="k">Ne?</span><p>Ulusal Çocukluk Dönemi Aşılama Takvimi, Bakanlığın güncel kartından aynen aktarıldı.</p></div>
       <div><span class="k">Bakanlık güncellemesi</span><p>1 Eylül 2026 itibarıyla geçerli kart.</p></div>
-      <div><span class="k">Sitede son kontrol</span><p>2 Aralık 2026 · asi.saglik.gov.tr</p></div>
+      <div><span class="k">Sitede son kontrol</span><p>2 Aralık 2026 · Bakanlık aşı kartı (PDF)</p></div>
     </div>
   </section>
 

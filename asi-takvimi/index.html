@@ -739,7 +739,10 @@ footer{padding:80px var(--gut) 22px}
   function mx(){var a=[].slice.call(arguments).filter(Boolean).map(Number);return new Date(Math.max.apply(null,a))}
   function ageM(b,t){var m=(t.getFullYear()-b.getFullYear())*12+(t.getMonth()-b.getMonth());if(t.getDate()<b.getDate()&&t.getDate()!==new Date(t.getFullYear(),t.getMonth()+1,0).getDate())m--;return m} /* ay sonu: 31 Ağustos doğumlunun 6. ayı 28 Şubat'ta dolar */
   var fmt=new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',year:'numeric'});
-  function ageTxt(b,t){var m=ageM(b,t);if(m<1){var g=Math.round((t-b)/864e5);return g+' günlük'}if(m<24)return m+' aylık';var y=Math.floor(m/12),r=m%12;return y+' yaş'+(r?' '+r+' ay':'')}
+  function ageTxt(b,t){ /* ikili yaz: "3 ay 29 gün (95 gün)"; 2 yaştan sonra "4 yaş 2 ay (50 ay)" */
+    var m=ageM(b,t),g=Math.round((t-b)/864e5);if(m<1)return g+' günlük';
+    if(m<24){var k=Math.round((t-addM(b,m))/864e5);return m+' ay'+(k?' '+k+' gün':'')+' ('+g+' gün)'}
+    var y=Math.floor(m/12),r=m%12;return y+' yaş'+(r?' '+r+' ay':'')+' ('+m+' ay)'}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
   /* ---- ön kontrol durumları (GBP Genelgesi 2008/14, D bölümü) ---- */
@@ -899,9 +902,11 @@ footer{padding:80px var(--gut) 22px}
       if(A<8){
         var rotaOk=days<=104;
         L.push({k:'rota',n:'Rotavirüs',ok:rotaOk,
-          p:rotaOk?'Ağızdan damla. İlk doz en erken 6. haftada, en geç 14 hafta 6 günlükken; 8 aylıktan sonra yapılmaz.':'İlk doz en geç 14 hafta 6 günlükken yapılabilir; bu yaşta başlanamaz.',
-          s:'2 doz (Rotarix), en az 4 hafta ara',
-          plan:function(){var a=mx(TODAY,addD(S.dob,42)),b=addD(a,28);return [[a,'1. doz'],[b,'2. doz'+(b>addM(S.dob,8)?' (8. ay sınırını aşıyor, hekiminize sorun)':'')]]}});
+          p:rotaOk?'Ağızdan damla. 2. ay aşılarıyla başlanır (en erken 6. hafta, en geç 14 hafta 6 gün); Rotarix 24. haftaya kadar tamamlanır.':'İlk doz en geç 14 hafta 6 günlükken yapılabilir; bu yaşta başlanamaz.',
+          s:'2 doz (Rotarix): 2. ve 4. ay aşılarıyla, en az 4 hafta ara',
+          plan:function(){ /* SPD: 2. ayda rutin aşılarla başla; KÜB: en erken 6. hafta, ≥4 hafta ara, 24. haftada tamamla */
+            var a=mx(TODAY,addD(S.dob,42),addM(S.dob,2)),lim=addD(S.dob,168),b=mx(addD(a,28),addM(S.dob,4));if(b>lim)b=addD(a,28);
+            return [[a,'1. doz'],[b,'2. doz'+(b>lim?' (24. hafta sınırını aşıyor, hekiminize sorun)':'')]]}});
       }
       if(A>=2){
         L.push({k:'acwy',n:'Meningokok ACWY',ok:true,p:'Menenjit ve kan zehirlenmesi yapan A, C, W, Y gruplarına karşı. Doz sayısı başlama yaşına ve ürüne göre değişir.',

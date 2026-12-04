@@ -366,6 +366,8 @@ body.pp .vi li{grid-template-columns:14px minmax(0,1fr) auto}body.pp .wbox{font-
 .send small{display:block;margin-top:10px;font-size:12.5px;line-height:1.45;color:#c9d2d8}
 .send .lnk{display:block;margin-top:10px;word-break:break-all;font-size:12px;color:var(--sky)}
 .formbtn{margin:0 0 20px}
+.rdone{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:10px;background:#eaf6e1;color:var(--ink);font-size:14px;line-height:1.4}
+.rdone i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--grn,#7abe4a);color:#fff;font-style:normal;font-weight:700;font-size:13px}
 .ozm{margin:0 0 18px}.ozm .k{display:block;margin-bottom:8px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}.ozm .ozt{margin:0;flex-wrap:wrap}
 .ozm small{display:block;margin-top:8px;font-size:13px;line-height:1.45;color:var(--mute);max-width:680px}
 #form{display:none}
@@ -1150,10 +1152,13 @@ footer{padding:80px var(--gut) 22px}
     var hd=0;
     $('#wOz').innerHTML=L.length?L.map(function(o){
       var pre='';if(o.k==='rsv'){pre='<p class="oz-h">Aşı dışı korunma · RSV antikoru</p>';hd=1}else if(hd===1){pre='<p class="oz-h">Özel aşılar</p>';hd=2}
-      var st=S.oz[o.k]||(o.ok&&!o.cont?(o.def||'ekle'):'yok');S.oz[o.k]=st;
-      return pre+'<article class="'+(o.ok?'':'no')+'" data-o="'+o.k+'"><h4>'+esc(o.n)+'</h4>'+(o.sci?'<p><b>Bilimsel bilgi (prospektüs, kılavuz):</b> '+esc(o.sci)+'</p><p><b>Uygulama önerisi:</b> '+esc(o.uyg)+'</p>':'<p>'+esc(o.p)+'</p>')+'<p class="sch">'+esc(o.s)+'</p>'+wbox(o)+
+      var st=S.oz[o.k]||(o.ok&&!o.cont?(o.def||'ekle'):'yok');
+      var ro={rota:'rotq',rotq:'rota'}[o.k],rd=ro&&S.oz[ro]==='yapildi'; /* diğer rotavirüs aşısı yapıldıysa bu kart yeşil tikli, seçilemez */
+      if(rd)st='yok';S.oz[o.k]=st;
+      var rdn=rd?L.filter(function(x){return x.k===ro})[0]:null,rdb=rd?'<div class="rdone"><i aria-hidden="true">✓</i><span><b>Rota aşısı yapıldı ('+esc(rdn?rdn.n.replace(/^Rotavirüs \((.*)\)$/,'$1'):'diğer marka')+' ile).</b> Seri aynı aşıyla tamamlanır; bu aşı ayrıca yapılmaz.</span></div>':'';
+      return pre+'<article class="'+(o.ok||rd?'':'no')+'" data-o="'+o.k+'"><h4>'+esc(o.n)+'</h4>'+(o.sci?'<p><b>Bilimsel bilgi (prospektüs, kılavuz):</b> '+esc(o.sci)+'</p><p><b>Uygulama önerisi:</b> '+esc(o.uyg)+'</p>':'<p>'+esc(o.p)+'</p>')+'<p class="sch">'+esc(o.s)+'</p>'+wbox(o)+
         (o.sub===true?'<label class="sub"><input type="checkbox" id="wFlu2"'+(S.flu2?' checked':'')+'> Daha önce en az 2 doz grip aşısı oldu</label>':'')+(o.sub&&o.sub.id?'<label class="sub"><input type="checkbox" id="'+o.sub.id+'"'+(S[o.sub.key]?' checked':'')+'> '+esc(o.sub.txt)+'</label>':'')+
-        (o.ok?'<span class="seg">'+(o.cont?[['yapildi','Yapıldı'],['yok','İstemiyorum']]:[['ekle','Plana ekle'],['yapildi','Yapıldı'],['yok','İstemiyorum']]).map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(st===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>':'')+(st==='yapildi'&&o.dz&&o.dz(ageM(S.dob,TODAY)).length>1?ozRow(o):'')+'</article>';
+        (rd?rdb:o.ok?'<span class="seg">'+(o.cont?[['yapildi','Yapıldı'],['yok','İstemiyorum']]:[['ekle','Plana ekle'],['yapildi','Yapıldı'],['yok','İstemiyorum']]).map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(st===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>':'')+(st==='yapildi'&&o.dz&&o.dz(ageM(S.dob,TODAY)).length>1?ozRow(o):'')+'</article>';
     }).join(''):'<p class="lead">Bu yaş için önerilen özel aşı yok.</p>';
   }
   $('#wOz').addEventListener('click',function(e){

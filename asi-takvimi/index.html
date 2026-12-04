@@ -244,6 +244,7 @@ details.fc ul{margin:0;padding:0 0 16px 18px;font-size:15px;line-height:1.5}
 .dr .n small{display:block;font-weight:400;color:var(--mute);font-size:13.5px}
 .dr .seg button{padding:10px 12px;font-size:12px}
 .dr[data-s="y"] .n::before{content:"✓ ";color:var(--leaf)}
+.dr[data-s="u"] .n::before{content:"? ";color:var(--tqd)}
 .cnt{font:500 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
 /* özel aşılar */
 .oz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -276,6 +277,7 @@ body.pp .vi li{grid-template-columns:14px minmax(0,1fr) auto}body.pp .wbox{font-
 .p-head span{display:block;margin-top:6px;font:500 11.5px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .alert{background:var(--ink);color:var(--white);padding:18px 20px;margin-bottom:22px;font-size:15.5px;line-height:1.5}
 .alert b{color:var(--sun)}
+.alert.hat{background:var(--sky);color:var(--ink)}.alert.hat b,.alert.hat i{color:var(--ink);font-style:normal;font-weight:600}
 .visits{list-style:none;margin:0;padding:0}
 .visit{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
 .visit:first-child{border-top:1px solid var(--line)}
@@ -693,6 +695,7 @@ footer{padding:80px var(--gut) 22px}
           <span class="k">Topluca</span>
           <button type="button" class="ghost" data-all="y">Hepsi yapıldı</button>
           <button type="button" class="ghost" data-all="n">Hiçbiri yapılmadı</button>
+          <button type="button" class="ghost" data-all="u">Hiçbirini hatırlamıyorum</button>
           <span class="cnt" id="wCnt2"></span>
         </div>
         <div id="wHist"></div>
@@ -1006,17 +1009,20 @@ footer{padding:80px var(--gut) 22px}
     {k:'td3',t:'En az 3 doz tetanos-difteri aşısı oldum',s:'Çocuklukta tamamlanan aşılar da sayılır'},
     {k:'td10',t:'Son 10 yıl içinde Td aşısı oldum',s:''},
     {k:'grip',t:'Bu sezon grip aşısı oldum',s:''},
-    {k:'pnk',t:'Pnömokok aşısı oldum',s:''}
+    {k:'pnk',t:'Pnömokok aşısı oldum',s:''},
+    {k:'kkk',t:'Kızamık-kızamıkçık-kabakulak (KKK) aşısı oldum',s:'Kayıtlı en az 1 doz'},
+    {k:'vzv',t:'Suçiçeği geçirdim ya da 2 doz suçiçeği aşısı oldum',s:'Hekimin tanı koyduğu suçiçeği ya da zona da sayılır'},
+    {k:'hepb',t:'3 doz hepatit B aşısı oldum',s:''}
   ];
   function drawHist(){
     var A=ageM(S.dob,TODAY),h='';
     if(A>=216){
-      $('#wLead2').textContent='Erişkinlerde çocukluk dozları yerine bu soruları işaretleyin. İşaretlenmeyenler yapılmamış sayılır.';
+      $('#wLead2').textContent='Erişkinlerde çocukluk dozları yerine bu soruları aşı kartına ya da e-Nabız’daki aşı kayıtlarına bakarak işaretleyin. Bilmiyorsanız “Hatırlamıyorum” deyin; seçimi kaldırmak için aynı düğmeye tekrar basın. İşaretlenmeyen Td soruları yapılmamış sayılır.';
       h='<div class="hg"><div class="hg-h"><b>Erişkin</b></div>'+ADULT_Q.map(function(q){
         var s=S.adult[q.k];return row('a:'+q.k,q.t,q.s,s);
       }).join('')+'</div>';
     } else {
-      $('#wLead2').textContent='Bu yaşa kadar yapılması gereken aşıları aşı kartına bakarak işaretleyin: tek tek ya da yaş yaş topluca. İşaretlenmeyenler yapılmamış sayılır. Tarih girmezseniz dozun takvimdeki zamanında yapıldığı varsayılır; son aylarda yapılan dozların tarihini girin, sonraki dozun en erken günü buna göre hesaplanır.';
+      $('#wLead2').textContent='Bu yaşa kadar yapılması gereken aşıları aşı kartına ya da e-Nabız’daki aşı kayıtlarına bakarak işaretleyin: tek tek ya da yaş yaş topluca. Bilmiyorsanız “Hatırlamıyorum” deyin; seçimi kaldırmak için aynı düğmeye tekrar basın. İşaretlenmeyenler ve hatırlanmayanlar yapılmamış sayılır. Tarih girmezseniz dozun takvimdeki zamanında yapıldığı varsayılır; son aylarda yapılan dozların tarihini girin, sonraki dozun en erken günü buna göre hesaplanır.';
       var L=natList(S.dob).filter(function(x){return x.m<=A});
       GRP.forEach(function(g){
         var it=L.filter(function(x){return x.m===g[0]});if(!it.length)return;
@@ -1029,22 +1035,22 @@ footer{padding:80px var(--gut) 22px}
     $('#wHist').innerHTML=h;count2();
   }
   function row(k,n,sub,s,dt){
-    var st=s===true?'y':(s===false?'n':'');
-    return '<div class="dr" data-k="'+k+'" data-s="'+st+'"><span class="n">'+esc(n)+(sub?'<small>'+esc(sub)+'</small>':'')+(dt?'<label class="dt">Tarih (biliyorsanız) <input type="date" data-dk="'+k+'" value="'+esc(S.dd[k]||'')+'" min="'+ymd(S.dob)+'" max="'+ymd(TODAY)+'"></label>':'')+'</span><span class="seg"><button type="button" data-v="y" aria-pressed="'+(st==='y')+'">Yapıldı</button><button type="button" data-v="n" aria-pressed="'+(st==='n')+'">Yapılmadı</button></span></div>';
+    var st=s===true?'y':(s===false?'n':(s==='u'?'u':''));
+    return '<div class="dr" data-k="'+k+'" data-s="'+st+'"><span class="n">'+esc(n)+(sub?'<small>'+esc(sub)+'</small>':'')+(dt?'<label class="dt">Tarih (biliyorsanız) <input type="date" data-dk="'+k+'" value="'+esc(S.dd[k]||'')+'" min="'+ymd(S.dob)+'" max="'+ymd(TODAY)+'"></label>':'')+'</span><span class="seg"><button type="button" data-v="y" aria-pressed="'+(st==='y')+'">Yapıldı</button><button type="button" data-v="n" aria-pressed="'+(st==='n')+'">Yapılmadı</button><button type="button" data-v="u" aria-pressed="'+(st==='u')+'">Hatırlamıyorum</button></span></div>';
   }
   function setRow(r,v){
-    var k=r.dataset.k,val=v==='y';
-    if(k.indexOf('a:')===0)S.adult[k.slice(2)]=val;else S.done[k]=val;
+    var k=r.dataset.k,val=v==='y'?true:(v==='n'?false:'u'),o=k.indexOf('a:')===0?S.adult:S.done,kk=k.indexOf('a:')===0?k.slice(2):k;
+    if(!v)delete o[kk];else o[kk]=val; /* boş: seçim kaldırıldı */
     r.dataset.s=v;$$('button',r).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});
   }
   function count2(){
-    var r=$$('#wHist .dr'),y=r.filter(function(x){return x.dataset.s==='y'}).length;
-    $('#wCnt2').textContent=r.length?y+' / '+r.length+' yapıldı':'';
+    var r=$$('#wHist .dr'),y=r.filter(function(x){return x.dataset.s==='y'}).length,u=r.filter(function(x){return x.dataset.s==='u'}).length;
+    $('#wCnt2').textContent=r.length?y+' / '+r.length+' yapıldı'+(u?' · '+u+' hatırlanmıyor':''):'';
   }
   $('#wHist').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
     if(b.dataset.g!==undefined){$$('.dr',b.closest('.hg')).forEach(function(r){setRow(r,'y')})}
-    else{var r=b.closest('.dr');if(r)setRow(r,b.dataset.v)}
+    else{var r=b.closest('.dr');if(r)setRow(r,r.dataset.s===b.dataset.v?'':b.dataset.v)} /* seçili düğmeye tekrar basınca seçim kalkar */
     count2();
   });
   $('#wHist').addEventListener('change',function(e){var k=e.target.dataset.dk;if(!k)return;var v=e.target.value;if(v&&(v<ymd(S.dob)||v>ymd(TODAY))){e.target.value='';v=''}if(v)S.dd[k]=v;else delete S.dd[k]});
@@ -1194,13 +1200,23 @@ footer{padding:80px var(--gut) 22px}
     if(A>=216){ /* erişkin: Bakanlık kartının erişkin yüzü + GBP Genelgesi Td kuralı */
       var ad=S.adult,last;
       var gb=S.cond.geb,gn='Gebelikte; uygulama haftasını hekiminiz belirler';
-      if(!ad.td3){last=put(gb?'Tdab':'Td','1. doz',T,null,gb?gn+' (Td serisinin 1. dozu yerine)':'');last=put('Td','2. doz',T,addM(last,1));put('Td','3. doz',T,addM(last,6),'Sonra 10 yılda bir Td')}
-      else if(!ad.td10) put(gb?'Tdab':'Td','Rapel',T,null,gb?gn:'Sonra 10 yılda bir Td');
+      var hu='Hatırlanmıyor: kaydı olmayan doz yapılmamış sayılır (CDC/ACIP). ';
+      if(ad.td3!==true){last=put(gb?'Tdab':'Td','1. doz',T,null,(ad.td3==='u'?hu+'3 dozluk seri yapılır; dozlardan birinin Tdab olması önerilir. ':'')+(gb?gn+' (Td serisinin 1. dozu yerine)':''));last=put('Td','2. doz',T,addM(last,1));put('Td','3. doz',T,addM(last,6),'Sonra 10 yılda bir Td')}
+      else if(ad.td10!==true) put(gb?'Tdab':'Td','Rapel',T,null,(ad.td10==='u'?'Son doz hatırlanmıyor: rapel yapılır. ':'')+(gb?gn:'Sonra 10 yılda bir Td'));
       else{skip.push('Td: son 10 yıl içinde yapılmış; 10 yılda bir tekrarlanır.');if(gb)put('Tdab','Gebelikte',T,null,gn)}
       var r65=A>=780;
-      if((r65||S.cond.kro)&&!ad.pnk) put('Pnömokok','',T,null,r65?'65 yaş ve üzeri':'Risk grubu: uygun aşıyı hekiminiz seçer');
-      if(S.cond.kro){['Hepatit B','Hepatit A','Meningokok','Suçiçeği','KKK'].forEach(function(v){put(v,'',T,null,'Risk grubundaki erişkinlere önerilir; gerekliliğini hekiminiz değerlendirir','hekim')})}
-      if(ad.grip) skip.push('Grip: bu sezon yapılmış; her yıl tekrarlanır.');
+      if((r65||S.cond.kro)&&ad.pnk!==true) put('Pnömokok','',T,null,(ad.pnk==='u'?'Hatırlanmıyor: yapılmamış sayıldı. ':'')+(r65?'65 yaş ve üzeri':'Risk grubu: uygun aşıyı hekiminiz seçer'));
+      if(S.cond.kro){['Hepatit A','Meningokok'].forEach(function(v){put(v,'',T,null,'Risk grubundaki erişkinlere önerilir; gerekliliğini hekiminiz değerlendirir','hekim')})}
+      /* KKK, suçiçeği, hepatit B: kaydı yoksa (yapılmadı ya da hatırlanmıyor) ya da risk grubundaysa; CDC/ACIP erişkin takvimi */
+      var nogeb='Gebelikte yapılmaz (canlı aşı); doğumdan sonra yapılır. ';
+      [['kkk','KKK','Kayıt yoksa: 1 doz; sağlık çalışanı, öğrenci ve yurt dışı seyahatinde 4 hafta arayla 2 doz. İsterseniz önce kanda kızamık, kızamıkçık ve kabakulak IgG bakılabilir; fazladan doz zararsızdır (CDC/ACIP).',1],
+       ['vzv','Suçiçeği','Kayıt ya da hekimin tanı koyduğu suçiçeği/zona yoksa: 4–8 hafta arayla 2 doz. İsterseniz önce kanda suçiçeği IgG bakılabilir (CDC/ACIP).',1],
+       ['hepb','Hepatit B','Kayıt yoksa: 0, 1 ve 6. ayda 3 doz ya da önce HBsAg, anti-HBs ve anti-HBc testi; yarım kalmış seriye kalınan yerden devam edilir, baştan başlanmaz. ABD’de 19–59 yaş tüm erişkinlere önerilir (ACIP 2022); Bakanlık kartında risk grubundaki erişkinlere.',0]
+      ].forEach(function(q){var a=ad[q[0]];
+        if(a===true){skip.push(q[1]+': yapılmış ya da bağışık olarak işaretlendi.');return}
+        if(a!==false&&a!=='u'&&!S.cond.kro)return;
+        put(q[1],'',T,null,(a==='u'?'Hatırlanmıyor: yapılmamış sayıldı. ':(a===false?'':'Risk grubunda önerilir. '))+(q[3]&&gb?nogeb:'')+q[2],'hekim')});
+      if(ad.grip===true) skip.push('Grip: bu sezon yapılmış; her yıl tekrarlanır.');
     } else {
       /* --- Difteri-boğmaca-tetanos-polio-Hib omurgası --- */
       var dk=['dtp1','dtp2','dtp3','dtp4','dtp5'],dm=[2,4,6,18,48],last=null,D=0;
@@ -1374,6 +1390,8 @@ footer{padding:80px var(--gut) 22px}
       if(hasM) h+='<div class="mdl"><div'+(om!=='ayri'?' class="on"':'')+'><b>A · Eş zamanlı model</b><p><i>Bilimsel bilgi:</i> Bexsero ile Nimenrix aynı gün, farklı bacaktan yapılabilir; inaktif aşılar arasında bekleme şartı yoktur (CDC/ACIP, SPD). Bexsero diğer aşılarla birlikte yapıldığında ateş, aşı yerinde hassasiyet, iştahsızlık ve huzursuzluk daha sık olur; prospektüs bu yüzden mümkünse ayrı gün yapmanın düşünülebileceğini belirtir (KÜB).</p><p><i>Uygulama önerisi:</i> Sonraki dozlar da aynı güne toplanır. <b>Avantaj:</b> daha az ziyaret, koruma daha erken tamamlanır. <b>Dezavantaj:</b> ateş ve huzursuzluk daha olası; 6 aydan küçükte Bexsero ile koruyucu parasetamol verilir.</p></div>'+
         '<div'+(om==='ayri'?' class="on"':'')+'><b>B · Ardışık model</b><p><i>Bilimsel bilgi:</i> Ayrı günde yapmak şart değildir, ama ateşin hangi aşıdan olduğu ayırt edilir ve Bexsero’nun ateşi karma aşıların ateşine eklenmez. Bexsero sonrası ateş çoğunlukla ilk 1–2 günde olur.</p><p><i>Uygulama önerisi:</i> Bexsero ile Nimenrix arasına en az 1 hafta konur, ikisi de rutin aşı günlerinden en az 1 hafta uzak tutulur. <b>Avantaj:</b> ateşi yönetmek kolay, rutin aşılarla karışmaz. <b>Dezavantaj:</b> daha sık ziyaret, seri biraz daha geç biter.</p></div></div>';
       h+='<small>Dozlar yalnız ileri kayar; prospektüsteki en kısa aralıklar ve rotavirüsün 24. hafta sınırı korunur.'+(hasR&&om==='ayri'?' Ardışık modelde rotavirüs de ayrı güne konur; ağızdan verildiği için rutin aşılarla aynı gün olabilir.':'')+'</small></div>'}
+    var nu=Object.keys(S.done).filter(function(k){return S.done[k]==='u'}).length+Object.keys(S.adult).filter(function(k){return S.adult[k]==='u'}).length;
+    if(nu) h+='<div class="alert hat"><b>Hatırlanmayan '+nu+' doz yapılmamış sayıldı.</b> <i>Bilimsel bilgi:</i> Yazılı ve tarihli kaydı olmayan doz yapılmamış kabul edilir ve yaşa uygun yakalama planı uygulanır; grip ve pnömokok polisakkarit aşısı dışında “yapıldı” beyanı kayıt yerine geçmez. Fazladan doz genellikle güvenlidir (CDC/ACIP). <i>Uygulama önerisi:</i> Önce e-Nabız’daki aşı kayıtlarına, aşı kartına ya da aile hekiminizin kaydına bakın; kaydı bulursanız “Yapıldı” olarak değiştirin. KKK, suçiçeği, hepatit A ve hepatit B için kan testiyle bağışıklık bakılabilir; gerekliliğine hekiminiz karar verir.</div>';
     h+=hsum(r,dn);
     h+='<div class="p-head"><div><b>'+n('gec')+'</b><span>Gecikmiş doz</span></div><div><b>'+n('takvim')+'</b><span>Takvimdeki doz</span></div><div><b>'+n('ozel')+'</b><span>Kalan özel aşı dozu</span></div><div><b>'+pend.length+'</b><span>Aşı günü</span></div></div>';
     if(ac.length) h+='<div class="alert"><b>Hekime başvurun.</b> '+(o.some(function(x){return x.hk})?'Seçtiğiniz durumlar nedeniyle “hekim kararı” yazan aşıları aile hekiminiz değerlendirmeden yaptırmayın.':'Seçtiğiniz durum için aşılardan önce aile hekiminizle görüşün.')+'</div>';

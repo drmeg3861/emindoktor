@@ -187,7 +187,7 @@ table.tk{width:100%;min-width:980px;border-collapse:collapse;table-layout:fixed}
 .wz-steps li.on b,.wz-steps li.ok b{color:var(--ink)}
 .wz-steps li.ok{color:var(--ink)}
 .wz-pane{padding:30px 28px 32px}
-.wz-pane[hidden]{display:none}
+.wz-pane[hidden],.fld[hidden],.kids[hidden]{display:none}
 .wz h3{margin:0 0 6px;font:400 clamp(26px,2.6vw,38px)/1.05 var(--serif);text-transform:uppercase}
 .wz .lead{margin:0 0 24px;max-width:720px;color:var(--mute);font-size:16px}
 .wz-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:34px}
@@ -571,7 +571,7 @@ footer{padding:80px var(--gut) 22px}
   <section class="sec" id="plan" aria-labelledby="planH">
     <header>
       <h2 id="planH">Kişisel aşı planı</h2>
-      <p>Dört adım: ön kontrol, geçmiş aşılar, özel aşılar ve plan. Girdiğiniz bilgiler yalnız bu tarayıcıda işlenir, hiçbir yere gönderilmez ve kaydedilmez.</p>
+      <p>Dört adım: ön kontrol, geçmiş aşılar, özel aşılar ve plan. Girdiğiniz bilgiler yalnız bu tarayıcıda işlenir ve hiçbir yere gönderilmez. İsterseniz plan sonunda yalnız bu cihaza kaydedebilirsiniz.</p>
     </header>
     <div class="wz" id="wz">
       <ol class="wz-steps" aria-label="Adımlar">

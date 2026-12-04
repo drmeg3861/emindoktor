@@ -1144,6 +1144,23 @@ footer{padding:80px var(--gut) 22px}
           dz:function(sA){var m=function(n){return function(p){return addM(p,n)}};return sA<180?[{l:'1. doz'},{l:'2. doz',g:m(6)}]:[{l:'1. doz'},{l:'2. doz',g:m(2)},{l:'3. doz',g:m(4)}]}});
       }
     }
+    if(A>=216&&A<552){ /* erişkin HPV: CDC/ACIP 26 yaşa kadar rutin/yakalama, 27–45 yaş paylaşılmış klinik karar; Gardasil 9 KÜB 9–45 yaş */
+      var hy=A<324,m2=function(n){return function(p){return addM(p,n)}};
+      L.push({k:'hpv',n:'HPV (Gardasil 9)',ok:true,def:(hy&&!S.cond.geb)?'ekle':'bos',
+        warn:S.cond.geb?['Gebelikte yapılmaz','HPV aşısı gebelikte önerilmez; gebelik bitince başlanır. Seri yarım kaldıysa doğumdan sonra kalınan yerden devam edilir (CDC/ACIP).']:null,
+        sci:'Rahim ağzı, anüs, ağız-boğaz ve genital bölge kanserlerine ve genital siğile karşı; kadında ve erkekte aynı şekilde önerilir. 15 yaşından sonra başlayana 3 doz: 0, 1–2 ve 6. ay. 26 yaşa kadar rutin ve yakalama aşısıdır. 27–45 yaşta rutin önerilmez; yeni HPV’ye maruz kalma olasılığına göre hekimle birlikte karar verilir, çünkü bu yaşta yarar daha azdır (CDC/ACIP). Gardasil 9 prospektüsü 9–45 yaşı kapsar. Bakanlık rutin takviminde yoktur.',
+        uyg:hy?'26 yaşa kadar önerilir; 3 doz 0, 2 ve 6. ayda. Yarım kalmış seri baştan başlanmaz, kalınan yerden devam edilir.':'27–45 yaşta karar sizin ve hekiminizindir; yeni bir ilişki ya da HPV riski varsa yarar daha olasıdır. İsterseniz plana ekleyin.',
+        s:'3 doz: 0, 2 ve 6. ay'+(hy?'':' · 27–45 yaş, hekimle birlikte karar'),
+        dz:function(){return [{l:'1. doz'},{l:'2. doz',g:m2(2)},{l:'3. doz',g:m2(4)}]}});
+    }
+    if(A>=600||(A>=228&&S.cond.imm)){ /* zona: rekombinant aşı, CDC/ACIP 50 yaş ve üzeri; bağışıklığı baskılanmışta 19 yaş ve üzeri */
+      var zi=A<600,m3=function(n){return function(p){return addM(p,n)}};
+      L.push({k:'zona',n:'Zona (Shingrix)',ok:true,
+        sci:'Canlı olmayan (rekombinant) aşı, 2 doz. 50 yaş ve üzerindeki herkese, bağışıklığı baskılanmış 19 yaş ve üzerindekilere önerilir. Dozlar arası 2–6 ay; bağışıklığı baskılanmışta 1–2 ay yeterlidir. Daha önce zona geçirmiş olana da yapılır (CDC/ACIP). Bakanlık rutin takviminde yoktur.',
+        uyg:zi?'Bağışıklığı baskılayan tedavi başlamadan önce yapılması tercih edilir; zamanlamayı hekiminiz belirler.':'2. doz 2 ay sonra. Canlı aşı olmadığı için diğer aşılarla aynı gün yapılabilir.',
+        s:'2 doz, '+(zi?'1–2 ay ara':'2–6 ay ara'),
+        dz:function(){return [{l:'1. doz'},{l:'2. doz',g:m3(zi?1:2)}]}});
+    }
     if(A>=6){
       var risk=S.cond.kro||A>=780||S.cond.geb;
       L.push({k:'grip',n:'Grip (mevsimsel · Vaxigrip, Influvac, Fluarix)',ok:true,p:'Her yıl, grip sezonunda (Ekim–Mart).'+(risk?' Kronik hastalık, gebelik ya da 65 yaş üstünde özellikle önerilir.':''),

@@ -361,7 +361,7 @@ body.pp .vi li{grid-template-columns:14px minmax(0,1fr) auto}body.pp .wbox{font-
 .send{margin:22px 0 0;padding:16px 18px;background:var(--ink);color:var(--white)}
 .send b{display:block;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
 .send .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.send input{border:0;background:var(--white);padding:10px 12px;font:500 16px/1 var(--sans);min-width:0;flex:1;max-width:260px}
+.send input{border:0;background:var(--white);color:var(--ink);padding:10px 12px;font:500 16px/1 var(--sans);min-width:0;flex:1;max-width:260px}
 .send button{appearance:none;border:0;cursor:pointer;font:500 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:12px 14px;background:var(--leaf);color:var(--ink)}
 .send small{display:block;margin-top:10px;font-size:12.5px;line-height:1.45;color:#c9d2d8}
 .send .lnk{display:block;margin-top:10px;word-break:break-all;font-size:12px;color:var(--sky)}
@@ -1335,7 +1335,7 @@ footer{padding:80px var(--gut) 22px}
     if(r.skip.length) h+='<div class="skips"><b>Notlar</b><ul>'+r.skip.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div>';
     h+='<p class="disc">Bu plan Bakanlık 2026 aşı kartı, Genişletilmiş Bağışıklama Programı Genelgesi ve Sosyal Pediatri Derneği 2026 önerilerine göre otomatik hesaplanır; bilgilendirme amaçlıdır. Gecikmiş aşılarda doz sayısı yaşa ve ürüne göre değişebilir. Kesin planı aile hekiminiz yapar.</p>';
     var cur=S.pid&&kidGet(S.pid);
-    h+='<div class="send" id="wSend"><b>Hekime gönder</b><div class="row"><input type="text" id="wShName" maxlength="30" placeholder="Çocuğun adı (isteğe bağlı)" autocomplete="off" value="'+esc(S.nm||(cur&&cur.name)||'')+'"><button type="button" id="wShare">Hekime gönder</button></div>'+
+    if(!S.shared) h+='<div class="send" id="wSend"><b>Hekime gönder</b><div class="row"><input type="text" id="wShName" maxlength="30" placeholder="Çocuğun adı (isteğe bağlı)" autocomplete="off" value="'+esc(S.nm||(cur&&cur.name)||'')+'"><button type="button" id="wShare">Hekime gönder</button></div>'+
       '<small>Telefonun paylaş menüsü açılır (WhatsApp, e-posta…). Giden: kısa özet ve raporu hekimin ekranında aynen açan bağlantı. Bilgiler bağlantıdaki # işaretinden sonra durur; tarayıcı bu kısmı sunucuya göndermez. Bağlantıyı açan herkes raporu görür; yalnız hekiminize gönderin.</small><div id="wShOut"></div></div>';
     if(!S.shared) h+='<div class="save" id="wSave"><b>'+(cur?'Bu cihazda kayıtlı: '+esc(cur.name):'Bu cihaza kaydet')+'</b>'+
       (cur?'<small>Değişiklikler ve işaretlediğiniz dozlar bu kayda otomatik yazılır.</small>':'<div class="row"><input type="text" id="wKidName" maxlength="30" placeholder="Çocuğun adı ya da takma adı" autocomplete="off"><button type="button" id="wKidSave">Kaydet</button></div>')+

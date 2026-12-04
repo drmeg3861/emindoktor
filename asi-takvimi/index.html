@@ -251,6 +251,7 @@ details.fc ul{margin:0;padding:0 0 16px 18px;font-size:15px;line-height:1.5}
 .oz h4{margin:0;font:400 26px/1 var(--serif);text-transform:uppercase}
 .oz p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mute)}
 .oz .sch{color:var(--ink);font-weight:600}
+.oz p b{color:var(--ink);font-weight:600}
 .oz .sub{display:flex;gap:8px;align-items:center;font-size:14px}
 /* plan */
 .p-head{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:24px}
@@ -681,6 +682,7 @@ footer{padding:80px var(--gut) 22px}
         <li><a href="https://dosyasb.saglik.gov.tr/Eklenti/1117,gbpgenelge2008pdf.pdf" target="_blank" rel="noopener">Genişletilmiş Bağışıklama Programı Genelgesi 2008/14 (PDF)</a><small>T.C. Sağlık Bakanlığı · aşı kontrendikasyonları, en kısa aralıklar, BCG ve Td kuralları</small></li>
         <li><a href="https://asiuygulamalari.sosyalpediatri.org.tr/asisiz-cocuklar.html" target="_blank" rel="noopener">Aşısız Çocuklar İçin Aşı Takvimi Önerisi</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · yakalama planı</small></li>
         <li><a href="https://asiuygulamalari.sosyalpediatri.org.tr/rutin-disi-bagisiklama.html" target="_blank" rel="noopener">Sağlıklı Çocuklarda Rutin Dışı Bağışıklama Önerileri</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · özel aşılar</small></li>
+        <li><a href="https://www.titck.gov.tr/kubkt" target="_blank" rel="noopener">Rotarix Kısa Ürün Bilgisi (KÜB)</a><small>TİTCK KÜB/KT listesi · rotavirüs: 6. hafta, 4 hafta ara, 24. hafta</small></li>
         <li><a href="https://asiuygulamalari.sosyalpediatri.org.tr/en-erken-yas-en-kisa-aralik.html" target="_blank" rel="noopener">En Erken Yaş ve En Kısa Aralık</a><small>Sosyal Pediatri Derneği · 9 Eylül 2026</small></li>
         <li><a href="https://www.saglik.gov.tr/TR-108057/bakan-memisoglunun-katilimiyla-alti-bilesenli-karma-asinin-ilk-uygulamasi-yapildi.html" target="_blank" rel="noopener">Altı bileşenli karma aşının ilk uygulaması</a><small>saglik.gov.tr · Nisan 2025</small></li>
       </ol>
@@ -900,13 +902,15 @@ footer{padding:80px var(--gut) 22px}
     var A=ageM(S.dob,TODAY),days=Math.floor((TODAY-S.dob)/864e5),L=[];
     if(A<216){
       if(A<8){
-        var rotaOk=days<=104;
-        L.push({k:'rota',n:'Rotavirüs',ok:rotaOk,
-          p:rotaOk?'Ağızdan damla. 2. ay aşılarıyla başlanır (en erken 6. hafta, en geç 14 hafta 6 gün); Rotarix 24. haftaya kadar tamamlanır.':'İlk doz en geç 14 hafta 6 günlükken yapılabilir; bu yaşta başlanamaz.',
-          s:'2 doz (Rotarix): 2. ve 4. ay aşılarıyla, en az 4 hafta ara',
-          plan:function(){ /* SPD: 2. ayda rutin aşılarla başla; KÜB: en erken 6. hafta, ≥4 hafta ara, 24. haftada tamamla */
-            var a=mx(TODAY,addD(S.dob,42),addM(S.dob,2)),lim=addD(S.dob,168),b=mx(addD(a,28),addM(S.dob,4));if(b>lim)b=addD(a,28);
-            return [[a,'1. doz'],[b,'2. doz'+(b>lim?' (24. hafta sınırını aşıyor, hekiminize sorun)':'')]]}});
+        var rotaOk=days<=104; /* 1. doz 15. hafta dolmadan: en geç 104. gün (14 hafta 6 gün) */
+        L.push({k:'rota',n:'Rotavirüs (Rotarix)',ok:rotaOk,
+          sci:'Ağızdan, 2 doz. 1. doz en erken 6. haftada, en geç 15. hafta dolmadan (14 hafta 6 gün). Dozlar arasında en az 4 hafta. 2. doz en geç 24. haftada.',
+          uyg:rotaOk?'1. doz 2. ay aşılarıyla, 2. doz 4. ay aşılarıyla aynı gün; ya da 2. ay aşılarından kısa süre sonra, 4 hafta ara ve 24. hafta sınırı korunarak. 6. haftada başlamak gerekmez.':'Bu yaşta 15. hafta geçtiği için başlanamaz.',
+          s:'2 doz: 2. ve 4. ay aşılarıyla, en az 4 hafta ara',
+          plan:function(){ /* uygulama önerisi: 2. ve 4. ay; KÜB sınırları: ≥6. hafta, 1. doz ≤104. gün, ≥28 gün ara, 2. doz ≤24. hafta (168. gün) */
+            var a=mx(TODAY,addD(S.dob,42),addM(S.dob,2)),b=mx(addD(a,28),addM(S.dob,4));if(b>addD(S.dob,168))b=addD(a,28);
+            var w=function(x,l,n){return x>addD(S.dob,l)?' ('+n+' sınırını aşıyor, hekiminize sorun)':''};
+            return [[a,'1. doz'+w(a,104,'15. hafta')],[b,'2. doz'+w(b,168,'24. hafta')]]}});
       }
       if(A>=2){
         L.push({k:'acwy',n:'Meningokok ACWY',ok:true,p:'Menenjit ve kan zehirlenmesi yapan A, C, W, Y gruplarına karşı. Doz sayısı başlama yaşına ve ürüne göre değişir.',
@@ -938,7 +942,7 @@ footer{padding:80px var(--gut) 22px}
     var L=ozList();
     $('#wOz').innerHTML=L.length?L.map(function(o){
       var st=S.oz[o.k]||(o.ok?'ekle':'yok');S.oz[o.k]=st;
-      return '<article class="'+(o.ok?'':'no')+'" data-o="'+o.k+'"><h4>'+esc(o.n)+'</h4><p>'+esc(o.p)+'</p><p class="sch">'+esc(o.s)+'</p>'+
+      return '<article class="'+(o.ok?'':'no')+'" data-o="'+o.k+'"><h4>'+esc(o.n)+'</h4>'+(o.sci?'<p><b>Bilimsel bilgi (prospektüs):</b> '+esc(o.sci)+'</p><p><b>Uygulama önerisi:</b> '+esc(o.uyg)+'</p>':'<p>'+esc(o.p)+'</p>')+'<p class="sch">'+esc(o.s)+'</p>'+
         (o.sub?'<label class="sub"><input type="checkbox" id="wFlu2"'+(S.flu2?' checked':'')+'> Daha önce en az 2 doz grip aşısı oldu</label>':'')+
         (o.ok?'<span class="seg">'+[['ekle','Plana ekle'],['yapildi','Yapıldı'],['yok','İstemiyorum']].map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(st===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>':'')+'</article>';
     }).join(''):'<p class="lead">Bu yaş için önerilen özel aşı yok.</p>';

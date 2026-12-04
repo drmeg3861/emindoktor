@@ -682,7 +682,9 @@ footer{padding:80px var(--gut) 22px}
         <li><a href="https://dosyasb.saglik.gov.tr/Eklenti/1117,gbpgenelge2008pdf.pdf" target="_blank" rel="noopener">Genişletilmiş Bağışıklama Programı Genelgesi 2008/14 (PDF)</a><small>T.C. Sağlık Bakanlığı · aşı kontrendikasyonları, en kısa aralıklar, BCG ve Td kuralları</small></li>
         <li><a href="https://asiuygulamalari.sosyalpediatri.org.tr/asisiz-cocuklar.html" target="_blank" rel="noopener">Aşısız Çocuklar İçin Aşı Takvimi Önerisi</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · yakalama planı</small></li>
         <li><a href="https://asiuygulamalari.sosyalpediatri.org.tr/rutin-disi-bagisiklama.html" target="_blank" rel="noopener">Sağlıklı Çocuklarda Rutin Dışı Bağışıklama Önerileri</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · özel aşılar</small></li>
-        <li><a href="https://www.titck.gov.tr/kubkt" target="_blank" rel="noopener">Rotarix Kısa Ürün Bilgisi (KÜB)</a><small>TİTCK KÜB/KT listesi · rotavirüs: 6. hafta, 4 hafta ara, 24. hafta</small></li>
+        <li><a href="https://www.titck.gov.tr/kubkt" target="_blank" rel="noopener">Rotarix ve RotaTeq Kısa Ürün Bilgisi (KÜB)</a><small>TİTCK KÜB/KT listesi · Rotarix: 6. hafta, 4 hafta ara, 24. hafta</small></li>
+        <li><a href="https://www.ema.europa.eu/en/medicines/human/EPAR/rotateq" target="_blank" rel="noopener">RotaTeq ürün bilgisi (EPAR)</a><small>Avrupa İlaç Ajansı · 1. doz 6–12. hafta, 32. haftaya kadar 3 doz</small></li>
+        <li><a href="https://www.cdc.gov/vaccines/hcp/imz-best-practices/timing-spacing-immunobiologics.html" target="_blank" rel="noopener">Timing and Spacing of Immunobiologics</a><small>CDC / ACIP · ağızdan canlı aşılar ile diğer canlı aşılar arasındaki aralık</small></li>
         <li><a href="https://asiuygulamalari.sosyalpediatri.org.tr/en-erken-yas-en-kisa-aralik.html" target="_blank" rel="noopener">En Erken Yaş ve En Kısa Aralık</a><small>Sosyal Pediatri Derneği · 9 Eylül 2026</small></li>
         <li><a href="https://www.saglik.gov.tr/TR-108057/bakan-memisoglunun-katilimiyla-alti-bilesenli-karma-asinin-ilk-uygulamasi-yapildi.html" target="_blank" rel="noopener">Altı bileşenli karma aşının ilk uygulaması</a><small>saglik.gov.tr · Nisan 2025</small></li>
       </ol>
@@ -904,13 +906,23 @@ footer{padding:80px var(--gut) 22px}
       if(A<8){
         var rotaOk=days<=104; /* 1. doz 15. hafta dolmadan: en geç 104. gün (14 hafta 6 gün) */
         L.push({k:'rota',n:'Rotavirüs (Rotarix)',ok:rotaOk,
-          sci:'Ağızdan, 2 doz. 1. doz en erken 6. haftada, en geç 15. hafta dolmadan (14 hafta 6 gün). Dozlar arasında en az 4 hafta. 2. doz en geç 24. haftada.',
-          uyg:rotaOk?'1. doz 2. ay aşılarıyla, 2. doz 4. ay aşılarıyla aynı gün; ya da 2. ay aşılarından kısa süre sonra, 4 hafta ara ve 24. hafta sınırı korunarak. 6. haftada başlamak gerekmez.':'Bu yaşta 15. hafta geçtiği için başlanamaz.',
+          sci:'Ağızdan, 2 doz. 1. doz en erken 6. haftada, en geç 15. hafta dolmadan (14 hafta 6 gün). Dozlar arasında en az 4 hafta. 2. doz en geç 24. haftada. Ağızdan verilen canlı aşı olduğu için diğer canlı aşılarla aynı gün ya da herhangi bir aralıkla yapılabilir (CDC/ACIP). Rotavirüs Bakanlık takviminde yoktur.',
+          uyg:rotaOk?'1. doz 2. ay aşılarıyla (BCG ile aynı gün olabilir), 2. doz 4. ay aşılarıyla; ya da 2. ay aşılarından kısa süre sonra, 4 hafta ara ve 24. hafta sınırı korunarak. 6. haftada başlamak gerekmez.':'Bu yaşta 15. hafta geçtiği için başlanamaz.',
           s:'2 doz: 2. ve 4. ay aşılarıyla, en az 4 hafta ara',
-          plan:function(){ /* uygulama önerisi: 2. ve 4. ay; KÜB sınırları: ≥6. hafta, 1. doz ≤104. gün, ≥28 gün ara, 2. doz ≤24. hafta (168. gün) */
-            var a=mx(TODAY,addD(S.dob,42),addM(S.dob,2)),b=mx(addD(a,28),addM(S.dob,4));if(b>addD(S.dob,168))b=addD(a,28);
-            var w=function(x,l,n){return x>addD(S.dob,l)?' ('+n+' sınırını aşıyor, hekiminize sorun)':''};
-            return [[a,'1. doz'+w(a,104,'15. hafta')],[b,'2. doz'+w(b,168,'24. hafta')]]}});
+          plan:function(){ /* uygulama: 2. ve 4. ay; KÜB sınırları: ≥6. hafta, 1. doz ≤104. gün, ≥28 gün ara, 2. doz ≤168. gün */
+            var l1=addD(S.dob,104),l2=addD(S.dob,168),a=mx(TODAY,addD(S.dob,42),addM(S.dob,2)),b=mx(addD(a,28),addM(S.dob,4));if(b>l2)b=addD(a,28);
+            var w=function(x,l,n){return x>l?' ('+n+' sınırını aşıyor, hekiminize sorun)':''};
+            return [[a,'1. doz'+w(a,l1,'15. hafta')],[b,'2. doz'+w(b,l2,'24. hafta')]]}});
+        var teqOk=days<=84; /* RotaTeq KÜB/SmPC: 1. doz 6–12. hafta, ≥4 hafta ara, 3 doz 32. haftada tamamlanır */
+        L.push({k:'rotq',n:'Rotavirüs (RotaTeq)',ok:teqOk,def:'yok',
+          sci:'Ağızdan, 3 doz. 1. doz en erken 6. haftada, en geç 12. haftada. Dozlar arasında en az 4 hafta. 3 doz en geç 32. haftada tamamlanır (AB ve ABD prospektüsü aynı). ACIP’in genel sınırları daha geniştir: 1. doz 14 hafta 6 güne, son doz 8. aya kadar. Diğer canlı aşılarla aynı gün ya da herhangi bir aralıkla yapılabilir (CDC/ACIP).',
+          uyg:teqOk?'2., 4. ve 6. ay aşılarıyla. Rotarix ile RotaTeq’ten yalnız biri seçilir; seri aynı aşıyla tamamlanır.':'Bu yaşta 12. hafta geçtiği için RotaTeq’e başlanamaz.',
+          s:'3 doz: 2., 4. ve 6. ay aşılarıyla, en az 4 hafta ara',
+          plan:function(){
+            var l1=addD(S.dob,84),l3=addD(S.dob,224),a=mx(TODAY,addD(S.dob,42),addM(S.dob,2)),b=mx(addD(a,28),addM(S.dob,4)),c=mx(addD(b,28),addM(S.dob,6));
+            if(c>l3){b=addD(a,28);c=addD(b,28)}
+            var w=function(x,l,n){return x>l?' ('+n+' sınırını aşıyor, hekiminize sorun)':''};
+            return [[a,'1. doz'+w(a,l1,'12. hafta')],[b,'2. doz'],[c,'3. doz'+w(c,l3,'32. hafta')]]}});
       }
       if(A>=2){
         L.push({k:'acwy',n:'Meningokok ACWY',ok:true,p:'Menenjit ve kan zehirlenmesi yapan A, C, W, Y gruplarına karşı. Doz sayısı başlama yaşına ve ürüne göre değişir.',
@@ -941,7 +953,7 @@ footer{padding:80px var(--gut) 22px}
   function drawOz(){
     var L=ozList();
     $('#wOz').innerHTML=L.length?L.map(function(o){
-      var st=S.oz[o.k]||(o.ok?'ekle':'yok');S.oz[o.k]=st;
+      var st=S.oz[o.k]||(o.ok?(o.def||'ekle'):'yok');S.oz[o.k]=st;
       return '<article class="'+(o.ok?'':'no')+'" data-o="'+o.k+'"><h4>'+esc(o.n)+'</h4>'+(o.sci?'<p><b>Bilimsel bilgi (prospektüs):</b> '+esc(o.sci)+'</p><p><b>Uygulama önerisi:</b> '+esc(o.uyg)+'</p>':'<p>'+esc(o.p)+'</p>')+'<p class="sch">'+esc(o.s)+'</p>'+
         (o.sub?'<label class="sub"><input type="checkbox" id="wFlu2"'+(S.flu2?' checked':'')+'> Daha önce en az 2 doz grip aşısı oldu</label>':'')+
         (o.ok?'<span class="seg">'+[['ekle','Plana ekle'],['yapildi','Yapıldı'],['yok','İstemiyorum']].map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(st===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>':'')+'</article>';
@@ -950,6 +962,8 @@ footer{padding:80px var(--gut) 22px}
   $('#wOz').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;var a=b.closest('[data-o]');
     S.oz[a.dataset.o]=b.dataset.v;$$('button',a).forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    var ot={rota:'rotq',rotq:'rota'}[a.dataset.o],oa=ot&&$('#wOz [data-o="'+ot+'"]'); /* Rotarix ile RotaTeq'ten yalnız biri */
+    if(b.dataset.v!=='yok'&&oa&&S.oz[ot]!=='yok'){S.oz[ot]='yok';$$('button',oa).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v==='yok')})}
   });
   $('#wOz').addEventListener('change',function(e){if(e.target.id==='wFlu2')S.flu2=e.target.checked});
   $('#wNext3').addEventListener('click',function(){drawPlan();show(4)});
@@ -1061,6 +1075,22 @@ footer{padding:80px var(--gut) 22px}
       if(st!=='ekle')return;
       var kart=o.k==='grip'&&A>=216&&(S.cond.geb||S.cond.kro||A>=780);o.plan().forEach(function(x){out.push({date:x[0],v:o.n,dose:x[1],kind:kart?'takvim':'ozel',note:kart?'Bakanlık kartında: '+(S.cond.geb?'gebeler':(A>=780?'65 yaş ve üzeri':'risk grubu')):'Bakanlık takviminde yok'})});
     });
+
+    /* --- enjeksiyonla yapılan canlı aşılar (BCG, KKK, suçiçeği) ---
+       Bilimsel: aynı gün ya da en az 4 hafta ara (CDC/ACIP; Bakanlık kartında 12. ve 48. ayda KKK ile suçiçeği aynı gün).
+       Uygulama önerisi (sahadaki pratik): aynı gün yapılmaz, sonraki 4 hafta sonraya alınır; aynı aşının sonraki dozu en kısa aralığı korur. */
+    (function(){
+      var INJ=/^(BCG|TCT|KKK|Suçiçeği)/,pr=function(x){return /^KKK/.test(x.v)?1:(/^Suçiçeği/.test(x.v)?2:0)},kw=function(x){var w=x.v.split(' ')[0];return w==='TCT'?'TCT/BCG':w},moved=0;
+      for(var it=0;it<30;it++){
+        var lv=out.filter(function(x){return INJ.test(x.v)}).sort(function(a,b){return (a.date-b.date)||(pr(a)-pr(b))}),c=null;
+        for(var i=1;i<lv.length&&!c;i++)for(var k=0;k<i;k++){if(kw(lv[k])!==kw(lv[i])&&lv[i].date<addD(lv[k].date,28)){c=[lv[k],lv[i]];break}}
+        if(!c)break;
+        var x=c[1],o=x.date;x.date=addD(c[0].date,28);moved++;
+        var nt='Uygulama önerisi: '+kw(c[0])+' ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.';if(x.note.indexOf('Uygulama önerisi:')<0)x.note=(x.note?x.note+' ':'')+nt;
+        out.forEach(function(y){if(y!==x&&y.v===x.v&&y.date>o)y.date=mx(y.date,/^Suçiçeği/.test(y.v)?addM(x.date,A>=156?1:3):addD(x.date,28))});
+      }
+      if(moved)skip.push('Enjeksiyonla yapılan iki canlı aşı (BCG, KKK, suçiçeği) aynı güne konmadı, aralarına 4 hafta kondu (uygulama önerisi). Bilimsel olarak aynı gün de yapılabilir (CDC/ACIP); Bakanlık kartında 12. ve 48. ayda KKK ile suçiçeği aynı gündedir.');
+    })();
 
     /* --- engel durumları --- */
     var ac=activeConds();

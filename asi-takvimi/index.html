@@ -811,7 +811,10 @@ footer{padding:80px var(--gut) 22px}
         <li><a href="https://asiuygulamalari.sosyalpediatri.org.tr/rutin-disi-bagisiklama.html" target="_blank" rel="noopener">Sağlıklı Çocuklarda Rutin Dışı Bağışıklama Önerileri</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · özel aşılar, rotavirüs, RSV</small></li>
         <li><a href="https://www.titck.gov.tr/kubkt" target="_blank" rel="noopener">Rotarix ve RotaTeq Kısa Ürün Bilgisi (KÜB)</a><small>TİTCK KÜB/KT listesi · Rotarix: 6. hafta, 4 hafta ara, 24. hafta</small></li>
         <li><a href="https://www.ema.europa.eu/en/medicines/human/EPAR/rotateq" target="_blank" rel="noopener">RotaTeq ürün bilgisi (EPAR)</a><small>Avrupa İlaç Ajansı · 1. doz 6–12. hafta, 32. haftaya kadar 3 doz</small></li>
-        <li><a href="https://www.cdc.gov/vaccines/hcp/imz-best-practices/timing-spacing-immunobiologics.html" target="_blank" rel="noopener">Timing and Spacing of Immunobiologics</a><small>CDC / ACIP · ağızdan canlı aşılar ile diğer canlı aşılar arasındaki aralık</small></li>
+        <li><a href="https://www.cdc.gov/vaccines/hcp/imz-best-practices/timing-spacing-immunobiologics.html" target="_blank" rel="noopener">Timing and Spacing of Immunobiologics</a><small>CDC / ACIP · canlı aşılar arasındaki aralık; kaydı olmayan dozlar yapılmamış sayılır</small></li>
+        <li><a href="https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/adults.html" target="_blank" rel="noopener">RSV Vaccine Guidance for Adults</a><small>CDC · 75 yaş ve üzeri, 50–74 yaş risk grubu, tek doz</small></li>
+        <li><a href="https://www.cdc.gov/mmwr/volumes/74/wr/mm7401a1.htm" target="_blank" rel="noopener">Pneumococcal Conjugate Vaccines Among Adults Aged ≥50 Years</a><small>CDC MMWR · ACIP Ekim 2024, 50 yaş ve üzeri tek doz</small></li>
+        <li><a href="https://www.cdc.gov/covid/hcp/vaccine-considerations/routine-guidance.html" target="_blank" rel="noopener">2026–2027 COVID-19 Vaccination Guidance</a><small>CDC · 23 Eylül 2026 güncellemesi</small></li>
         <li><a href="https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/infants-young-children.html" target="_blank" rel="noopener">RSV Immunization Guidance for Infants and Young Children</a><small>CDC · nirsevimab zamanlaması</small></li>
         <li><a href="https://www.gov.uk/government/publications/menb-vaccine-and-paracetamol/using-paracetamol-to-prevent-and-treat-fever-after-menb-vaccination" target="_blank" rel="noopener">Using paracetamol to prevent and treat fever after MenB vaccination</a><small>UKHSA · Bexsero sonrası koruyucu parasetamol</small></li>
         <li><a href="https://asi.saglik.gov.tr/sss.html" target="_blank" rel="noopener">Aşı Portalı · Sıkça Sorulan Sorular</a><small>T.C. Sağlık Bakanlığı · suçiçeği II. doz, 49–72. ay yakalama</small></li>
@@ -1161,6 +1164,21 @@ footer{padding:80px var(--gut) 22px}
         s:'2 doz, '+(zi?'1–2 ay ara':'2–6 ay ara'),
         dz:function(){return [{l:'1. doz'},{l:'2. doz',g:m3(zi?1:2)}]}});
     }
+    if((A>=900||(A>=600&&(S.cond.kro||S.cond.imm)))&&!S.cond.geb){ /* erişkin RSV aşısı: CDC/ACIP 75 yaş ve üzeri herkes, 50–74 yaş risk grubu; tek doz */
+      var r75=A>=900;
+      L.push({k:'rsve',n:'RSV aşısı (erişkin · Arexvy, Abrysvo)',ok:true,def:r75?'ekle':'bos',
+        sci:'Tek doz; tekrar dozu önerilmez. 75 yaş ve üzeri herkese; 50–74 yaşta RSV’nin ağır geçme riskini artıran kronik akciğer, kalp ya da böbrek hastalığı, diyabet, bağışıklık baskılanması gibi durumlarda önerilir (CDC/ACIP). En uygun zaman yaz sonu ve sonbahar başıdır; diğer aşılarla aynı gün yapılabilir. Bakanlık rutin takviminde yoktur.',
+        uyg:r75?'Tek doz; RSV sezonundan önce, tercihen Eylül–Ekim’de. Şimdi de yapılabilir.':'50–74 yaşta risk durumunu hekiminiz değerlendirir; uygun görürse tek doz.',
+        s:'Tek doz'+(r75?'':' · 50–74 yaş risk grubu, hekimle karar'),
+        dz:function(){return [{l:'Tek doz'}]}});
+    }
+    if(A>=216){ /* COVID-19: öneriler sık değişiyor; CDC 2026–2027 sezonu (23 Eylül 2026) */
+      L.push({k:'covid',n:'COVID-19 (güncel sezon aşısı)',ok:true,def:'bos',
+        sci:'Öneriler sık değişiyor ve ülkeden ülkeye farklı. CDC, 2026–2027 sezonu için 18 yaş ve üzeri erişkinlere güncel aşıdan 1 doz önerir (23 Eylül 2026 güncellemesi). Yarar en çok 65 yaş ve üzerinde, kronik hastalıkta, gebelikte ve bağışıklığı baskılananlarda belirgindir. Diğer aşılarla aynı gün yapılabilir.',
+        uyg:'Türkiye’de güncel aşının bulunup bulunmadığını ve size uygunluğunu hekiminize sorun; isterseniz plana ekleyin.',
+        s:'Sezonda 1 doz · hekime danışın',
+        dz:function(){return [{l:'Bu sezonun dozu'}]}});
+    }
     if(A>=6){
       var risk=S.cond.kro||A>=780||S.cond.geb;
       L.push({k:'grip',n:'Grip (mevsimsel · Vaxigrip, Influvac, Fluarix)',ok:true,p:'Her yıl, grip sezonunda (Ekim–Mart).'+(risk?' Kronik hastalık, gebelik ya da 65 yaş üstünde özellikle önerilir.':''),
@@ -1222,7 +1240,9 @@ footer{padding:80px var(--gut) 22px}
       else if(ad.td10!==true) put(gb?'Tdab':'Td','Rapel',T,null,(ad.td10==='u'?'Son doz hatırlanmıyor: rapel yapılır. ':'')+(gb?gn:'Sonra 10 yılda bir Td'));
       else{skip.push('Td: son 10 yıl içinde yapılmış; 10 yılda bir tekrarlanır.');if(gb)put('Tdab','Gebelikte',T,null,gn)}
       var r65=A>=780;
-      if((r65||S.cond.kro)&&ad.pnk!==true) put('Pnömokok','',T,null,(ad.pnk==='u'?'Hatırlanmıyor: yapılmamış sayıldı. ':'')+(r65?'65 yaş ve üzeri':'Risk grubu: uygun aşıyı hekiminiz seçer'));
+      var pu=ad.pnk==='u'?'Hatırlanmıyor: yapılmamış sayıldı. ':'',pb='Tek doz konjuge aşı (PCV20 ya da PCV21) ya da PCV15 ve 1 yıl sonra PPSV23 (CDC/ACIP). ';
+      if((r65||S.cond.kro)&&ad.pnk!==true) put('Pnömokok','',T,null,pu+pb+(r65?'Bakanlık kartında 65 yaş ve üzeri':'Risk grubu (Bakanlık kartı): uygun aşıyı hekiminiz seçer'));
+      else if(A>=600&&ad.pnk!==true) put('Pnömokok','',T,null,pu+'Bilimsel bilgi: ACIP (Ekim 2024) daha önce konjuge pnömokok aşısı olmamış 50 yaş ve üzeri herkese tek doz önerir. Uygulama önerisi: Bakanlık kartında sağlıklı erişkin için 65 yaş; 50–64 yaşta hekiminizle birlikte karar verin.','hekim');
       if(S.cond.kro){['Hepatit A','Meningokok'].forEach(function(v){put(v,'',T,null,'Risk grubundaki erişkinlere önerilir; gerekliliğini hekiminiz değerlendirir','hekim')})}
       /* KKK, suçiçeği, hepatit B: kaydı yoksa (yapılmadı ya da hatırlanmıyor) ya da risk grubundaysa; CDC/ACIP erişkin takvimi */
       var nogeb='Gebelikte yapılmaz (canlı aşı); doğumdan sonra yapılır. ';

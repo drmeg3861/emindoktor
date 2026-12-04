@@ -601,7 +601,7 @@ footer{padding:80px var(--gut) 22px}
     <ul>
       <li><span class="k">Eylül 2026</span><p><strong>Suçiçeği aşısına II. doz eklendi:</strong> 48. ayda, KKK II ve DaBT-İPA rapeliyle aynı dönemde.</p></li>
       <li><span class="k">9. ay</span><p><strong>KKK ek doz</strong> kartta 9. ay sonunda yer alıyor; I. ve II. doz yine 12. ay ve 48. ayda.</p></li>
-      <li><span class="k">Nisan 2025</span><p><strong>Altılı karma aşı:</strong> Hepatit B beşli karma aşıya eklendi. 2, 4, 6. ayda ve 18. ay rapelinde tek enjeksiyon; ayrı Hep-B dozu yalnız doğumda.</p></li>
+      <li><span class="k">Nisan 2025</span><p><strong>Altılı karma aşı:</strong> Hepatit B beşli karma aşıya eklendi. 2, 4, 6. ayda ve 18. ay rapelinde tek enjeksiyon. Standart takvimde ayrı Hep-B yalnız doğumda; anne HBsAg pozitifse bebeğe 1. ay sonunda ayrıca tekli Hep-B yapılır.</p></li>
     </ul>
   </section>
 
@@ -804,6 +804,7 @@ footer{padding:80px var(--gut) 22px}
         <li><a href="https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/infants-young-children.html" target="_blank" rel="noopener">RSV Immunization Guidance for Infants and Young Children</a><small>CDC · nirsevimab zamanlaması</small></li>
         <li><a href="https://www.gov.uk/government/publications/menb-vaccine-and-paracetamol/using-paracetamol-to-prevent-and-treat-fever-after-menb-vaccination" target="_blank" rel="noopener">Using paracetamol to prevent and treat fever after MenB vaccination</a><small>UKHSA · Bexsero sonrası koruyucu parasetamol</small></li>
         <li><a href="https://asi.saglik.gov.tr/sss.html" target="_blank" rel="noopener">Aşı Portalı · Sıkça Sorulan Sorular</a><small>T.C. Sağlık Bakanlığı · suçiçeği II. doz, 49–72. ay yakalama</small></li>
+        <li><a href="https://hsgm.saglik.gov.tr/depo/Mevzuat/GN_Yazi_Gorusler/Alti_Bilesenli_Karma_Asi_Uygulamasi.pdf" target="_blank" rel="noopener">Altı Bileşenli Karma Aşı Uygulaması · 19.03.2025 (PDF)</a><small>T.C. Sağlık Bakanlığı HSGM · anne HBsAg pozitifse doğumda Hep-B + HBIG, 1. ay sonunda tekli Hep-B</small></li>
         <li><a href="https://neonatology.org.tr/uploads/content/prematu_re_yeni_dog_anlarda_bag_.pdf" target="_blank" rel="noopener">Prematüre Yenidoğanlarda Bağışıklama Kitapçığı 2026 (PDF)</a><small>Türk Neonatoloji Derneği · anne HBsAg pozitif ya da bilinmiyorsa Hep-B ve HBIG</small></li>
         <li><a href="https://www.cdc.gov/vaccines/hcp/imz-best-practices/altered-immunocompetence.html" target="_blank" rel="noopener">Altered Immunocompetence</a><small>CDC / ACIP · yüksek doz kortizon tanımı ve canlı aşılar</small></li>
         <li><a href="https://asiuygulamalari.sosyalpediatri.org.tr/en-erken-yas-en-kisa-aralik.html" target="_blank" rel="noopener">En Erken Yaş ve En Kısa Aralık</a><small>Sosyal Pediatri Derneği · 9 Eylül 2026</small></li>
@@ -1221,7 +1222,7 @@ footer{padding:80px var(--gut) 22px}
         hb++}
       if(A<24&&(S.hb==='p'||S.hb==='u')){
         if(S.hb==='u'&&days<=7) put('Annede HBsAg testi','Aşı değil',T,null,'Sonuç pozitifse bebeğe en geç 7. günde HBIG yapılır','hekim');
-        if(S.cond.pre&&A<2&&!(old&&dn('hepb1'))) put('Hep-B (tekli)','1. ay',addM(B,1),null,'2000 gramın altında doğan bebekte ek doz; sonra altılı karmayla devam','hekim');
+        if((S.hb==='p'||S.cond.pre)&&A<2&&!dn('hepb1')) put('Hep-B (tekli)','1. ay',addM(B,1),null,S.hb==='p'?'Anne HBsAg pozitif: 1. ay sonunda 2. Hep-B dozu, sonra 2. aydan itibaren altılı karma (Bakanlık, 19.03.2025)':'2000 gramın altında doğan bebekte ek doz; sonra altılı karmayla devam',S.hb==='p'?'takvim':'hekim');
         if(S.hb==='p') put('HBsAg ve anti-HBs testi','Aşı değil',addM(B,9),null,'Seri bitince 9–12. ayda; anti-HBs 10 mIU/mL altındaysa yeniden aşılanır','hekim');
       }
       var hb6=out.filter(function(x){return x.v==='DaBT-İPA-Hib-HepB'}).length;
@@ -1351,8 +1352,8 @@ footer{padding:80px var(--gut) 22px}
     h+=hsum(r,dn);
     h+='<div class="p-head"><div><b>'+n('gec')+'</b><span>Gecikmiş doz</span></div><div><b>'+n('takvim')+'</b><span>Takvimdeki doz</span></div><div><b>'+n('ozel')+'</b><span>Kalan özel aşı dozu</span></div><div><b>'+pend.length+'</b><span>Aşı günü</span></div></div>';
     if(ac.length) h+='<div class="alert"><b>Hekime başvurun.</b> '+(o.some(function(x){return x.hk})?'Seçtiğiniz durumlar nedeniyle “hekim kararı” yazan aşıları aile hekiminiz değerlendirmeden yaptırmayın.':'Seçtiğiniz durum için aşılardan önce aile hekiminizle görüşün.')+'</div>';
-    if(r.A<24&&S.hb==='p') h+='<div class="hbw"><b>Anne HBsAg pozitif: planı hekiminiz yapar.</b>Bebeğe doğumda ilk 12 saat içinde Hep-B aşısı ve HBIG (aşıdan farklı bacağa) yapılır. 2000 gramın altında doğduysa 1. ayda ek tekli Hep-B, sonra 2, 4, 6 ve 18. ayda altılı karma. Seri bitince 9–12. ayda HBsAg ve anti-HBs testi. Aşağıdaki liste genel takvimdir; hekiminizin planını izleyin.</div>';
-    if(r.A<24&&S.hb==='u') h+='<div class="hbw"><b>Annenin HBsAg sonucu bilinmiyor: hekiminize danışın.</b>Bebeğe ilk 12 saat içinde Hep-B aşısı yapılır ve anneye hemen HBsAg testi yapılır. Sonuç pozitifse bebeğe en geç 7. günde HBIG verilir. 2000 gramın altındaki bebeğe doğumda aşıyla birlikte HBIG de yapılır ve 1. ayda ek tekli Hep-B gerekir.</div>';
+    if(r.A<24&&S.hb==='p') h+='<div class="hbw"><b>Anne HBsAg pozitif: planı hekiminiz yapar.</b>Bebeğe doğumda ilk 12 saat içinde Hep-B aşısı ve HBIG (aşıdan farklı bacağa) yapılır. 1. ay sonunda ayrıca tekli Hep-B (2. doz), sonra 2, 4, 6 ve 18. ayda altılı karma (Bakanlık). Seri bitince 9–12. ayda HBsAg ve anti-HBs testi. Aşağıdaki liste genel takvimdir; hekiminizin planını izleyin.</div>';
+    if(r.A<24&&S.hb==='u') h+='<div class="hbw"><b>Annenin HBsAg sonucu bilinmiyor: hekiminize danışın.</b>Bebeğe ilk 12 saat içinde Hep-B aşısı yapılır ve anneye hemen HBsAg testi yapılır. Sonuç pozitifse bebeğe en geç 7. günde HBIG verilir ve 1. ay sonunda ayrıca tekli Hep-B yapılır. 2000 gramın altındaki bebeğe doğumda aşıyla birlikte HBIG de yapılır ve 1. ayda ek tekli Hep-B gerekir.</div>';
     if(n('gec')) h+='<div class="alert" style="background:var(--sun);color:var(--ink)"><b style="color:var(--ink)">Gecikmiş aşılar ilk fırsatta yapılır.</b> Aradan uzun süre geçse de aşılamaya kalınan yerden devam edilir; tarihler en kısa aralıklara göre hesaplandı.</div>';
     /* özel aşılar rehberi: bilimsel bilgi ve uygulama önerisi ayrı */
     var oz=S.ozOff?[]:ozList().filter(function(x){return x.ok&&(S.oz[x.k]==='ekle'||S.oz[x.k]==='yapildi')});

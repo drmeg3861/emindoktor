@@ -366,7 +366,14 @@ body.pp .vi li{grid-template-columns:14px minmax(0,1fr) auto}body.pp .wbox{font-
 .send small{display:block;margin-top:10px;font-size:12.5px;line-height:1.45;color:#c9d2d8}
 .send .lnk{display:block;margin-top:10px;word-break:break-all;font-size:12px;color:var(--sky)}
 .formbtn{margin:0 0 20px}
+.rdone{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:10px;background:#eaf6e1;color:var(--ink);font-size:14px;line-height:1.4}
+.rdone i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--grn,#7abe4a);color:#fff;font-style:normal;font-weight:700;font-size:13px}
 .ozm{margin:0 0 18px}.ozm .k{display:block;margin-bottom:8px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}.ozm .ozt{margin:0;flex-wrap:wrap}
+.ozm .k2{display:block;margin:10px 0 6px;font:600 13px/1.2 var(--sans)}
+.ozm .mdl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px;max-width:760px}
+.ozm .mdl>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;opacity:.75}
+.ozm .mdl>div.on{opacity:1;border-color:var(--leaf);box-shadow:inset 3px 0 0 var(--leaf)}
+.ozm .mdl p{margin:6px 0 0}.ozm .mdl i{font-style:normal;font-weight:600}
 .ozm small{display:block;margin-top:8px;font-size:13px;line-height:1.45;color:var(--mute);max-width:680px}
 #form{display:none}
 @media (max-width:700px){.hs .cols{grid-template-columns:1fr}}
@@ -1051,8 +1058,9 @@ footer{padding:80px var(--gut) 22px}
       out.push([dt,x.l+(x.lim&&dt>x.lim[0]?' ('+x.lim[1]+' sınırını aşıyor, hekiminize sorun)':'')]);p=dt}return out}
   /* özel aşıların dozlarını birlikte zamanla: aynı grupta 6 hafta içinde düşen dozlar en geç olanın gününe toplanır;
      bir dozun üst sınırı (ör. Rotarix 24. hafta) aşılacaksa o doz kendi gününde kalır. Kural: dozlar yalnız ileri kayar, en kısa aralık korunur.
-     Gruplar (S.ozMode): 'birlikte' hepsi bir grup; 'iki' rotavirüs ayrı, diğerleri birlikte; 'ayri' her biri ayrı günde (aralarında en az 7 gün, uygulama önerisi). */
-  function ozJoint(series){
+     Gruplar (S.ozMode): 'birlikte' hepsi bir grup (Model A, rota da aynı gün); 'iki' rotavirüs ayrı, meningokoklar birlikte (Model A);
+     'ayri' ardışık model (Model B): her biri ayrı günde, aralarında en az 7 gün; meningokok dozları rutin (Bakanlık) aşı günlerine de 7 günden yakın konmaz (uygulama önerisi). */
+  function ozJoint(series,busy){
     var mode=S.ozMode||'birlikte',grp=function(s){return mode==='iki'&&/^rot/.test(s.o.k)?'rota':'ozel'},res=[],W=42,GAP=7;
     var keys=[];series.forEach(function(s){var g=grp(s);if(keys.indexOf(g)<0)keys.push(g)});
     keys.forEach(function(g){
@@ -1064,7 +1072,10 @@ footer{padding:80px var(--gut) 22px}
         var m=new Date(Math.min.apply(null,c.map(function(y){return +y.dt}))),cl,tg;
         if(mode==='ayri'){ /* her aşı ayrı günde: başka bir özel aşıya 7 günden yakınsa 7 gün sonraya (uygulama önerisi) */
           var y0=c.filter(function(y){return +y.dt===+m})[0],t=y0.dt;
-          for(var k2=0;k2<20;k2++){var hit=res.filter(function(r){return r.v!==y0.s.o.n&&Math.abs(r.date-t)<GAP*864e5});if(!hit.length)break;t=addD(new Date(Math.max.apply(null,hit.map(function(r){return +r.date}))),GAP)}
+          var mng=/^(acwy|menb)$/.test(y0.s.o.k);
+          for(var k2=0;k2<30;k2++){var hit=res.filter(function(r){return r.v!==y0.s.o.n&&Math.abs(r.date-t)<GAP*864e5}).map(function(r){return +r.date});
+            if(mng)(busy||[]).forEach(function(b){if(Math.abs(b-t)<GAP*864e5)hit.push(+b)});
+            if(!hit.length)break;t=addD(new Date(Math.max.apply(null,hit)),GAP)}
           if(y0.x.lim&&t>y0.x.lim[0]&&y0.dt<=y0.x.lim[0])t=y0.dt;
           cl=[y0];tg=t;
         } else {cl=c.filter(function(y){return y.dt<=addD(m,W)});tg=new Date(Math.max.apply(null,cl.map(function(y){return +y.dt})))}
@@ -1150,10 +1161,13 @@ footer{padding:80px var(--gut) 22px}
     var hd=0;
     $('#wOz').innerHTML=L.length?L.map(function(o){
       var pre='';if(o.k==='rsv'){pre='<p class="oz-h">Aşı dışı korunma · RSV antikoru</p>';hd=1}else if(hd===1){pre='<p class="oz-h">Özel aşılar</p>';hd=2}
-      var st=S.oz[o.k]||(o.ok&&!o.cont?(o.def||'ekle'):'yok');S.oz[o.k]=st;
-      return pre+'<article class="'+(o.ok?'':'no')+'" data-o="'+o.k+'"><h4>'+esc(o.n)+'</h4>'+(o.sci?'<p><b>Bilimsel bilgi (prospektüs, kılavuz):</b> '+esc(o.sci)+'</p><p><b>Uygulama önerisi:</b> '+esc(o.uyg)+'</p>':'<p>'+esc(o.p)+'</p>')+'<p class="sch">'+esc(o.s)+'</p>'+wbox(o)+
+      var st=S.oz[o.k]||(o.ok&&!o.cont?(o.def||'ekle'):'yok');
+      var ro={rota:'rotq',rotq:'rota'}[o.k],rd=ro&&S.oz[ro]==='yapildi'; /* diğer rotavirüs aşısı yapıldıysa bu kart yeşil tikli, seçilemez */
+      if(rd)st='yok';S.oz[o.k]=st;
+      var rdn=rd?L.filter(function(x){return x.k===ro})[0]:null,rdb=rd?'<div class="rdone"><i aria-hidden="true">✓</i><span><b>Rota aşısı yapıldı ('+esc(rdn?rdn.n.replace(/^Rotavirüs \((.*)\)$/,'$1'):'diğer marka')+' ile).</b> Seri aynı aşıyla tamamlanır; bu aşı ayrıca yapılmaz.</span></div>':'';
+      return pre+'<article class="'+(o.ok||rd?'':'no')+'" data-o="'+o.k+'"><h4>'+esc(o.n)+'</h4>'+(o.sci?'<p><b>Bilimsel bilgi (prospektüs, kılavuz):</b> '+esc(o.sci)+'</p><p><b>Uygulama önerisi:</b> '+esc(o.uyg)+'</p>':'<p>'+esc(o.p)+'</p>')+'<p class="sch">'+esc(o.s)+'</p>'+wbox(o)+
         (o.sub===true?'<label class="sub"><input type="checkbox" id="wFlu2"'+(S.flu2?' checked':'')+'> Daha önce en az 2 doz grip aşısı oldu</label>':'')+(o.sub&&o.sub.id?'<label class="sub"><input type="checkbox" id="'+o.sub.id+'"'+(S[o.sub.key]?' checked':'')+'> '+esc(o.sub.txt)+'</label>':'')+
-        (o.ok?'<span class="seg">'+(o.cont?[['yapildi','Yapıldı'],['yok','İstemiyorum']]:[['ekle','Plana ekle'],['yapildi','Yapıldı'],['yok','İstemiyorum']]).map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(st===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>':'')+(st==='yapildi'&&o.dz&&o.dz(ageM(S.dob,TODAY)).length>1?ozRow(o):'')+'</article>';
+        (rd?rdb:o.ok?'<span class="seg">'+(o.cont?[['yapildi','Yapıldı'],['yok','İstemiyorum']]:[['ekle','Plana ekle'],['yapildi','Yapıldı'],['yok','İstemiyorum']]).map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(st===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>':'')+(st==='yapildi'&&o.dz&&o.dz(ageM(S.dob,TODAY)).length>1?ozRow(o):'')+'</article>';
     }).join(''):'<p class="lead">Bu yaş için önerilen özel aşı yok.</p>';
   }
   $('#wOz').addEventListener('click',function(e){
@@ -1291,8 +1305,7 @@ footer{padding:80px var(--gut) 22px}
       if(o.dz){ser.push({o:o,d:o.dz(A),i:0,p:null,note:''});return}
       var kart=o.k==='grip'&&A>=216&&(S.cond.geb||S.cond.kro||A>=780);ozPlan(o).forEach(function(x){out.push({date:x[0],v:o.n,dose:x[1],kind:kart?'takvim':(o.k==='rsv'?'ab':'ozel'),note:kart?'Bakanlık kartında: '+(S.cond.geb?'gebeler':(A>=780?'65 yaş ve üzeri':'risk grubu')):''})});
     });
-    var ozn=ser.filter(function(x){return x.i<x.d.length}).length;
-    ozJoint(ser).forEach(function(x){out.push(x)});
+    var ozn=ser.filter(function(x){return x.i<x.d.length}).length,ozks=ser.filter(function(x){return x.i<x.d.length}).map(function(x){return x.o.k});
 
     /* --- enjeksiyonla yapılan canlı aşılar (BCG, KKK, suçiçeği) ---
        Bilimsel: aynı gün ya da en az 4 hafta ara (CDC/ACIP; Bakanlık kartında 12. ve 48. ayda KKK ile suçiçeği aynı gün).
@@ -1310,6 +1323,10 @@ footer{padding:80px var(--gut) 22px}
       if(moved)skip.push('Enjeksiyonla yapılan iki canlı aşı (BCG, KKK, suçiçeği) aynı güne konmadı, aralarına 4 hafta kondu (uygulama önerisi). Bilimsel olarak aynı gün de yapılabilir (CDC/ACIP); Bakanlık kartında 12. ve 48. ayda KKK ile suçiçeği aynı gündedir.');
     })();
 
+    /* özel aşı günleri, rutin günler belli olduktan sonra (ardışık modelde meningokoklar rutin günlerden uzak tutulur) */
+    var busy=out.filter(function(x){return x.kind==='takvim'||x.kind==='gec'}).map(function(x){return x.date});
+    ozJoint(ser,busy).forEach(function(x){out.push(x)});
+
     /* --- engel durumları --- */
     var ac=activeConds();
     out.forEach(function(x){
@@ -1317,7 +1334,7 @@ footer{padding:80px var(--gut) 22px}
       if(hit.length)x.hk=hit.map(function(c){return c.a}).filter(function(v,i,a){return a.indexOf(v)===i}).join(' ');
     });
     out.sort(function(a,b){return a.date-b.date});
-    return {out:out,skip:skip,A:A,ozd:ozd,ozn:ozn};
+    return {out:out,skip:skip,A:A,ozd:ozd,ozn:ozn,ozks:ozks};
   }
 
   function rel(d){var g=Math.round((d-TODAY)/864e5);if(g<=0)return 'Bugün · ilk fırsatta';if(g<45)return g+' gün sonra';var m=Math.round(g/30.44);if(m<24)return m+' ay sonra';return Math.floor(m/12)+' yıl '+(m%12?m%12+' ay ':'')+'sonra'}
@@ -1346,9 +1363,15 @@ footer{padding:80px var(--gut) 22px}
     if(S.shared) h='<div class="shared"><b>Gönderilen rapor.</b> '+(S.shared.at?fmtS(d0(S.shared.at+'T00:00:00'))+' tarihinde hazırlandı; ':'')+'plan bugünün tarihine göre yeniden hesaplandı. Bilgiler bağlantının içindedir, sunucuda tutulmaz.</div>'+h;
     var ozAny=ozList().some(function(x){return x.ok&&(S.oz[x.k]==='ekle'||S.oz[x.k]==='yapildi')});
     if(ozAny||S.ozOff) h+='<div class="ozt" role="group" aria-label="Özel aşılar"><button type="button" data-ozt="0" aria-pressed="'+(!S.ozOff)+'">Özel aşılar dahil</button><button type="button" data-ozt="1" aria-pressed="'+(!!S.ozOff)+'">Özel aşıları çıkar</button></div>';
-    if(!S.ozOff&&(r.ozn>=2||(S.ozMode&&S.ozMode!=='birlikte'))){var om=S.ozMode||'birlikte',ob=function(v,t){return '<button type="button" data-ozm="'+v+'" aria-pressed="'+(om===v)+'">'+t+'</button>'};
-      h+='<div class="ozm"><span class="k">Özel aşı günleri</span><div class="ozt" role="group" aria-label="Özel aşı günleri">'+ob('birlikte','Hepsi aynı gün')+ob('iki','Rotavirüs ayrı, meningokoklar birlikte')+ob('ayri','Her biri ayrı gün')+'</div>'+
-        '<small>Rotavirüs (Rotarix), Bexsero ve Nimenrix aynı gün yapılabilir; plan sonraki dozları da aynı güne toplar. Bebeğin huzursuz olmasından endişe ediyorsanız ikiye bölün (rotavirüs ayrı, Bexsero ile Nimenrix birlikte) ya da her birini ayrı günde yaptırın (aralarına bir hafta kondu; inaktif aşılar arasında bekleme şartı yoktur). Dozlar yalnız ileri kayar; en kısa aralık ve rotavirüsün 24. hafta sınırı korunur.</small></div>'}
+    var hasM=(r.ozks||[]).indexOf('acwy')>-1&&(r.ozks||[]).indexOf('menb')>-1,hasR=(r.ozks||[]).some(function(k){return /^rot/.test(k)});
+    if(!S.ozOff&&(r.ozn>=2||(S.ozMode&&S.ozMode!=='birlikte'))){var om=S.ozMode||'birlikte',ob=function(v,t,on){return '<button type="button" data-ozm="'+v+'" aria-pressed="'+on+'">'+t+'</button>'};
+      h+='<div class="ozm"><span class="k">Özel aşı günleri</span>';
+      if(hasM) h+='<span class="k2">Bexsero ve Nimenrix</span><div class="ozt" role="group" aria-label="Bexsero ve Nimenrix uygulama modeli">'+ob(om==='iki'?'iki':'birlikte','A · Aynı gün (eş zamanlı)',om!=='ayri')+ob('ayri','B · Ayrı günler (ardışık)',om==='ayri')+'</div>';
+      if(hasR&&(om!=='ayri'||!hasM)) h+='<span class="k2">Rotavirüs</span><div class="ozt" role="group" aria-label="Rotavirüs günü">'+ob('birlikte','Meningokoklarla aynı gün',om==='birlikte')+ob('iki','Ayrı gün',om!=='birlikte')+'</div>';
+      if(!hasM&&!hasR) h+='<div class="ozt" role="group" aria-label="Özel aşı günleri">'+ob('birlikte','Aynı gün',om!=='ayri')+ob('ayri','Ayrı günler',om==='ayri')+'</div>';
+      if(hasM) h+='<div class="mdl"><div'+(om!=='ayri'?' class="on"':'')+'><b>A · Eş zamanlı model</b><p><i>Bilimsel bilgi:</i> Bexsero ile Nimenrix aynı gün, farklı bacaktan yapılabilir; inaktif aşılar arasında bekleme şartı yoktur (CDC/ACIP, SPD). Bexsero diğer aşılarla birlikte yapıldığında ateş, aşı yerinde hassasiyet, iştahsızlık ve huzursuzluk daha sık olur; prospektüs bu yüzden mümkünse ayrı gün yapmanın düşünülebileceğini belirtir (KÜB).</p><p><i>Uygulama önerisi:</i> Sonraki dozlar da aynı güne toplanır. <b>Avantaj:</b> daha az ziyaret, koruma daha erken tamamlanır. <b>Dezavantaj:</b> ateş ve huzursuzluk daha olası; 6 aydan küçükte Bexsero ile koruyucu parasetamol verilir.</p></div>'+
+        '<div'+(om==='ayri'?' class="on"':'')+'><b>B · Ardışık model</b><p><i>Bilimsel bilgi:</i> Ayrı günde yapmak şart değildir, ama ateşin hangi aşıdan olduğu ayırt edilir ve Bexsero’nun ateşi karma aşıların ateşine eklenmez. Bexsero sonrası ateş çoğunlukla ilk 1–2 günde olur.</p><p><i>Uygulama önerisi:</i> Bexsero ile Nimenrix arasına en az 1 hafta konur, ikisi de rutin aşı günlerinden en az 1 hafta uzak tutulur. <b>Avantaj:</b> ateşi yönetmek kolay, rutin aşılarla karışmaz. <b>Dezavantaj:</b> daha sık ziyaret, seri biraz daha geç biter.</p></div></div>';
+      h+='<small>Dozlar yalnız ileri kayar; prospektüsteki en kısa aralıklar ve rotavirüsün 24. hafta sınırı korunur.'+(hasR&&om==='ayri'?' Ardışık modelde rotavirüs de ayrı güne konur; ağızdan verildiği için rutin aşılarla aynı gün olabilir.':'')+'</small></div>'}
     h+=hsum(r,dn);
     h+='<div class="p-head"><div><b>'+n('gec')+'</b><span>Gecikmiş doz</span></div><div><b>'+n('takvim')+'</b><span>Takvimdeki doz</span></div><div><b>'+n('ozel')+'</b><span>Kalan özel aşı dozu</span></div><div><b>'+pend.length+'</b><span>Aşı günü</span></div></div>';
     if(ac.length) h+='<div class="alert"><b>Hekime başvurun.</b> '+(o.some(function(x){return x.hk})?'Seçtiğiniz durumlar nedeniyle “hekim kararı” yazan aşıları aile hekiminiz değerlendirmeden yaptırmayın.':'Seçtiğiniz durum için aşılardan önce aile hekiminizle görüşün.')+'</div>';

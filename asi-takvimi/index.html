@@ -654,6 +654,14 @@ footer{padding:80px var(--gut) 22px}
               </div>
               <small class="hint">Gebelik takip kartında ya da doğum epikrizinde yazar.</small>
             </div>
+            <label class="fld" id="wBwF" for="wBw" hidden><span class="k">Doğum ağırlığı (gram)</span>
+              <input type="number" id="wBw" min="300" max="6500" inputmode="numeric" placeholder="ör. 3200">
+              <small class="hint">Biliyorsanız yazın; 2000 gramın altında hepatit B ve BCG zamanlaması değişir.</small>
+            </label>
+            <label class="fld" id="wBgaF" for="wBga" hidden><span class="k">Doğumdaki gebelik haftası</span>
+              <input type="number" id="wBga" min="22" max="44" inputmode="numeric" placeholder="ör. 39">
+              <small class="hint">34. haftadan önce doğan bebekte BCG günü buna göre hesaplanır.</small>
+            </label>
             <label class="fld" id="wGwF" for="wGw" hidden><span class="k">Gebelik haftası</span>
               <input type="number" id="wGw" min="1" max="42" inputmode="numeric" placeholder="ör. 28">
               <small class="hint">Biliyorsanız yazın; Tdab ve gebelikte RSV aşısının günü buna göre hesaplanır.</small>
@@ -778,10 +786,10 @@ footer{padding:80px var(--gut) 22px}
       <p>Erişkin önerileri güncel literatüre dayanır: ABD ACIP/CDC erişkin aşı takvimi (2 Temmuz 2025 sürümü, Nisan 2026 RSV eki) ve CDC 2026–2027 COVID-19 önerisi. Bakanlık kartı çocukluk dönemi içindir. Kişisel plan bu önerilere göre hesaplanır.</p>
     </header>
     <div class="adult">
-      <article style="--b:var(--sky)"><span class="k">01</span><div><h3>Her erişkin</h3></div><ul><li>Td / Tdab<small>Erişkinlikte 1 kez Tdab, sonra 10 yılda bir Td ya da Tdab; temel seri eksikse 3 doz</small></li><li>Grip<small>Her yıl</small></li><li>COVID-19<small>Güncel sezon aşısı</small></li><li>Hepatit B<small>19–59 yaş; 60 yaş üstünde risk varsa</small></li><li>KKK ve suçiçeği<small>Kayıt ya da bağışıklık kanıtı yoksa</small></li></ul></article>
-      <article style="--b:var(--leaf2)"><span class="k">02</span><div><h3>Yaşa göre</h3></div><ul><li>HPV<small>26 yaşa kadar; 27–45 yaş hekimle birlikte karar</small></li><li>Pnömokok<small>50 yaş ve üzeri, tek doz PCV20 ya da PCV21</small></li><li>Zona (Shingrix)<small>50 yaş ve üzeri, 2 doz</small></li><li>Grip<small>65 yaş ve üzerinde yüksek doz ya da adjuvanlı tercih</small></li><li>RSV<small>75 yaş ve üzeri, tek doz</small></li></ul></article>
-      <article style="--b:var(--sun2)"><span class="k">03</span><div><h3>Gebelik</h3></div><ul><li>Tdab<small>Her gebelikte, 27–36. hafta</small></li><li>Grip<small>Gebeliğin her döneminde</small></li><li>RSV (Abrysvo)<small>32–36. hafta, Eylül–Ocak</small></li><li>Yapılmaz<small>KKK, suçiçeği ve HPV doğumdan sonraya; zona ertelenir</small></li></ul></article>
-      <article style="--b:var(--tq)"><span class="k">04</span><div><h3>Risk grubu ve bağışıklık baskılanması</h3></div><ul><li>Pnömokok<small>19–49 yaşta kronik hastalık, sigara, bağışıklık baskılanması</small></li><li>Zona (Shingrix)<small>19 yaş ve üzeri, bağışıklığı baskılanmış</small></li><li>RSV<small>50–74 yaşta ağır RSV riski</small></li><li>Hepatit A, meningokok<small>Karaciğer hastalığı, dalak yokluğu, HIV, seyahat</small></li><li>Canlı aşılar yapılmaz<small>KKK, suçiçeği</small></li></ul></article>
+      <article style="--b:var(--sky)"><span class="k">01</span><div><h3>Her erişkin</h3></div><ul><li>Td / Tdab<small>Erişkinlikte 1 kez Tdab, sonra 10 yılda bir Td ya da Tdab; temel seri eksikse 3 doz</small></li><li>Grip<small>Her yıl</small></li><li>COVID-19<small>Güncel sezon aşısı</small></li><li>Hepatit B<small>19–59 yaş rutin; 60 yaş ve üzerinde risk varsa önerilir, yoksa isteğe göre</small></li><li>KKK ve suçiçeği<small>Kayıt ya da bağışıklık kanıtı yoksa</small></li></ul></article>
+      <article style="--b:var(--leaf2)"><span class="k">02</span><div><h3>Yaşa göre</h3></div><ul><li>HPV<small>26 yaşa kadar; 27–45 yaş hekimle birlikte karar</small></li><li>Pnömokok<small>50 yaş ve üzeri, önceki aşılara göre; aşısızda tek doz PCV20 ya da PCV21, ya da PCV15 ve 1 yıl sonra PPSV23</small></li><li>Zona (Shingrix)<small>50 yaş ve üzeri, 2 doz; zona geçirmiş olana da</small></li><li>Grip<small>65 yaş ve üzerinde yüksek doz, rekombinant ya da adjuvanlı tercih</small></li><li>RSV<small>75 yaş ve üzeri, tek doz</small></li></ul></article>
+      <article style="--b:var(--sun2)"><span class="k">03</span><div><h3>Gebelik</h3></div><ul><li>Tdab<small>Her gebelikte, 27–36. hafta</small></li><li>Grip<small>Gebeliğin her döneminde</small></li><li>RSV (Abrysvo)<small>ACIP/CDC: 32+0 ile 36+6. hafta; Eylül–Ocak penceresi ABD’deki RSV sezonuna göre</small></li><li>Yapılmaz (canlı aşı)<small>KKK, suçiçeği; doğumdan sonra</small></li><li>Ertelenir<small>HPV’nin kalan dozları ve zona, doğumdan sonra</small></li></ul></article>
+      <article style="--b:var(--tq)"><span class="k">04</span><div><h3>Risk grubu ve bağışıklık baskılanması</h3></div><ul><li>Pnömokok<small>19–49 yaşta kronik hastalık, sigara, bağışıklık baskılanması</small></li><li>Zona (Shingrix)<small>19 yaş ve üzeri, bağışıklığı baskılanmış</small></li><li>RSV<small>50–74 yaşta ağır RSV riski</small></li><li>Hepatit A<small>Kronik karaciğer hastalığı, HIV, seyahat, iş riski; isteyen her erişkin</small></li><li>Meningokok ACWY<small>Dalak yokluğu, HIV, kompleman bozukluğu ya da inhibitörü, hac ve umre, yurtta kalan öğrenci</small></li><li>Meningokok B<small>Dalak yokluğu, kompleman bozukluğu ya da inhibitörü</small></li><li>Hib<small>Dalak yokluğu, kök hücre nakli</small></li><li>Canlı aşılar<small>Yalnız ağır bağışıklık baskılanmasında yapılmaz (KKK, suçiçeği); diğer risk gruplarında engel değildir</small></li></ul></article>
     </div>
   </section>
 
@@ -913,7 +921,8 @@ footer{padding:80px var(--gut) 22px}
     {k:'trb',lv:'onlem',t:'Trombositopeni ya da trombositopenik purpura öyküsü',a:'KKK önlem alınarak yapılır.',vx:['KKK']},
     {k:'ens',lv:'kesin',t:'Boğmaca içeren aşıdan sonra ensefalopati geçirdi',a:'Boğmaca bileşeni çıkarılarak takvime devam edilir.',vx:['DaBT','Tdab']},
     {k:'dbt',lv:'onlem',t:'Önceki karma aşıdan sonra 48 saat içinde 40,5 °C ve üzeri ateş, havale, gevşeklik ve tepkisizlik ya da 3 saatten uzun durmayan ağlama',a:'Boğmaca içeren aşılar önlem alınarak yapılır.',vx:['DaBT','Tdab']},
-    {k:'kro',lv:'bilgi',t:'Kronik hastalık (kalp, akciğer, böbrek, karaciğer, diyabet, dalağın olmaması vb.)',a:'Aşıya engel değildir; risk grubu aşıları plana eklenir.',vx:[]},
+    {k:'kro',lv:'bilgi',t:'Kronik hastalık (kalp, akciğer, böbrek, karaciğer, diyabet vb.)',a:'Aşıya engel değildir; risk grubu aşıları plana eklenir.',vx:[]},
+    {k:'asp',lv:'bilgi',t:'Dalağı alınmış ya da çalışmıyor (orak hücre hastalığı dahil)',a:'Aşıya engel değildir; pnömokok, meningokok ACWY ve B, Hib ek aşıları gerekir.',vx:[]},
     {k:'sig',lv:'bilgi',t:'Sigara içiyor ya da alkol kullanım bozukluğu var',a:'Aşıya engel değildir; 50 yaşından önce de pnömokok aşısı önerilir (CDC/ACIP).',vx:[],min:216},
     {k:'sag',lv:'bilgi',t:'Sağlık çalışanı ya da sağlık öğrencisi',a:'Aşıya engel değildir; KKK ve suçiçeğinde 2 doz kanıtı, hepatit B serisi ve yıllık grip önerilir (CDC/ACIP).',vx:[],min:216},
     {k:'pre',lv:'bilgi',t:'Prematüre ya da 2000 gramın altında doğdu',a:'Aşılama ertelenmez; Hep-B ve BCG zamanlamasını hekiminiz belirler.',vx:[]}
@@ -950,7 +959,7 @@ footer{padding:80px var(--gut) 22px}
 
   /* ---- durum ---- */
   var FILL=false;
-  var S={pid:null,nm:'',shared:null,ozOff:false,ozMode:'birlikte',tk:null,dd:{},dob:null,sex:null,hb:null,cond:{},done:{},oz:{},ozk:{},ozd:{},flu2:false,adult:{},gw:null};
+  var S={pid:null,nm:'',shared:null,ozOff:false,ozMode:'birlikte',tk:null,dd:{},dob:null,sex:null,hb:null,cond:{},done:{},oz:{},ozk:{},ozd:{},flu2:false,adult:{},gw:null,bw:null,bga:null};
   var TODAY=d0(new Date());
   /* yapılmış dozun tarihi: girildiyse o gün, girilmediyse takvimdeki gün */
   function ddate(k,m){var v=S.dd&&S.dd[k];if(v&&/^\d{4}-\d\d-\d\d$/.test(v)){var x=d0(v+'T00:00:00');if(x>=S.dob&&x<=TODAY)return x}return addM(S.dob,m)}
@@ -970,6 +979,8 @@ footer{padding:80px var(--gut) 22px}
   /* gebelik haftası: yalnız gebelik işaretliyken sorulur */
   function gwShow(){$('#wGwF').hidden=!S.cond.geb;if(!S.cond.geb){S.gw=null;$('#wGw').value=''}}
   $('#wConds').addEventListener('change',function(e){var c=e.target.dataset.c;if(c){S.cond[c]=e.target.checked;if(c==='geb')gwShow()}});
+  $('#wBw').addEventListener('input',function(){var v=parseInt(this.value,10);S.bw=v>=300&&v<=6500?v:null});
+  $('#wBga').addEventListener('input',function(){var v=parseInt(this.value,10);S.bga=v>=22&&v<=44?v:null});
   $('#wGw').addEventListener('input',function(){var v=parseInt(this.value,10);S.gw=v>=1&&v<=42?v:null});
   $('#wDob').max=ymd(TODAY);
   $('#wDob').addEventListener('input',function(){
@@ -979,6 +990,7 @@ footer{padding:80px var(--gut) 22px}
     $('#wSexF').hidden=!(A!==null&&A>=120);if($('#wSexF').hidden)S.sex=null;
     $$('#wSex button').forEach(function(x){if($('#wSexF').hidden)x.setAttribute('aria-pressed','false');if(x.dataset.v==='k')x.textContent=A!==null&&A>=216?'Kadın':'Kız'});
     $('#wHbF').hidden=!(A!==null&&A<24);if($('#wHbF').hidden){S.hb=null;$$('#wHb button').forEach(function(x){x.setAttribute('aria-pressed','false')})}
+    $('#wBwF').hidden=$('#wBgaF').hidden=$('#wHbF').hidden;if($('#wBwF').hidden){S.bw=S.bga=null;$('#wBw').value=$('#wBga').value=''}
     drawConds();
   });
   $('#wSex').addEventListener('click',function(e){
@@ -1022,14 +1034,15 @@ footer{padding:80px var(--gut) 22px}
   /* adım 2: geçmiş aşılar */
   /* erişkin geçmiş soruları: güncel erişkin kılavuzuna göre (CDC/ACIP); pnömokok soruları yalnız aşı gerektiğinde sorulur */
   function adultQ(A){
-    var c=S.cond,pn=A>=600||c.kro||c.imm||c.ste||c.sig,q=[
+    var c=S.cond,pn=A>=600||c.kro||c.imm||c.ste||c.sig||c.asp,q=[
       {k:'td3',t:'En az 3 doz tetanos-difteri aşısı oldum',s:'Çocuklukta tamamlanan aşılar da sayılır'},
       {k:'td10',t:'Son 10 yıl içinde Td ya da Tdab aşısı oldum',s:''},
       {k:'tdap',t:'18 yaşından sonra boğmacalı Tdab aşısı oldum',s:'Boostrix ya da Adacel; gebelikte yapılan da sayılır'},
       {k:'grip',t:'Bu sezon grip aşısı oldum',s:''}];
     if(pn) q.push(
       {k:'pcv20',t:'PCV20 ya da PCV21 pnömokok aşısı oldum',s:'Prevenar 20; PCV21 Capvaxive'},
-      {k:'pcv13',t:'PCV13 ya da PCV15 pnömokok aşısı oldum',s:'Prevenar 13 ya da Vaxneuvance'},
+      {k:'pcv15',t:'PCV15 pnömokok aşısı oldum',s:'Vaxneuvance'},
+      {k:'pcv13',t:'PCV13 pnömokok aşısı oldum',s:'Prevenar 13'},
       {k:'ppsv',t:'PPSV23 pnömokok aşısı oldum',s:'Pneumovax 23'});
     q.push(
       {k:'kkk',t:'Kızamık-kızamıkçık-kabakulak (KKK) aşısı oldum',s:'Kayıtlı en az 1 doz'},
@@ -1180,7 +1193,7 @@ footer{padding:80px var(--gut) 22px}
       var zi=A<600,m3=function(n){return function(p){return addM(p,n)}};
       L.push({k:'zona',n:'Zona (Shingrix)',ok:true,rt:true,def:S.cond.geb?'bos':'ekle',
         warn:S.cond.geb?['Gebelikte ertelenir','Gebelikte yeterli veri yok; doğumdan sonraya bırakılması önerilir (CDC/ACIP).']:null,
-        sci:'Canlı olmayan (rekombinant) aşı, 2 doz. 50 yaş ve üzerindeki herkese, bağışıklığı baskılanmış ya da baskılanacak 19 yaş ve üzerindekilere önerilir. Dozlar arası 2–6 ay; daha kısa şema gerekirse bağışıklığı baskılanmışta 1–2 ay. Daha önce zona geçirmiş ya da eski canlı zona aşısı olmuş olana da yapılır (CDC/ACIP).',
+        sci:'Canlı olmayan (rekombinant) aşı, 2 doz. 50 yaş ve üzerindeki herkese, bağışıklığı baskılanmış ya da baskılanacak 19 yaş ve üzerindekilere önerilir. Dozlar arası 2–6 ay; daha kısa şema gerekirse bağışıklığı baskılanmışta 1–2 ay. Daha önce zona geçirmiş ya da eski canlı zona aşısı olmuş olana da yapılır. 2. doz geciktiyse seri yeniden başlanmaz, 2. doz hemen yapılır (CDC/ACIP).',
         uyg:zi?'Bağışıklığı baskılayan tedavi başlamadan önce yapılması tercih edilir; zamanlamayı hekiminiz belirler.':'2. doz 2 ay sonra. Canlı aşı olmadığı için diğer aşılarla aynı gün yapılabilir.',
         s:'2 doz, '+(zi?'1–2 ay ara':'2–6 ay ara'),
         dz:function(){return [{l:'1. doz'},{l:'2. doz',g:m3(zi?1:2)}]}});
@@ -1212,8 +1225,8 @@ footer{padding:80px var(--gut) 22px}
       var g65=A>=780;
       L.push({k:'grip',n:'Grip (mevsimsel · Vaxigrip, Influvac, Fluarix)',ok:true,rt:true,
         sci:'Her yıl 1 doz; 18 yaş ve üzeri tüm erişkinlere önerilir. Gebelikte her dönemde yapılabilir (inaktif aşı). 65 yaş ve üzerinde yüksek doz, adjuvanlı ya da rekombinant aşı tercih edilir (CDC/ACIP).',
-        uyg:g65?'Yüksek doz ya da adjuvanlı aşı bulunamazsa standart aşı ertelenmeden yapılır. Sezon Ekim–Mart.':'Sezon başında, tercihen Ekim–Kasım’da; sezon boyunca geç kalınmış sayılmaz.',
-        s:'Yılda 1 doz'+(g65?' · yüksek doz ya da adjuvanlı tercih':''),
+        uyg:g65?'Yüksek doz, rekombinant ya da adjuvanlı aşı bulunamazsa standart aşı ertelenmeden yapılır. Sezon Ekim–Mart.':'Sezon başında, tercihen Ekim–Kasım’da; sezon boyunca geç kalınmış sayılmaz.',
+        s:'Yılda 1 doz'+(g65?' · yüksek doz, rekombinant ya da adjuvanlı tercih':''),
         plan:function(){return [[fluStart(TODAY),'Bu sezonun dozu']]}});
     } else if(A>=6){
       var risk=S.cond.kro;
@@ -1227,7 +1240,7 @@ footer{padding:80px var(--gut) 22px}
       var rs=gw?mx(TODAY,addD(TODAY,(32-gw)*7)):TODAY;if(!sez(rs))rs=d0(new Date(rs.getFullYear(),8,1));
       var re=gw?addD(TODAY,(36-gw)*7+6):null,rok=!re||rs<=re;
       L.push({k:'rsvg',n:'RSV aşısı (gebelikte · Abrysvo)',ok:rok,rt:true,
-        sci:'Gebelikte tek doz Abrysvo; anneden geçen antikor bebeği doğumdan sonraki ilk aylarda korur. ABD (CDC/ACIP): 32–36. hafta, Eylül–Ocak arasında. Avrupa prospektüsü ve SPD: 24–36. hafta. Doğum aşıdan en az 14 gün sonra olursa bebeğe nirsevimab genelde gerekmez. Sonraki gebeliklerde tekrarı şu an önerilmez; o bebeklere nirsevimab yapılır.',
+        sci:'Gebelikte tek doz Abrysvo; anneden geçen antikor bebeği doğumdan sonraki ilk aylarda korur. ABD (CDC/ACIP): 32+0 ile 36+6. hafta arası; Eylül–Ocak penceresi ABD’deki RSV sezonuna göredir. Türkiye’de RSV sezonu çoğunlukla Ekim–Mart arasıdır (SPD). Avrupa prospektüsü ve SPD: 24–36. hafta. Doğum aşıdan en az 14 gün sonra olursa bebeğe nirsevimab genelde gerekmez. Sonraki gebeliklerde tekrarı şu an önerilmez; o bebeklere nirsevimab yapılır.',
         uyg:gw?(rok?'Gebelik haftanıza göre en erken uygun gün hesaplandı (32. hafta ve Eylül–Ocak penceresi).':'Bu gebelikte 32–36. hafta Eylül–Ocak penceresine denk gelmiyor; bebeğe doğumdan sonra nirsevimab yapılır.'):'Gebelik haftanızı 1. adımda girerseniz tarih hesaplanır. 32–36. hafta, Eylül–Ocak arasında; haftayı hekiminiz belirler.',
         s:rok?'Tek doz, gebelikte'+(gw?' · '+(rs>TODAY?'32. haftada':'şimdi'):''):'Bu gebelikte uygun pencere yok',
         plan:function(){return [[rs,'Gebelikte tek doz']]}});
@@ -1294,16 +1307,18 @@ footer{padding:80px var(--gut) 22px}
         skip.push('Td: son 10 yıl içinde yapılmış; 10 yılda bir tekrarlanır.');
         if(ad.tdap!==true) put('Tdab','1 doz',T,null,(ad.tdap==='u'?'Hatırlanmıyor: yapılmamış sayıldı. ':'')+'Erişkinlikte hiç Tdab yapılmadıysa son Td’yi beklemeden 1 doz Tdab (CDC/ACIP). Tdab bulunamazsa sıradaki 10 yıllık rapel Tdab olarak yapılır.');
       }
-      /* pnömokok: 50 yaş ve üzeri herkes, 19–49 yaş risk grubu (ACIP Ekim 2024) */
-      var pn=A>=600||c.kro||imm||c.sig,pv=function(k){return ad[k]===true},pi=imm?'8 hafta':'1 yıl';
-      var pw=A<600?'50 yaşından önce risk durumu nedeniyle. ':'';
+      /* pnömokok: 50 yaş ve üzeri herkes, 19–49 yaş risk grubu (ACIP Ekim 2024); önceki aşılara göre (CDC erişkin takvim notları) */
+      var ic=imm||c.asp,pn=A>=600||c.kro||ic||c.sig,pv=function(k){return ad[k]===true},pi=ic?'8 hafta':'1 yıl';
+      var pw=A<600?'50 yaşından önce risk durumu nedeniyle. ':'',pu=(ad.pcv20==='u'||ad.pcv15==='u'||ad.pcv13==='u'||ad.ppsv==='u')?'Hatırlanmıyor: yapılmamış sayıldı. ':'';
       if(pn){
         if(pv('pcv20')) skip.push('Pnömokok: PCV20 ya da PCV21 yapılmış; başka doz gerekmez (CDC/ACIP).');
-        else if(pv('pcv13')&&pv('ppsv')) put('Pnömokok','PCV20 ya da PCV21',T,null,pw+'Önceki PCV13 ve PPSV23’ten en az 5 yıl sonra tek doz; seri 65 yaşından sonra tamamlandıysa hekimle birlikte karar verilir (CDC/ACIP).','hekim');
-        else if(pv('pcv13')) put('Pnömokok','PCV20/PCV21 ya da PPSV23',T,null,pw+'Önceki aşı PCV13 ise en az 1 yıl sonra PCV20 ya da PCV21; PCV15 ise en az '+pi+' sonra PPSV23. Hangisi olduğuna aşı kartından bakın (CDC/ACIP).','hekim');
-        else if(pv('ppsv')) put('Pnömokok','PCV20 ya da PCV21',T,null,pw+'PPSV23’ten en az 1 yıl sonra tek doz; PCV15 yapılırsa sonra yeniden PPSV23 gerekmez (CDC/ACIP).');
-        else if(ad.pnk===true&&ad.pcv20===undefined&&ad.pcv13===undefined&&ad.ppsv===undefined) put('Pnömokok','Türüne göre',T,null,'Pnömokok aşısı yapılmış, türü bilinmiyor: aşı kartından PCV20/21, PCV13/15 ya da PPSV23 olduğuna bakın; gerekip gerekmediğini hekiminiz belirler (CDC/ACIP).','hekim');
-        else put('Pnömokok','PCV20 ya da PCV21, tek doz',T,null,((ad.pcv20==='u'||ad.pcv13==='u'||ad.ppsv==='u')?'Hatırlanmıyor: yapılmamış sayıldı. ':'')+pw+'Tek doz yeterli. Alternatif: PCV15 ve en az '+pi+' sonra PPSV23 (CDC/ACIP, Ekim 2024: 50 yaş ve üzeri herkes).');
+        else if(pv('pcv15')&&pv('ppsv')) skip.push('Pnömokok: PCV15 ve PPSV23 yapılmış; seri tamam (CDC/ACIP).');
+        else if(pv('pcv15')) put('Pnömokok','PPSV23 (Pneumovax 23)',T,null,pw+'PCV15’ten en az '+pi+' sonra tek doz PPSV23; böylece seri tamamlanır (CDC/ACIP).'+(ic?' Bağışıklık baskılanması ve dalak yokluğunda en kısa aralık 8 haftadır.':' Bağışıklık baskılanması, dalak yokluğu, BOS kaçağı ya da koklear implantta en kısa aralık 8 haftadır.')+' PCV15 tarihini aşı kartından kontrol edin.');
+        else if(pv('pcv13')&&pv('ppsv')) put('Pnömokok','PCV20 ya da PCV21',T,null,pw+'Son pnömokok aşısından en az 5 yıl sonra tek doz. PCV13 ve PPSV23’ün ikisi de 65 yaşından sonra yapıldıysa ek doz hekimle birlikte karar verilir (CDC/ACIP).',A>=780?'hekim':undefined);
+        else if(pv('pcv13')) put('Pnömokok','PCV20 ya da PCV21',T,null,pw+'Son PCV13’ten en az 1 yıl sonra tek doz; PPSV23 gerekmez (CDC/ACIP). PCV13 tarihini aşı kartından kontrol edin.');
+        else if(pv('ppsv')) put('Pnömokok','PCV20, PCV21 ya da PCV15',T,null,pw+'PPSV23’ten en az 1 yıl sonra tek doz; PCV15 yapılırsa sonra yeniden PPSV23 gerekmez (CDC/ACIP).');
+        else if(ad.pnk===true&&ad.pcv20===undefined&&ad.pcv15===undefined&&ad.pcv13===undefined&&ad.ppsv===undefined) put('Pnömokok','Türüne göre',T,null,'Pnömokok aşısı yapılmış, türü bilinmiyor: aşı kartından PCV20/21, PCV15, PCV13 ya da PPSV23 olduğuna bakın; gerekip gerekmediğini hekiminiz belirler (CDC/ACIP).','hekim');
+        else put('Pnömokok','PCV20 ya da PCV21, tek doz',T,null,pu+pw+'Aşısız ya da geçmişi bilinmeyende tek doz PCV20 ya da PCV21; ya da PCV15 ve en az '+pi+' sonra PPSV23 (CDC/ACIP, Ekim 2024).');
       }
       /* hepatit B: 19–59 yaş herkes; 60 yaş ve üzeri risk varsa ya da isteyene (CDC/ACIP 2022) */
       var hbv=ad.hepb;
@@ -1314,7 +1329,7 @@ footer{padding:80px var(--gut) 22px}
         else put('Hepatit B','',T,null,'60 yaş ve üzerinde risk etkeni (kronik karaciğer ya da böbrek hastalığı, HIV, hepatit C, sağlık çalışanı) varsa önerilir, diyabette hekimle birlikte karar verilir; risk yoksa isteyen yaptırabilir (CDC/ACIP). '+hn,'hekim');
       }
       /* KKK ve suçiçeği: kayıt ya da bağışıklık kanıtı yoksa (CDC/ACIP); canlı aşı, gebelikte ve bağışıklık baskılanmasında yapılmaz */
-      var nogeb='Gebelikte yapılmaz (canlı aşı); doğumdan sonra yapılır. ',noimm='Bağışıklık baskılanmasında canlı aşı yapılmaz; hekiminiz değerlendirir. ';
+      var nogeb='Gebelikte yapılmaz (canlı aşı); doğumdan sonra yapılır. ',noimm='Ağır bağışıklık baskılanmasında (kemoterapi, nakil, yüksek doz kortizon, CD4 200’ün altında HIV gibi) canlı aşı yapılmaz; CD4 200 ve üzeri HIV’de yapılabilir, hekiminiz değerlendirir (CDC/ACIP). ';
       if(ad.kkk===true) skip.push('KKK: yapılmış olarak işaretlendi.');
       else if(by<1957) skip.push('KKK: 1957’den önce doğanlar kızamığa bağışık sayılır (CDC/ACIP).');
       else{var kn=(ad.kkk==='u'?'Hatırlanmıyor: yapılmamış sayıldı; istenirse önce kanda kızamık, kızamıkçık ve kabakulak IgG bakılır. ':'')+'Kayıtlı doz ya da bağışıklık kanıtı yoksa 1 doz; sağlık çalışanı, üniversite öğrencisi ve yurt dışına gidenlere 4 hafta arayla 2 doz. Fazladan doz zararsızdır (CDC/ACIP).';
@@ -1328,7 +1343,11 @@ footer{padding:80px var(--gut) 22px}
         else if(gb) skip.push('Suçiçeği: '+nogeb+vn);
         else{var v1=put('Suçiçeği','1. doz',T,null,vn);put('Suçiçeği','2. doz',T,addD(v1,28))}}
       /* meningokok: yalnız belirli risklerde (CDC/ACIP) */
-      if(c.kro||imm) put('Meningokok','',T,null,'Dalağı olmayan ya da çalışmayan, kompleman eksikliği olan, kompleman inhibitörü kullanan ya da HIV ile yaşayanlara MenACWY (Nimenrix) 8 hafta arayla 2 doz ve 5 yılda bir rapel; MenB (Bexsero) da önerilir. Hac ve umre için ve yurtta kalan üniversite öğrencilerine de MenACWY yapılır (CDC/ACIP).','hekim');
+      if(c.asp){ /* dalak yokluğu: MenACWY 2 doz, MenB, Hib (CDC/ACIP erişkin takvimi) */
+        var ma=put('Meningokok ACWY (Nimenrix)','1. doz',T,null,'Dalak yokluğunda 8 hafta arayla 2 doz, sonra risk sürdükçe 5 yılda bir rapel (CDC/ACIP).');put('Meningokok ACWY (Nimenrix)','2. doz',T,addD(ma,56));
+        var mb=put('Meningokok B (Bexsero)','1. doz',T,null,'Dalak yokluğunda 1 ay arayla 2 doz; 1 yıl sonra rapel, sonra risk sürdükçe 2–3 yılda bir (CDC/ACIP).');put('Meningokok B (Bexsero)','2. doz',T,addM(mb,1));
+        put('Hib','Tek doz',T,null,'Daha önce Hib aşısı olmadıysa 1 doz; planlı dalak ameliyatında ameliyattan en az 14 gün önce (CDC/ACIP).');
+      } else if(imm) put('Meningokok','',T,null,'HIV ile yaşayanlara MenACWY (Nimenrix) 8 hafta arayla 2 doz ve 5 yılda bir rapel; kompleman eksikliği ya da kompleman inhibitörü (ekulizumab, ravulizumab) kullananlara MenACWY ve MenB (Bexsero). Kök hücre naklinden sonra Hib 3 doz. Gerekliliğini hekiminiz belirler (CDC/ACIP).','hekim');
     } else {
       /* --- Difteri-boğmaca-tetanos-polio-Hib omurgası --- */
       var dk=['dtp1','dtp2','dtp3','dtp4','dtp5'],dm=[2,4,6,18,48],last=null,D=0;
@@ -1359,14 +1378,15 @@ footer{padding:80px var(--gut) 22px}
 
       /* --- Hepatit B --- */
       var hb=(dn('hepb0')?1:0)+(old?(dn('hepb1')?1:0)+(dn('hepb2')?1:0):['dtp1','dtp2','dtp3','dtp4'].filter(dn).length);
+      var lbw=S.bw?S.bw<2000:(S.cond.pre?null:false),nsay=' 2000 gramın altında bu doz seriye sayılmaz; seri 1. ayda yeniden başlar (CDC/ACIP).';
       if(!dn('hepb0')&&days<=3){
-        if(S.hb==='p') put('Hep-B + HBIG','Doğumda',B,null,'Anne HBsAg pozitif: ilk 12 saat içinde; HBIG aşıdan farklı bacağa','takvim');
-        else if(S.hb==='u') put('Hep-B','Doğum dozu',B,null,'Anne HBsAg bilinmiyor: ilk 12 saat içinde; anneye hemen HBsAg testi','takvim');
-        else put('Hep-B','Doğum dozu',B,null,'İlk 72 saat içinde (tercihen ilk 24 saat)','takvim');
+        if(S.hb==='p') put('Hep-B + HBIG','Doğumda',B,null,'Anne HBsAg pozitif: ilk 12 saat içinde; HBIG aşıdan farklı bacağa.'+(lbw?nsay:''),'takvim');
+        else if(S.hb==='u') put(lbw?'Hep-B + HBIG':'Hep-B','Doğum dozu',B,null,lbw?'Anne HBsAg bilinmiyor ve bebek 2000 gramın altında: ilk 12 saat içinde aşı ve HBIG (aşıdan farklı bacağa); anneye hemen HBsAg testi.'+nsay:'Anne HBsAg bilinmiyor: ilk 12 saat içinde; anneye hemen HBsAg testi','takvim');
+        else put('Hep-B','Doğum dozu',B,null,'İlk 72 saat içinde (tercihen ilk 24 saat).'+(lbw&&S.hb==='n'?' Anne HBsAg negatif ve bebek 2000 gramın altında: bu doz seriye sayılmaz (CDC/ACIP); ilk dozun 1. aya ya da taburculuğa ertelenmesi önerilebilir (Türk Neonatoloji Derneği 2026, CDC/ACIP). 2, 4, 6 ve 18. aydaki altılı karma seriyi tamamlar; hekiminiz karar verir.':''),'takvim');
         hb++}
       if(A<24&&(S.hb==='p'||S.hb==='u')){
-        if(S.hb==='u'&&days<=7) put('Annede HBsAg testi','Aşı değil',T,null,'Sonuç pozitifse bebeğe en geç 7. günde HBIG yapılır','hekim');
-        if((S.hb==='p'||S.cond.pre)&&A<2&&!dn('hepb1')) put('Hep-B (tekli)','1. ay',addM(B,1),null,S.hb==='p'?'Anne HBsAg pozitif: 1. ay sonunda 2. Hep-B dozu, sonra 2. aydan itibaren altılı karma (Bakanlık, 19.03.2025)':'2000 gramın altında doğan bebekte ek doz; sonra altılı karmayla devam',S.hb==='p'?'takvim':'hekim');
+        if(S.hb==='u'&&days<=7) put('Annede HBsAg testi','Aşı değil',T,null,'Sonuç pozitifse bebeğe en geç 7. günde HBIG yapılır'+(lbw?'; 2000 gramın altındaki bebeğe HBIG beklenmeden ilk 12 saatte yapılır':''),'hekim');
+        if((S.hb==='p'||lbw!==false)&&A<2&&!dn('hepb1')) put('Hep-B (tekli)','1. ay',addM(B,1),null,S.hb==='p'?'Anne HBsAg pozitif: 1. ay sonunda 2. Hep-B dozu, sonra 2. aydan itibaren altılı karma (Bakanlık, 19.03.2025)':(lbw?'Anne HBsAg bilinmiyor ve bebek 2000 gramın altında: doğum dozu sayılmadığı için 1. ayda ek doz; sonra altılı karmayla devam (CDC/ACIP)':'Prematüre doğumda doğum ağırlığı 2000 gramın altındaysa 1. ayda ek doz gerekir; doğum ağırlığını girin ya da hekiminize sorun'),S.hb==='p'||lbw?'takvim':'hekim');
         if(S.hb==='p') put('HBsAg ve anti-HBs testi','Aşı değil',addM(B,9),null,'Seri bitince 9–12. ayda; anti-HBs 10 mIU/mL altındaysa yeniden aşılanır','hekim');
       }
       var hb6=out.filter(function(x){return x.v==='DaBT-İPA-Hib-HepB'}).length;
@@ -1377,8 +1397,14 @@ footer{padding:80px var(--gut) 22px}
 
       /* --- BCG (GBP Genelgesi) --- */
       if(!dn('bcg')){
-        if(A<3) put('BCG','I',nat(2),null,S.cond.pre?'Prematürede zamanlamayı hekiminiz belirler':'');
-        else if(A<72) put('TCT (PPD) ve sonucuna göre BCG','',T,null,'3 aydan sonra BCG, tüberkülin cilt testi sonucuna göre yapılır');
+        if(A<3){
+          var bd=nat(2),bn=[],bk;
+          if(S.bga&&S.bga<34){var pma=addD(B,(34-S.bga)*7);if(pma>bd)bd=pma;bn.push(S.bga+'. haftada doğdu: düzeltilmiş 34. haftayı doldurmuş ve en az 2 aylık olmalı')}
+          if(lbw){bn.push('bebek 2000 grama ulaşmış olmalı; tartıyla hekiminiz karar verir');bk='hekim'}
+          else if(lbw===null){bn.push('prematürede zamanlamayı hekiminiz belirler; doğum ağırlığını ve haftasını girin');bk='hekim'}
+          put('BCG',bk?'I · en erken':'I',bd,null,bn.length?bn.join('; ').replace(/^./,function(c){return c.toUpperCase()})+' (Türk Neonatoloji Derneği 2026).':'',bk);
+        }
+        else if(A<72) put('TCT (PPD) ve sonucuna göre BCG','',T,null,'3 aydan sonra BCG, tüberkülin cilt testi (PPD) sonucuna göre yapılır; test 2–3 gün sonra okunur (Bakanlık genelgesi, SPD aşısız çocuk takvimi)');
         else skip.push('BCG: 6 yaşından büyük aşısız çocukta gerekmez (Bakanlık genelgesi).');
       }
 
@@ -1418,6 +1444,7 @@ footer{padding:80px var(--gut) 22px}
       /* --- Hepatit A (SPD dipnot d) --- */
       var la=null;[['hepa1','I',18],['hepa2','II',24]].forEach(function(x){if(dn(x[0])){la=ddate(x[0],x[2]);return}la=put('Hep-A',x[1],nat(x[2]),la?addM(la,6):null)});
       if(S.cond.kro) put('Grip ve pnömokok','',T,null,'Kronik hastalıkta risk grubu aşıları için hekiminize danışın','hekim');
+      if(S.cond.asp) put('Dalak yokluğu aşıları','',T,null,'Pnömokok, meningokok ACWY ve B, Hib ek dozları gerekir; şemayı yaşa göre hekiminiz planlar (SPD).','hekim');
     }
 
     /* --- özel aşılar --- */
@@ -1509,6 +1536,8 @@ footer{padding:80px var(--gut) 22px}
     if(ac.length) h+='<div class="alert"><b>Hekime başvurun.</b> '+(o.some(function(x){return x.hk})?'Seçtiğiniz durumlar nedeniyle “hekim kararı” yazan aşıları aile hekiminiz değerlendirmeden yaptırmayın.':'Seçtiğiniz durum için aşılardan önce aile hekiminizle görüşün.')+'</div>';
     if(r.A<24&&S.hb==='p') h+='<div class="hbw"><b>Anne HBsAg pozitif: planı hekiminiz yapar.</b>Bebeğe doğumda ilk 12 saat içinde Hep-B aşısı ve HBIG (aşıdan farklı bacağa) yapılır. 1. ay sonunda ayrıca tekli Hep-B (2. doz), sonra 2, 4, 6 ve 18. ayda altılı karma (Bakanlık). Seri bitince 9–12. ayda HBsAg ve anti-HBs testi. Aşağıdaki liste genel takvimdir; hekiminizin planını izleyin.</div>';
     if(r.A<24&&S.hb==='u') h+='<div class="hbw"><b>Annenin HBsAg sonucu bilinmiyor: yenidoğan hemen hekim tarafından değerlendirilmeli.</b>Bebeğe ilk 12 saat içinde Hep-B aşısı yapılır ve anneye hemen HBsAg testi yapılır. Sonuç pozitifse bebeğe en geç 7. günde HBIG verilir ve 1. ay sonunda ayrıca tekli Hep-B yapılır. 2000 gramın altındaki bebeğe doğumda aşıyla birlikte HBIG de yapılır ve 1. ayda ek tekli Hep-B gerekir.</div>';
+    var und=r.A<216&&natList(S.dob).filter(function(x){return /^(kkk|vzv)/.test(x.k)&&S.done[x.k]===true&&!S.dd[x.k]&&addM(S.dob,x.m)>=addM(TODAY,-6)}).map(function(x){return x.v+' '+x.d}).join(', ');
+    if(und) h+='<div class="alert"><b>'+esc(und)+': tarih girilmedi, takvimdeki gününde yapıldığı varsayıldı.</b> Daha geç yapıldıysa aşı kartındaki tarihi girin: iki canlı aşı arasında en az 4 hafta gerekir ve sonraki doz buna göre kayar.</div>';
     if(n('gec')) h+='<div class="alert" style="background:var(--sun);color:var(--ink)"><b style="color:var(--ink)">Gecikmiş aşılar ilk fırsatta yapılır.</b> Aradan uzun süre geçse de aşılamaya kalınan yerden devam edilir; tarihler en kısa aralıklara göre hesaplandı.'+(Object.keys(S.done).some(function(k){return S.done[k]===true&&!S.dd[k]})?' Tarihi girilmeyen dozlar takvimdeki zamanında yapılmış sayıldı. Son aylarda yapılmış bir doz varsa tarihini girin ya da aşı kartıyla hekiminize başvurun; aksi hâlde en erken tarih kesin değildir.':'')+'</div>';
     /* özel aşılar rehberi: bilimsel bilgi ve uygulama önerisi ayrı */
     var oz=S.ozOff?[]:ozList().filter(function(x){return x.ok&&(S.oz[x.k]==='ekle'||S.oz[x.k]==='yapildi')});
@@ -1557,7 +1586,7 @@ footer{padding:80px var(--gut) 22px}
     v=obj(v);if(typeof v.dob!=='string'||!/^\d{4}-\d\d-\d\d$/.test(v.dob))return false;
     var d=d0(v.dob+'T00:00:00');if(isNaN(d)||d>TODAY)return false;
     S.dob=d;S.sex=v.sex==='k'||v.sex==='e'?v.sex:null;S.hb=['n','p','u'].indexOf(v.hb)>-1?v.hb:null;
-    S.cond=obj(v.cond);S.done=obj(v.done);S.dd=obj(v.dd);S.oz=obj(v.oz);S.ozk=obj(v.ozk);S.ozd=obj(v.ozd);S.flu2=!!v.flu2;S.rsvA=!!v.rsvA;S.adult=obj(v.adult);S.gw=null;if(typeof v.g0==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.g0)){var gw=Math.floor((TODAY-d0(v.g0+'T00:00:00'))/(7*864e5));S.gw=gw>=1&&gw<=42?gw:null}S.ozOff=!!v.ozOff;S.ozMode=['birlikte','iki','ayri'].indexOf(v.ozMode)>-1?v.ozMode:'birlikte';
+    S.cond=obj(v.cond);S.done=obj(v.done);S.dd=obj(v.dd);S.oz=obj(v.oz);S.ozk=obj(v.ozk);S.ozd=obj(v.ozd);S.flu2=!!v.flu2;S.rsvA=!!v.rsvA;S.adult=obj(v.adult);S.gw=null;if(typeof v.g0==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.g0)){var gw=Math.floor((TODAY-d0(v.g0+'T00:00:00'))/(7*864e5));S.gw=gw>=1&&gw<=42?gw:null}S.bw=typeof v.bw==='number'&&v.bw>=300&&v.bw<=6500?v.bw:null;S.bga=typeof v.bga==='number'&&v.bga>=22&&v.bga<=44?v.bga:null;S.ozOff=!!v.ozOff;S.ozMode=['birlikte','iki','ayri'].indexOf(v.ozMode)>-1?v.ozMode:'birlikte';
     S.nm=typeof nm==='string'?nm.slice(0,30):'';return true;
   }
   function prog(){
@@ -1571,7 +1600,7 @@ footer{padding:80px var(--gut) 22px}
   function kidAll(){try{var v=JSON.parse(localStorage.getItem(KK)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
   function kidSet(L){try{localStorage.setItem(KK,JSON.stringify(L));return true}catch(e){return false}}
   function kidGet(id){return kidAll().filter(function(k){return k.id===id})[0]||null}
-  function snap(){return {dob:S.dob?ymd(S.dob):null,sex:S.sex,hb:S.hb,cond:S.cond,done:S.done,dd:S.dd,ozOff:!!S.ozOff,ozMode:S.ozMode,oz:S.oz,ozk:S.ozk,ozd:S.ozd,flu2:S.flu2,rsvA:!!S.rsvA,adult:S.adult,g0:S.gw?ymd(addD(TODAY,-7*S.gw)):null}}
+  function snap(){return {dob:S.dob?ymd(S.dob):null,sex:S.sex,hb:S.hb,cond:S.cond,done:S.done,dd:S.dd,ozOff:!!S.ozOff,ozMode:S.ozMode,oz:S.oz,ozk:S.ozk,ozd:S.ozd,flu2:S.flu2,rsvA:!!S.rsvA,adult:S.adult,g0:S.gw?ymd(addD(TODAY,-7*S.gw)):null,bw:S.bw,bga:S.bga}}
   var KN={'Meningokok ACWY (Nimenrix)':'Meningokok ACWY','Meningokok B (Bexsero)':'Meningokok B','HPV (Gardasil 9)':'HPV','Grip (mevsimsel · Vaxigrip, Influvac, Fluarix)':'Grip (mevsimsel)'};
   function ticks(){var t={};$$('#wPlan .vi li[data-key]').forEach(function(li){if(!li.querySelector('.ck[aria-pressed="true"]'))return;if(li.classList.contains('ok')&&!li.dataset.key)return;t[li.dataset.key]=1});return t}
   function kidPut(){if(!S.pid)return;var L=kidAll(),k=L.filter(function(x){return x.id===S.pid})[0];if(!k)return;k.s=snap();k.ticks=ticks();k.saved=ymd(TODAY);kidSet(L)}
@@ -1585,8 +1614,8 @@ footer{padding:80px var(--gut) 22px}
   }
   function fill1(){
     $('#wDob').value=S.dob?ymd(S.dob):'';
-    var ev=document.createEvent('Event');ev.initEvent('input',true,true);var sx=S.sex,hb=S.hb;FILL=true;$('#wDob').dispatchEvent(ev);FILL=false;
-    S.sex=$('#wSexF').hidden?null:sx;S.hb=$('#wHbF').hidden?null:hb;
+    var ev=document.createEvent('Event');ev.initEvent('input',true,true);var sx=S.sex,hb=S.hb,bw=S.bw,bga=S.bga;FILL=true;$('#wDob').dispatchEvent(ev);FILL=false;
+    S.sex=$('#wSexF').hidden?null:sx;S.hb=$('#wHbF').hidden?null:hb;S.bw=$('#wBwF').hidden?null:bw;S.bga=$('#wBgaF').hidden?null:bga;$('#wBw').value=S.bw||'';$('#wBga').value=S.bga||'';
     $$('#wSex button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===S.sex)});
     $$('#wHb button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===S.hb)});
     drawConds();$('#wGw').value=S.gw||'';

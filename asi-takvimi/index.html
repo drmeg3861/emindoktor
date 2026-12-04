@@ -788,7 +788,7 @@ footer{padding:80px var(--gut) 22px}
   function ageM(b,t){var m=(t.getFullYear()-b.getFullYear())*12+(t.getMonth()-b.getMonth());if(t.getDate()<b.getDate()&&t.getDate()!==new Date(t.getFullYear(),t.getMonth()+1,0).getDate())m--;return m} /* ay sonu: 31 Ağustos doğumlunun 6. ayı 28 Şubat'ta dolar */
   var fmt=new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',year:'numeric'});
   function ageTxt(b,t){ /* ikili yaz: "3 ay 29 gün (95 gün)"; 2 yaştan sonra "4 yaş 2 ay (50 ay)" */
-    var m=ageM(b,t),g=Math.round((t-b)/864e5);if(m<1)return g+' günlük';
+    var m=ageM(b,t),g=Math.round((t-b)/864e5);if(g<=0)return 'Doğumda';if(m<1)return g+' günlük';
     if(m<24){var k=Math.round((t-addM(b,m))/864e5);return m+' ay'+(k?' '+k+' gün':'')+' ('+g+' gün)'}
     var y=Math.floor(m/12),r=m%12;return y+' yaş'+(r?' '+r+' ay':'')+' ('+m+' ay)'}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -1016,7 +1016,7 @@ footer{padding:80px var(--gut) 22px}
     var L=ozList();
     $('#wOz').innerHTML=L.length?L.map(function(o){
       var st=S.oz[o.k]||(o.ok?(o.def||'ekle'):'yok');S.oz[o.k]=st;
-      return '<article class="'+(o.ok?'':'no')+'" data-o="'+o.k+'"><h4>'+esc(o.n)+'</h4>'+(o.sci?'<p><b>Bilimsel bilgi (prospektüs):</b> '+esc(o.sci)+'</p><p><b>Uygulama önerisi:</b> '+esc(o.uyg)+'</p>':'<p>'+esc(o.p)+'</p>')+'<p class="sch">'+esc(o.s)+'</p>'+wbox(o)+
+      return '<article class="'+(o.ok?'':'no')+'" data-o="'+o.k+'"><h4>'+esc(o.n)+'</h4>'+(o.sci?'<p><b>Bilimsel bilgi (prospektüs, kılavuz):</b> '+esc(o.sci)+'</p><p><b>Uygulama önerisi:</b> '+esc(o.uyg)+'</p>':'<p>'+esc(o.p)+'</p>')+'<p class="sch">'+esc(o.s)+'</p>'+wbox(o)+
         (o.sub===true?'<label class="sub"><input type="checkbox" id="wFlu2"'+(S.flu2?' checked':'')+'> Daha önce en az 2 doz grip aşısı oldu</label>':'')+(o.sub&&o.sub.id?'<label class="sub"><input type="checkbox" id="'+o.sub.id+'"'+(S[o.sub.key]?' checked':'')+'> '+esc(o.sub.txt)+'</label>':'')+
         (o.ok?'<span class="seg">'+[['ekle','Plana ekle'],['yapildi','Yapıldı'],['yok','İstemiyorum']].map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(st===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>':'')+'</article>';
     }).join(''):'<p class="lead">Bu yaş için önerilen özel aşı yok.</p>';
@@ -1136,7 +1136,7 @@ footer{padding:80px var(--gut) 22px}
       if(st==='yapildi'){skip.push(o.n+': yapılmış olarak işaretlendi.');return}
       if(st!=='ekle')return;
       if(o.k==='rsv'&&S.rsvA){skip.push('RSV: anne gebelikte aşılandığı için bebeğe nirsevimab genelde gerekmez (doğum aşıdan en az 14 gün sonraysa).');return}
-      var kart=o.k==='grip'&&A>=216&&(S.cond.geb||S.cond.kro||A>=780);o.plan().forEach(function(x){out.push({date:x[0],v:o.n,dose:x[1],kind:kart?'takvim':'ozel',note:kart?'Bakanlık kartında: '+(S.cond.geb?'gebeler':(A>=780?'65 yaş ve üzeri':'risk grubu')):'Bakanlık takviminde yok'})});
+      var kart=o.k==='grip'&&A>=216&&(S.cond.geb||S.cond.kro||A>=780);o.plan().forEach(function(x){out.push({date:x[0],v:o.n,dose:x[1],kind:kart?'takvim':'ozel',note:kart?'Bakanlık kartında: '+(S.cond.geb?'gebeler':(A>=780?'65 yaş ve üzeri':'risk grubu')):''})});
     });
 
     /* --- enjeksiyonla yapılan canlı aşılar (BCG, KKK, suçiçeği) ---

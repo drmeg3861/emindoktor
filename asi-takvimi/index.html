@@ -259,6 +259,13 @@ details.fc ul{margin:0;padding:0 0 16px 18px;font-size:15px;line-height:1.5}
 .wbox.warn b{color:#a3271b;display:block;margin-bottom:2px}
 .wbox.info{background:var(--sky);border-color:var(--tq);color:var(--ink)}
 .oz .wbox{margin:0}
+.ozd{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:end;padding:12px;background:var(--paper)}
+.ozd label{display:flex;flex-direction:column;gap:4px;font:500 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.ozd select,.ozd input{font:500 15px/1.2 var(--sans);padding:8px;border:1px solid var(--ink);background:var(--white);color:var(--ink);text-transform:none;letter-spacing:0}
+.ozd small{grid-column:1/-1;font-size:12.5px;color:var(--mute);line-height:1.4}
+body.pp .prog{padding:6px 10px;margin-bottom:6px}body.pp .prog-h b{font-size:13px}body.pp .prog-h span{font-size:16px}body.pp .prog small,body.pp .prog p{font-size:8px}body.pp .prog .bar{height:5px;margin:4px 0}
+body.pp .legend2{font-size:8px;margin-bottom:4px}body.pp .ck{width:12px;height:12px;font-size:8px;border-width:1px}body.pp .vd .bd{font-size:7px;padding:2px 5px;margin-top:3px}
+body.pp .vi li{grid-template-columns:14px minmax(0,1fr) auto}body.pp .wbox{font-size:8.5px;padding:5px 8px;margin-bottom:6px}body.pp .guide{margin-bottom:6px}body.pp .guide>summary{font-size:12px;padding:6px 10px}body.pp .gi p{font-size:8.5px}body.pp .gi summary{padding:5px 8px}
 .prog+.wbox,.p-head~.wbox{margin-bottom:16px}
 .gb{display:flex;flex-direction:column;gap:8px;padding:0 14px 12px}
 /* plan */
@@ -840,7 +847,7 @@ footer{padding:80px var(--gut) 22px}
   var GRP=[[0,'Doğum',''],[1,'1.','ay sonu'],[2,'2.','ay sonu'],[4,'4.','ay sonu'],[6,'6.','ay sonu'],[9,'9.','ay sonu'],[12,'12.','ay sonu'],[18,'18.','ay sonu'],[24,'24.','ay sonu'],[48,'48.','ay'],[156,'13','yaş']];
 
   /* ---- durum ---- */
-  var S={dob:null,sex:null,cond:{},done:{},oz:{},flu2:false,adult:{}};
+  var S={dob:null,sex:null,cond:{},done:{},oz:{},ozk:{},ozd:{},flu2:false,adult:{}};
   var TODAY=d0(new Date());
 
   /* adım 1: durum listesi */
@@ -944,29 +951,32 @@ footer{padding:80px var(--gut) 22px}
 
   /* adım 3: özel aşılar (SPD Rutin Dışı Bağışıklama, 30.08.2026) */
   function fluStart(t){var m=t.getMonth();return (m>=9||m<=2)?t:d0(new Date(t.getFullYear(),9,1))}
+  /* özel aşı dozlarını tarihle: k doz yapılmış, son doz p0 tarihinde; her doz en erken yaş (a), önceki dozdan aralık (g), üst sınır (lim) */
+  function sched(d,k,p0){var out=[],p=p0||null;for(var i=k;i<d.length;i++){var x=d[i],gp=(p&&x.g)?x.g(p):null,dt=mx(TODAY,x.a||null,gp);
+      if(x.lim&&dt>x.lim[0]){var alt=mx(TODAY,gp);if(alt<=x.lim[0])dt=alt}
+      out.push([dt,x.l+(x.lim&&dt>x.lim[0]?' ('+x.lim[1]+' sınırını aşıyor, hekiminize sorun)':'')]);p=dt}return out}
+  function ozDone(o){ /* yapılmış doz sayısı ve son doz tarihi (girilmediyse bugün sayılır) */
+    var k=Math.max(1,+(S.ozk[o.k]||1)),L=S.ozd[o.k]?d0(new Date(S.ozd[o.k]+'T00:00:00')):null,p=L||TODAY;
+    var sA=ageM(S.dob,addM(p,-2*(k-1)));return {k:k,L:L,p:p,d:o.dz(sA)}}
+  function ozPlan(o){if(!o.dz)return o.plan();var A=ageM(S.dob,TODAY);return sched(o.dz(A),0,null)}
   function ozList(){
     var A=ageM(S.dob,TODAY),days=Math.floor((TODAY-S.dob)/864e5),L=[];
     if(A<216){
       if(A<8){
-        var rotaOk=days<=104; /* 1. doz 15. hafta dolmadan: en geç 104. gün (14 hafta 6 gün) */
-        L.push({k:'rota',n:'Rotavirüs (Rotarix)',ok:rotaOk,warn:['Bağırsak düğümlenmesi belirtilerine dikkat','Aşıdan sonraki ilk 7 gün içinde, özellikle 1. dozdan sonra, çok nadir bağırsak düğümlenmesi (invajinasyon) görülebilir. Şiddetli karın ağrısı, inatçı kusma, kanlı dışkı ya da karında şişlik olursa hemen başvurun (KÜB).'],info:'Seri aynı markayla tamamlanır; dozlar arasında marka değişirse toplam 3 doz yapılır (SPD).',
+        var rotaOk=days<=104,rotaC=!rotaOk&&days<=168; /* 1. doz 15. hafta dolmadan (104. gün); başlanmış seri 24. haftaya (168. gün) kadar tamamlanır */
+        L.push({k:'rota',n:'Rotavirüs (Rotarix)',ok:rotaOk||rotaC,cont:rotaC,warn:['Bağırsak düğümlenmesi belirtilerine dikkat','Aşıdan sonraki ilk 7 gün içinde, özellikle 1. dozdan sonra, çok nadir bağırsak düğümlenmesi (invajinasyon) görülebilir. Şiddetli karın ağrısı, inatçı kusma, kanlı dışkı ya da karında şişlik olursa hemen başvurun (KÜB).'],info:'Seri aynı markayla tamamlanır; dozlar arasında marka değişirse toplam 3 doz yapılır (SPD).',
           sci:'Ağızdan, 2 doz. 1. doz en erken 6. haftada, en geç 15. hafta dolmadan (14 hafta 6 gün). Dozlar arasında en az 4 hafta. 2. doz en geç 24. haftada. Ağızdan verilen canlı aşı olduğu için diğer canlı aşılarla aynı gün ya da herhangi bir aralıkla yapılabilir (CDC/ACIP, SPD). Rotavirüs Bakanlık takviminde yoktur.',
-          uyg:rotaOk?'1. doz 2. ay aşılarıyla (BCG ile aynı gün olabilir), 2. doz 4. ay aşılarıyla; ya da 2. ay aşılarından kısa süre sonra, 4 hafta ara ve 24. hafta sınırı korunarak. 6. haftada başlamak gerekmez.':'Bu yaşta 15. hafta geçtiği için başlanamaz.',
+          uyg:rotaOk?'1. doz 2. ay aşılarıyla (BCG ile aynı gün olabilir), 2. doz 4. ay aşılarıyla; ya da 2. ay aşılarından kısa süre sonra, 4 hafta ara ve 24. hafta sınırı korunarak. 6. haftada başlamak gerekmez.':(rotaC?'15. hafta geçtiği için yeni başlanamaz. 1. doz yapıldıysa “Yapıldı” deyin, 2. doz 24. haftaya kadar planlanır.':'Bu yaşta 15. hafta geçtiği için başlanamaz.'),
           s:'2 doz: 2. ve 4. ay aşılarıyla, en az 4 hafta ara',
-          plan:function(){ /* uygulama: 2. ve 4. ay; KÜB sınırları: ≥6. hafta, 1. doz ≤104. gün, ≥28 gün ara, 2. doz ≤168. gün */
-            var l1=addD(S.dob,104),l2=addD(S.dob,168),a=mx(TODAY,addD(S.dob,42),addM(S.dob,2)),b=mx(addD(a,28),addM(S.dob,4));if(b>l2)b=addD(a,28);
-            var w=function(x,l,n){return x>l?' ('+n+' sınırını aşıyor, hekiminize sorun)':''};
-            return [[a,'1. doz'+w(a,l1,'15. hafta')],[b,'2. doz'+w(b,l2,'24. hafta')]]}});
-        var teqOk=days<=84; /* RotaTeq KÜB/SmPC: 1. doz 6–12. hafta, ≥4 hafta ara, 3 doz 32. haftada tamamlanır */
-        L.push({k:'rotq',n:'Rotavirüs (RotaTeq)',ok:teqOk,def:'yok',warn:['Bağırsak düğümlenmesi belirtilerine dikkat','Aşıdan sonraki ilk 7 gün içinde, özellikle 1. dozdan sonra, çok nadir bağırsak düğümlenmesi (invajinasyon) görülebilir. Şiddetli karın ağrısı, inatçı kusma, kanlı dışkı ya da karında şişlik olursa hemen başvurun (KÜB).'],info:'Seri aynı markayla tamamlanır; dozlar arasında marka değişirse toplam 3 doz yapılır (SPD).',
+          dz:function(){ /* uygulama: 2. ve 4. ay; KÜB: ≥6. hafta, 1. doz ≤104. gün, ≥28 gün ara, 2. doz ≤168. gün */
+            return [{l:'1. doz',a:mx(addD(S.dob,42),addM(S.dob,2)),lim:[addD(S.dob,104),'15. hafta']},{l:'2. doz',a:addM(S.dob,4),g:function(p){return addD(p,28)},lim:[addD(S.dob,168),'24. hafta']}]}});
+        var teqOk=days<=84,teqC=!teqOk&&days<=224; /* RotaTeq KÜB/SmPC: 1. doz 6–12. hafta, ≥4 hafta ara, 3 doz 32. haftada tamamlanır */
+        L.push({k:'rotq',n:'Rotavirüs (RotaTeq)',ok:teqOk||teqC,cont:teqC,def:'yok',warn:['Bağırsak düğümlenmesi belirtilerine dikkat','Aşıdan sonraki ilk 7 gün içinde, özellikle 1. dozdan sonra, çok nadir bağırsak düğümlenmesi (invajinasyon) görülebilir. Şiddetli karın ağrısı, inatçı kusma, kanlı dışkı ya da karında şişlik olursa hemen başvurun (KÜB).'],info:'Seri aynı markayla tamamlanır; dozlar arasında marka değişirse toplam 3 doz yapılır (SPD).',
           sci:'Ağızdan, 3 doz. 1. doz en erken 6. haftada, en geç 12. haftada. Dozlar arasında en az 4 hafta. 3 doz en geç 32. haftada tamamlanır (AB ve ABD prospektüsü aynı). ACIP’in genel sınırları daha geniştir: 1. doz 14 hafta 6 güne, son doz 8. aya kadar. Diğer canlı aşılarla aynı gün ya da herhangi bir aralıkla yapılabilir (CDC/ACIP).',
-          uyg:teqOk?'2., 4. ve 6. ay aşılarıyla. Rotarix ile RotaTeq’ten yalnız biri seçilir; seri aynı aşıyla tamamlanır.':'Bu yaşta 12. hafta geçtiği için RotaTeq’e başlanamaz.',
+          uyg:teqOk?'2., 4. ve 6. ay aşılarıyla. Rotarix ile RotaTeq’ten yalnız biri seçilir; seri aynı aşıyla tamamlanır.':(teqC?'12. hafta geçtiği için yeni başlanamaz. Seri başladıysa “Yapıldı” deyip yapılan doz sayısını seçin; kalanlar 32. haftaya kadar planlanır.':'Bu yaşta 12. hafta geçtiği için RotaTeq’e başlanamaz.'),
           s:'3 doz: 2., 4. ve 6. ay aşılarıyla, en az 4 hafta ara',
-          plan:function(){
-            var l1=addD(S.dob,84),l3=addD(S.dob,224),a=mx(TODAY,addD(S.dob,42),addM(S.dob,2)),b=mx(addD(a,28),addM(S.dob,4)),c=mx(addD(b,28),addM(S.dob,6));
-            if(c>l3){b=addD(a,28);c=addD(b,28)}
-            var w=function(x,l,n){return x>l?' ('+n+' sınırını aşıyor, hekiminize sorun)':''};
-            return [[a,'1. doz'+w(a,l1,'12. hafta')],[b,'2. doz'],[c,'3. doz'+w(c,l3,'32. hafta')]]}});
+          dz:function(){var g=function(p){return addD(p,28)};
+            return [{l:'1. doz',a:mx(addD(S.dob,42),addM(S.dob,2)),lim:[addD(S.dob,84),'12. hafta']},{l:'2. doz',a:addM(S.dob,4),g:g},{l:'3. doz',a:addM(S.dob,6),g:g,lim:[addD(S.dob,224),'32. hafta']}]}});
       }
       if(A<24){ /* RSV: nirsevimab (Beyfortus), SPD 30.08.2026 ve CDC; sezon Ekim–Mart */
         var rd=(function(){var t=TODAY,m=t.getMonth();return (m>=9||m<=2)?t:d0(new Date(t.getFullYear(),9,1))})(),ra=ageM(S.dob,rd);
@@ -981,18 +991,19 @@ footer{padding:80px var(--gut) 22px}
       if(A>=2){
         L.push({k:'acwy',n:'Meningokok ACWY',ok:true,info:'Nimenrix, Menveo, Menactra ve MenQuadfi aynı A, C, W, Y gruplarını kapsar; yalnız biri seçilir. Doz sayısı ürüne ve başlama yaşına göre değişir; plandaki şema SPD’nin Nimenrix şemasıdır. Menactra 9. aydan önce yapılmaz (SPD).',p:'Menenjit ve kan zehirlenmesi yapan A, C, W, Y gruplarına karşı. Doz sayısı başlama yaşına ve ürüne göre değişir.',
           s:A<6?'3 doz: 2 ay ara, 3. doz 12. aydan sonra':(A<12?'2 doz: 2. doz 12. aydan sonra':'Tek doz'),
-          plan:function(){var a=TODAY;if(A<6){var b=addM(a,2),c=mx(addM(b,2),addM(S.dob,12));return [[a,'1. doz'],[b,'2. doz'],[c,'3. doz']]}if(A<12){return [[a,'1. doz'],[mx(addM(a,2),addM(S.dob,12)),'2. doz']]}return [[a,'Tek doz']]}});
+          dz:function(sA){var m2=function(p){return addM(p,2)},y1=addM(S.dob,12);if(sA<6)return [{l:'1. doz'},{l:'2. doz',g:m2},{l:'3. doz',a:y1,g:m2}];if(sA<12)return [{l:'1. doz'},{l:'2. doz',a:y1,g:m2}];return [{l:'Tek doz'}]}});
         L.push({k:'menb',n:'Meningokok B',ok:true,info:'Bexsero yalnız B grubuna karşıdır, ACWY aşısının yerine geçmez. Diğer aşılarla aynı gün ya da herhangi bir aralıkla yapılabilir (SPD).',warn:A<24?['Bexsero sonrası ateş sık görülür',(A<6?'Özellikle karma aşılarla aynı gün yapıldığında yüksek ateş daha sık olur. 6 aydan küçük bebekte koruyucu parasetamol önerilir: ilk doz aşıyla birlikte ya da hemen sonra, ikinci doz 4–6 saat sonra, üçüncü doz ondan 4–6 saat sonra; her seferinde 120 mg/5 ml şuruptan 2,5 ml (60 mg) (UKHSA). Prematüre ya da düşük kilolu bebekte dozu hekiminize sorun. ':'Özellikle karma aşılarla aynı gün yapıldığında yüksek ateş daha sık olur; ateş ya da huzursuzluk olursa kiloya uygun dozda parasetamol verilir. ')+'Aşıdan hemen sonra koruyucu parasetamol Bexsero’ya özgüdür; diğer aşılardan sonra ateş düşürücü yalnız ateş ya da huzursuzluk olursa verilir.']:null,p:'Menenjit yapan B grubuna karşı (Bexsero).',
           s:A<6?'3 doz: 2 ay ara, 3. doz 12. aydan sonra ve 2. dozdan en az 6 ay sonra':(A<12?'3 doz: 2 ay ara, 3. doz 12. aydan sonra':(A<24?'3 doz: 2 ay ara, 3. doz 2. dozdan 12 ay sonra':'2 doz, 1 ay ara')),
-          plan:function(){var a=TODAY,b;if(A<6){b=addM(a,2);return [[a,'1. doz'],[b,'2. doz'],[mx(addM(b,6),addM(S.dob,12)),'3. doz']]}
-            if(A<12){b=addM(a,2);return [[a,'1. doz'],[b,'2. doz'],[mx(addM(b,2),addM(S.dob,12)),'3. doz']]}
-            if(A<24){b=addM(a,2);return [[a,'1. doz'],[b,'2. doz'],[addM(b,12),'3. doz']]}
-            return [[a,'1. doz'],[addM(a,1),'2. doz']]}});
+          dz:function(sA){var m=function(n){return function(p){return addM(p,n)}},y1=addM(S.dob,12);
+            if(sA<6)return [{l:'1. doz'},{l:'2. doz',g:m(2)},{l:'3. doz',a:y1,g:m(6)}];
+            if(sA<12)return [{l:'1. doz'},{l:'2. doz',g:m(2)},{l:'3. doz',a:y1,g:m(2)}];
+            if(sA<24)return [{l:'1. doz'},{l:'2. doz',g:m(2)},{l:'3. doz',g:m(12)}];
+            return [{l:'1. doz'},{l:'2. doz',g:m(1)}]}});
       }
       if(A>=108){
         L.push({k:'hpv',n:'HPV',ok:true,p:'Rahim ağzı ve diğer HPV kanserlerine karşı; kız ve erkek çocuklara önerilir.',
           s:A<180?'2 doz, 6 ay ara (9–14 yaş)':'3 doz: 0, 2 ve 6. ay (15 yaş ve üzeri)',
-          plan:function(){var a=TODAY;return A<180?[[a,'1. doz'],[addM(a,6),'2. doz']]:[[a,'1. doz'],[addM(a,2),'2. doz'],[addM(a,6),'3. doz']]}});
+          dz:function(sA){var m=function(n){return function(p){return addM(p,n)}};return sA<180?[{l:'1. doz'},{l:'2. doz',g:m(6)}]:[{l:'1. doz'},{l:'2. doz',g:m(2)},{l:'3. doz',g:m(4)}]}});
       }
     }
     if(A>=6){
@@ -1012,13 +1023,15 @@ footer{padding:80px var(--gut) 22px}
     return L;
   }
   function wbox(o){return (o.warn?'<div class="wbox warn"><b>'+esc(o.warn[0])+'</b> '+esc(o.warn[1])+'</div>':'')+(o.info?'<div class="wbox info">'+esc(o.info)+'</div>':'')}
+  function ozRow(o){var n=Math.max(o.dz(0).length,o.dz(ageM(S.dob,TODAY)).length),k=+(S.ozk[o.k]||1),h='';for(var i=1;i<=n;i++)h+='<option value="'+i+'"'+(i===k?' selected':'')+'>'+(i===n?'Hepsi ('+i+')':i)+'</option>';
+    return '<div class="ozd"><label>Yapılan doz<select data-ozk="'+o.k+'">'+h+'</select></label><label>Son doz tarihi<input type="date" data-ozd="'+o.k+'" value="'+(S.ozd[o.k]||'')+'" max="'+ymd(TODAY)+'"></label><small>Tarih girilmezse son doz bugün yapılmış sayılır; kalan dozlar buna göre tarihlenir.</small></div>'}
   function drawOz(){
     var L=ozList();
     $('#wOz').innerHTML=L.length?L.map(function(o){
-      var st=S.oz[o.k]||(o.ok?(o.def||'ekle'):'yok');S.oz[o.k]=st;
+      var st=S.oz[o.k]||(o.ok&&!o.cont?(o.def||'ekle'):'yok');S.oz[o.k]=st;
       return '<article class="'+(o.ok?'':'no')+'" data-o="'+o.k+'"><h4>'+esc(o.n)+'</h4>'+(o.sci?'<p><b>Bilimsel bilgi (prospektüs, kılavuz):</b> '+esc(o.sci)+'</p><p><b>Uygulama önerisi:</b> '+esc(o.uyg)+'</p>':'<p>'+esc(o.p)+'</p>')+'<p class="sch">'+esc(o.s)+'</p>'+wbox(o)+
         (o.sub===true?'<label class="sub"><input type="checkbox" id="wFlu2"'+(S.flu2?' checked':'')+'> Daha önce en az 2 doz grip aşısı oldu</label>':'')+(o.sub&&o.sub.id?'<label class="sub"><input type="checkbox" id="'+o.sub.id+'"'+(S[o.sub.key]?' checked':'')+'> '+esc(o.sub.txt)+'</label>':'')+
-        (o.ok?'<span class="seg">'+[['ekle','Plana ekle'],['yapildi','Yapıldı'],['yok','İstemiyorum']].map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(st===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>':'')+'</article>';
+        (o.ok?'<span class="seg">'+(o.cont?[['yapildi','Yapıldı'],['yok','İstemiyorum']]:[['ekle','Plana ekle'],['yapildi','Yapıldı'],['yok','İstemiyorum']]).map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(st===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>':'')+(st==='yapildi'&&o.dz&&o.dz(ageM(S.dob,TODAY)).length>1?ozRow(o):'')+'</article>';
     }).join(''):'<p class="lead">Bu yaş için önerilen özel aşı yok.</p>';
   }
   $('#wOz').addEventListener('click',function(e){
@@ -1026,14 +1039,15 @@ footer{padding:80px var(--gut) 22px}
     S.oz[a.dataset.o]=b.dataset.v;$$('button',a).forEach(function(x){x.setAttribute('aria-pressed',x===b)});
     var ot={rota:'rotq',rotq:'rota'}[a.dataset.o],oa=ot&&$('#wOz [data-o="'+ot+'"]'); /* Rotarix ile RotaTeq'ten yalnız biri */
     if(b.dataset.v!=='yok'&&oa&&S.oz[ot]!=='yok'){S.oz[ot]='yok';$$('button',oa).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v==='yok')})}
+    drawOz();
   });
-  $('#wOz').addEventListener('change',function(e){if(e.target.id==='wFlu2')S.flu2=e.target.checked;if(e.target.id==='wRsvA')S.rsvA=e.target.checked});
+  $('#wOz').addEventListener('change',function(e){if(e.target.id==='wFlu2')S.flu2=e.target.checked;if(e.target.id==='wRsvA')S.rsvA=e.target.checked;if(e.target.dataset.ozk)S.ozk[e.target.dataset.ozk]=e.target.value;if(e.target.dataset.ozd)S.ozd[e.target.dataset.ozd]=e.target.value});
   $('#wNext3').addEventListener('click',function(){drawPlan();show(4)});
 
   /* ---- plan motoru ---- */
   function build(){
     var T=TODAY,B=S.dob,A=ageM(B,T),days=Math.floor((T-B)/864e5),old=B<SIX;
-    var out=[],skip=[],dn=function(k){return S.done[k]===true};
+    var out=[],skip=[],ozd=[],dn=function(k){return S.done[k]===true};
     var nat=function(m){return addM(B,m)};
     function put(v,dose,natural,min,note,kind){
       var date=mx(T,natural||T,min);out.push({date:date,v:v,dose:dose,kind:kind||(A>=216||(natural&&natural!==T&&natural>=T)?'takvim':'gec'),note:note||''});return date;
@@ -1133,10 +1147,15 @@ footer{padding:80px var(--gut) 22px}
     /* --- özel aşılar --- */
     ozList().forEach(function(o){
       if(!o.ok)return;var st=S.oz[o.k];
-      if(st==='yapildi'){skip.push(o.n+': yapılmış olarak işaretlendi.');return}
+      if(st==='yapildi'){
+        if(!o.dz){skip.push(o.n+': yapılmış olarak işaretlendi.');return}
+        var od=ozDone(o);ozd.push({v:o.n,k:Math.min(od.k,od.d.length),L:od.L});
+        if(od.k>=od.d.length){skip.push(o.n+': tüm dozlar yapılmış.');return}
+        sched(od.d,od.k,od.p).forEach(function(x){out.push({date:x[0],v:o.n,dose:x[1],kind:'ozel',note:'Önceki '+od.k+' doz yapıldı'+(od.L?'':'; son doz tarihi girilmedi, bugün sayıldı')})});
+        return}
       if(st!=='ekle')return;
       if(o.k==='rsv'&&S.rsvA){skip.push('RSV: anne gebelikte aşılandığı için bebeğe nirsevimab genelde gerekmez (doğum aşıdan en az 14 gün sonraysa).');return}
-      var kart=o.k==='grip'&&A>=216&&(S.cond.geb||S.cond.kro||A>=780);o.plan().forEach(function(x){out.push({date:x[0],v:o.n,dose:x[1],kind:kart?'takvim':'ozel',note:kart?'Bakanlık kartında: '+(S.cond.geb?'gebeler':(A>=780?'65 yaş ve üzeri':'risk grubu')):''})});
+      var kart=o.k==='grip'&&A>=216&&(S.cond.geb||S.cond.kro||A>=780);ozPlan(o).forEach(function(x){out.push({date:x[0],v:o.n,dose:x[1],kind:kart?'takvim':'ozel',note:kart?'Bakanlık kartında: '+(S.cond.geb?'gebeler':(A>=780?'65 yaş ve üzeri':'risk grubu')):''})});
     });
 
     /* --- enjeksiyonla yapılan canlı aşılar (BCG, KKK, suçiçeği) ---
@@ -1162,7 +1181,7 @@ footer{padding:80px var(--gut) 22px}
       if(hit.length)x.hk=hit.map(function(c){return c.a}).filter(function(v,i,a){return a.indexOf(v)===i}).join(' ');
     });
     out.sort(function(a,b){return a.date-b.date});
-    return {out:out,skip:skip,A:A};
+    return {out:out,skip:skip,A:A,ozd:ozd};
   }
 
   function rel(d){var g=Math.round((d-TODAY)/864e5);if(g<=0)return 'Bugün · ilk fırsatta';if(g<45)return g+' gün sonra';var m=Math.round(g/30.44);if(m<24)return m+' ay sonra';return Math.floor(m/12)+' yıl '+(m%12?m%12+' ay ':'')+'sonra'}
@@ -1174,6 +1193,7 @@ footer{padding:80px var(--gut) 22px}
     /* rapor: yapılmış rutin dozlar da kendi dönem kartında, işaretli */
     var dn=[];
     if(r.A<216) natList(S.dob).forEach(function(x){if(S.done[x.k]===true)dn.push({date:addM(S.dob,x.m),v:x.v,dose:x.d,kind:'takvim',done:true,note:''})});
+    var dx=0;r.ozd.forEach(function(z){for(var i=1;i<=z.k;i++){if(z.L&&i===z.k)dn.push({date:z.L,v:z.v,dose:i+'. doz',kind:'ozel',done:true,note:''});else dx++}});
     var all=o.concat(dn),g={};
     all.forEach(function(x){var k=ymd(x.date);(g[k]=g[k]||[]).push(x)});
     var keys=Object.keys(g).sort(),tk=ymd(TODAY);
@@ -1181,13 +1201,13 @@ footer{padding:80px var(--gut) 22px}
     var kNow=pend.filter(function(k){return k<=ymd(addD(TODAY,30))})[0]||null;
     var kSoon=pend.filter(function(k){return k!==kNow&&k<=ymd(addD(TODAY,120))})[0]||null;
     var n=function(k){return o.filter(function(x){return x.kind===k}).length};
-    var ac=activeConds(),h='',tot=all.length,yd=dn.length;
+    var ac=activeConds(),h='',tot=all.length+dx,yd=dn.length+dx;
     h+='<h3>Aşı planı</h3><p class="lead">'+esc(ageTxt(S.dob,TODAY))+' · '+(S.sex==='k'?'Kız / kadın':'Erkek')+' · Hazırlanma: '+fmt.format(TODAY)+'</p>';
-    h+='<div class="prog"><div class="prog-h"><b>Aşı ilerlemesi</b><span id="wProgN">'+yd+' / '+tot+'</span></div>'+
+    h+='<div class="prog"><div class="prog-h"><b>Aşı ilerlemesi</b><span id="wProgN" data-dx="'+dx+'">'+yd+' / '+tot+'</span></div>'+
       '<small>Sağlık Bakanlığı Ulusal Çocukluk Dönemi Aşılama Takvimi 2026 (1 Eylül 2026 güncellemesi) · özel aşılar Sosyal Pediatri Derneği 2026</small>'+
       '<div class="bar"><i id="wProgB" style="width:'+(tot?Math.round(yd*100/tot):0)+'%"></i></div>'+
-      '<p>Dozları yapıldıkça işaretleyebilirsiniz. İşaretler yalnız bu sayfada durur, hiçbir yere kaydedilmez; planı yazdırın. Resmi kayıt aşı kartıdır.</p></div>';
-    h+='<div class="p-head"><div><b>'+n('gec')+'</b><span>Gecikmiş doz</span></div><div><b>'+n('takvim')+'</b><span>Takvimdeki doz</span></div><div><b>'+n('ozel')+'</b><span>Özel aşı dozu</span></div><div><b>'+pend.length+'</b><span>Aşı günü</span></div></div>';
+      '<p>'+(dx?dx+' özel aşı dozu tarihsiz olarak yapıldı sayıldı. ':'')+'Dozları yapıldıkça işaretleyebilirsiniz. İşaretler yalnız bu sayfada durur, hiçbir yere kaydedilmez; planı yazdırın. Resmi kayıt aşı kartıdır.</p></div>';
+    h+='<div class="p-head"><div><b>'+n('gec')+'</b><span>Gecikmiş doz</span></div><div><b>'+n('takvim')+'</b><span>Takvimdeki doz</span></div><div><b>'+n('ozel')+'</b><span>Kalan özel aşı dozu</span></div><div><b>'+pend.length+'</b><span>Aşı günü</span></div></div>';
     if(ac.length) h+='<div class="alert"><b>Hekime başvurun.</b> '+(o.some(function(x){return x.hk})?'Seçtiğiniz durumlar nedeniyle “hekim kararı” yazan aşıları aile hekiminiz değerlendirmeden yaptırmayın.':'Seçtiğiniz durum için aşılardan önce aile hekiminizle görüşün.')+'</div>';
     if(n('gec')) h+='<div class="alert" style="background:var(--sun);color:var(--ink)"><b style="color:var(--ink)">Gecikmiş aşılar ilk fırsatta yapılır.</b> Aradan uzun süre geçse de aşılamaya kalınan yerden devam edilir; tarihler en kısa aralıklara göre hesaplandı.</div>';
     /* özel aşılar rehberi: bilimsel bilgi ve uygulama önerisi ayrı */
@@ -1211,7 +1231,7 @@ footer{padding:80px var(--gut) 22px}
     var b=e.target.closest('.ck');if(!b)return;var on=b.getAttribute('aria-pressed')!=='true';
     b.setAttribute('aria-pressed',on);b.parentNode.classList.toggle('ok',on);
     var c=$$('#wPlan .ck'),y=c.filter(function(x){return x.getAttribute('aria-pressed')==='true'}).length;
-    $('#wProgN').textContent=y+' / '+c.length;$('#wProgB').style.width=(c.length?Math.round(y*100/c.length):0)+'%';
+    var dx=+($('#wProgN').dataset.dx||0);$('#wProgN').textContent=(y+dx)+' / '+(c.length+dx);$('#wProgB').style.width=(c.length+dx?Math.round((y+dx)*100/(c.length+dx)):0)+'%';
     var v=b.closest('.visit');v.classList.toggle('done',$$('.ck',v).every(function(x){return x.getAttribute('aria-pressed')==='true'}));
   });
   $('#wPrint').addEventListener('click',function(){$$('#wPlan details').forEach(function(d){d.open=true});document.body.classList.add('pp');window.print();setTimeout(function(){document.body.classList.remove('pp')},500)});

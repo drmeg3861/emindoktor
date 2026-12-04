@@ -345,6 +345,29 @@ body.pp .vi li{grid-template-columns:14px minmax(0,1fr) auto}body.pp .wbox{font-
 .save .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .save input{border:0;border-bottom:2px solid var(--ink);background:var(--paper);padding:10px 12px;font:500 16px/1 var(--sans);min-width:0;flex:1;max-width:260px}
 .save .ok{color:var(--tqd);font-weight:600;font-size:14px}
+.dr .dt{display:none;margin-top:6px;font:500 12px/1 var(--sans);letter-spacing:.04em;color:var(--mute)}
+.dr[data-s="y"] .dt{display:flex;align-items:center;gap:8px}
+.dr .dt input{border:0;border-bottom:1px solid var(--ink);background:var(--paper);padding:6px 8px;font:500 14px/1 var(--sans)}
+.ozt{display:flex;gap:0;margin:0 0 18px;box-shadow:inset 0 0 0 2px var(--ink);width:max-content;max-width:100%}
+.ozt button{appearance:none;border:0;background:none;cursor:pointer;padding:11px 14px;font:500 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.ozt button[aria-pressed="true"]{background:var(--ink);color:var(--sun)}
+.hs{margin:0 0 22px;padding:16px 18px;background:var(--paper)}
+.hs>b{display:block;margin-bottom:10px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.hs .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hs h4{margin:0 0 6px;font:600 13px/1.2 var(--sans)}
+.hs ul{margin:0;padding-left:16px;font-size:13.5px;line-height:1.45}
+.hs .none{color:var(--mute);font-size:13.5px}
+.shared{margin:0 0 18px;padding:12px 16px;background:var(--sky);font-size:14px;line-height:1.45}
+.send{margin:22px 0 0;padding:16px 18px;background:var(--ink);color:var(--white)}
+.send b{display:block;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
+.send .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.send input{border:0;background:var(--white);color:var(--ink);padding:10px 12px;font:500 16px/1 var(--sans);min-width:0;flex:1;max-width:260px}
+.send button{appearance:none;border:0;cursor:pointer;font:500 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:12px 14px;background:var(--leaf);color:var(--ink)}
+.send small{display:block;margin-top:10px;font-size:12.5px;line-height:1.45;color:#c9d2d8}
+.send .lnk{display:block;margin-top:10px;word-break:break-all;font-size:12px;color:var(--sky)}
+.formbtn{margin:0 0 20px}
+#form{display:none}
+@media (max-width:700px){.hs .cols{grid-template-columns:1fr}}
 @media (max-width:900px){
   .wz{margin:0 10px}
   .wz-steps li{padding:10px 8px;font-size:10px;flex-direction:column;align-items:flex-start;gap:4px}
@@ -517,7 +540,19 @@ footer{padding:80px var(--gut) 22px}
   body.pp .vi .t small{font-size:8px}
   body.pp .vi .tg{font-size:7px;padding:3px 4px}
   body.pp .skips{margin-top:6px;padding:6px 10px;font-size:8.5px}
-  body.pp .save,body.pp .kids{display:none}
+  body.pp .save,body.pp .kids,body.pp .send,body.pp .ozt,body.pp .formbtn{display:none}
+  body.pp .hs{padding:6px 10px;margin-bottom:6px}body.pp .hs ul,body.pp .hs .none{font-size:8.5px}body.pp .hs h4{font-size:9px}body.pp .hs>b{font-size:9px;margin-bottom:4px}
+  body.pp .shared{font-size:8.5px;padding:4px 8px;margin-bottom:6px}
+  body.pf main>*:not(#form),body.pf .top,body.pf footer{display:none!important}
+  body.pf #form{display:block!important;padding:0;font-size:10px}
+  #form .fh{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:16px;align-items:start;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:8px}
+  #form h2{margin:0;font:400 22px/1.1 var(--serif);text-transform:uppercase}
+  #form .qr{width:120px;height:120px}
+  #form ol{margin:4px 0 8px;padding-left:16px}
+  #form table{width:100%;border-collapse:collapse}
+  #form th,#form td{border:1px solid #000;padding:3px 5px;text-align:left;font-size:9px}
+  #form td.b{width:60px}#form td.t{width:110px}
+  #form .ft{margin-top:6px;font-size:8px}
   body.pp .disc{font-size:8px;margin-top:6px}
 }
 </style>
@@ -573,6 +608,7 @@ footer{padding:80px var(--gut) 22px}
       <h2 id="planH">Kişisel aşı planı</h2>
       <p>Dört adım: ön kontrol, geçmiş aşılar, özel aşılar ve plan. Girdiğiniz bilgiler yalnız bu tarayıcıda işlenir ve hiçbir yere gönderilmez. İsterseniz plan sonunda yalnız bu cihaza kaydedebilirsiniz.</p>
     </header>
+    <div class="formbtn"><button type="button" class="ghost" id="wForm">Hekimler için: hastaya verilecek formu yazdır</button></div>
     <div class="wz" id="wz">
       <ol class="wz-steps" aria-label="Adımlar">
         <li data-s="1"><b>1</b>Ön kontrol</li>
@@ -776,6 +812,14 @@ footer{padding:80px var(--gut) 22px}
   </section>
 </main>
 
+  <section id="form" aria-hidden="true">
+    <div class="fh"><div><h2>Aşı durum formu</h2><p>emindoktor.com/asi-takvimi · Sağlık Bakanlığı 2026 takvimi</p>
+      <p><b>Çocuğun adı:</b> ______________________ &nbsp; <b>Doğum tarihi:</b> ___ / ___ / ______</p>
+      <ol><li>Karekodu telefon kamerasıyla okutun (üyelik gerekmez).</li><li>Doğum tarihini girin, aşı kartına bakarak yapılan her dozu işaretleyin; biliyorsanız tarihini yazın.</li><li>Planın altındaki “Hekime gönder” ile raporu hekiminize gönderin ya da yazdırıp getirin.</li></ol>
+      <p>Telefon kullanmıyorsanız aşağıdaki tabloyu aşı kartına bakarak elle doldurun.</p></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132" class="qr" role="img" aria-label="emindoktor.com/asi-takvimi bağlantısı"><path transform="scale(4)" class="qrline" stroke="#000" d="M2 2.5h7m3 0h1m1 0h2m4 0h1m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h3m1 0h1m3 0h2m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m7 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h2m4 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h2m2 0h2m2 0h2m-21 1h1m5 0h1m1 0h4m1 0h2m2 0h1m1 0h1m1 0h2m2 0h3m-28 1h3m11 0h3m2 0h1m3 0h2m1 0h2m-28 1h4m2 0h1m1 0h1m2 0h2m2 0h4m1 0h1m-21 1h4m7 0h1m2 0h1m4 0h1m3 0h1m1 0h1m-25 1h1m1 0h1m2 0h2m4 0h1m3 0h1m2 0h2m1 0h2m4 0h1m-29 1h3m1 0h1m4 0h2m2 0h1m1 0h6m1 0h3m2 0h2m-26 1h1m1 0h2m1 0h2m1 0h6m1 0h1m3 0h5m-27 1h1m4 0h1m1 0h3m4 0h1m4 0h1m1 0h1m4 0h1m1 0h1m-27 1h1m3 0h1m2 0h2m6 0h3m5 0h2m-27 1h3m1 0h2m1 0h2m1 0h1m1 0h1m2 0h5m2 0h3m1 0h3m-29 1h2m1 0h1m1 0h3m1 0h1m2 0h4m1 0h1m1 0h3m2 0h2m2 0h1m-29 1h1m1 0h2m3 0h1m1 0h2m1 0h1m6 0h1m1 0h3m-24 1h1m2 0h2m1 0h4m1 0h1m5 0h1m2 0h5m1 0h3m-21 1h1m1 0h1m1 0h4m3 0h2m3 0h2m-26 1h7m2 0h1m1 0h5m3 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h3m3 0h1m-25 1h1m1 0h3m1 0h1m6 0h1m1 0h1m3 0h7m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h2m1 0h4m3 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h4m1 0h3m1 0h6m-28 1h1m5 0h1m3 0h4m1 0h2m4 0h6m1 0h1m-29 1h7m1 0h3m1 0h1m4 0h1m1 0h1m1 0h1m1 0h2m1 0h1"/></svg></div>
+    <table><thead><tr><th>Zaman</th><th>Aşı · doz</th><th>Yapıldı</th><th>Tarih</th></tr></thead><tbody><tr><td>Doğum</td><td>Hep-B · I</td><td class="b">☐</td><td class="t"></td></tr><tr><td>2. ay</td><td>BCG</td><td class="b">☐</td><td class="t"></td></tr><tr><td>2. ay</td><td>KPA · I</td><td class="b">☐</td><td class="t"></td></tr><tr><td>2. ay</td><td>Altılı karma (DaBT-İPA-Hib-HepB) · I</td><td class="b">☐</td><td class="t"></td></tr><tr><td>4. ay</td><td>KPA · II</td><td class="b">☐</td><td class="t"></td></tr><tr><td>4. ay</td><td>Altılı karma · II</td><td class="b">☐</td><td class="t"></td></tr><tr><td>6. ay</td><td>Altılı karma · III</td><td class="b">☐</td><td class="t"></td></tr><tr><td>6. ay</td><td>OPA (ağızdan polio) · I</td><td class="b">☐</td><td class="t"></td></tr><tr><td>9. ay</td><td>KKK · Ek doz</td><td class="b">☐</td><td class="t"></td></tr><tr><td>12. ay</td><td>KPA · Rapel</td><td class="b">☐</td><td class="t"></td></tr><tr><td>12. ay</td><td>KKK · I</td><td class="b">☐</td><td class="t"></td></tr><tr><td>12. ay</td><td>Suçiçeği · I</td><td class="b">☐</td><td class="t"></td></tr><tr><td>18. ay</td><td>Altılı karma · Rapel</td><td class="b">☐</td><td class="t"></td></tr><tr><td>18. ay</td><td>OPA · II</td><td class="b">☐</td><td class="t"></td></tr><tr><td>18. ay</td><td>Hep-A · I</td><td class="b">☐</td><td class="t"></td></tr><tr><td>24. ay</td><td>Hep-A · II</td><td class="b">☐</td><td class="t"></td></tr><tr><td>48. ay</td><td>DaBT-İPA · Rapel</td><td class="b">☐</td><td class="t"></td></tr><tr><td>48. ay</td><td>KKK · II</td><td class="b">☐</td><td class="t"></td></tr><tr><td>48. ay</td><td>Suçiçeği · II</td><td class="b">☐</td><td class="t"></td></tr><tr><td>13 yaş</td><td>Td · Rapel</td><td class="b">☐</td><td class="t"></td></tr><tr><td>Özel</td><td>Rotavirüs (Rotarix / RotaTeq) · doz sayısı: ___</td><td class="b">☐</td><td class="t"></td></tr><tr><td>Özel</td><td>RSV antikoru (Beyfortus)</td><td class="b">☐</td><td class="t"></td></tr><tr><td>Özel</td><td>Meningokok ACWY · doz sayısı: ___</td><td class="b">☐</td><td class="t"></td></tr><tr><td>Özel</td><td>Meningokok B (Bexsero) · doz sayısı: ___</td><td class="b">☐</td><td class="t"></td></tr><tr><td>Özel</td><td>HPV · doz sayısı: ___</td><td class="b">☐</td><td class="t"></td></tr><tr><td>Özel</td><td>Grip (bu sezon)</td><td class="b">☐</td><td class="t"></td></tr></tbody></table>
+    <p class="ft">14 Nisan 2025 öncesi doğanlarda 2, 4, 6 ve 18. ay dozları beşli karma ve ayrı Hep-B olarak yapılmış olabilir; aynı satıra işaretleyin. Bilgilendirme amaçlıdır; kesin planı aile hekiminiz yapar.</p>
+  </section>
 <footer>
   <div class="fnav">
     <ul>
@@ -881,8 +925,10 @@ footer{padding:80px var(--gut) 22px}
 
   /* ---- durum ---- */
   var FILL=false;
-  var S={pid:null,dob:null,sex:null,hb:null,cond:{},done:{},oz:{},ozk:{},ozd:{},flu2:false,adult:{}};
+  var S={pid:null,nm:'',shared:null,ozOff:false,tk:null,dd:{},dob:null,sex:null,hb:null,cond:{},done:{},oz:{},ozk:{},ozd:{},flu2:false,adult:{}};
   var TODAY=d0(new Date());
+  /* yapılmış dozun tarihi: girildiyse o gün, girilmediyse takvimdeki gün */
+  function ddate(k,m){var v=S.dd&&S.dd[k];if(v&&/^\d{4}-\d\d-\d\d$/.test(v)){var x=d0(v+'T00:00:00');if(x>=S.dob&&x<=TODAY)return x}return addM(S.dob,m)}
 
   /* adım 1: durum listesi */
   function drawConds(){
@@ -898,7 +944,7 @@ footer{padding:80px var(--gut) 22px}
   $('#wConds').addEventListener('change',function(e){var c=e.target.dataset.c;if(c)S.cond[c]=e.target.checked});
   $('#wDob').max=ymd(TODAY);
   $('#wDob').addEventListener('input',function(){
-    var v=this.value;S.dob=v?d0(v+'T00:00:00'):null;if(!FILL)S.pid=null;
+    var v=this.value;S.dob=v?d0(v+'T00:00:00'):null;if(!FILL){S.pid=null;S.shared=null;S.tk=null;S.dd={};S.nm=''}
     $('#wAge').textContent=S.dob&&S.dob<=TODAY?ageTxt(S.dob,TODAY):'';
     var A=S.dob&&S.dob<=TODAY?ageM(S.dob,TODAY):null;
     $('#wSexF').hidden=!(A!==null&&A>=120);if($('#wSexF').hidden)S.sex=null;
@@ -964,16 +1010,16 @@ footer{padding:80px var(--gut) 22px}
       GRP.forEach(function(g){
         var it=L.filter(function(x){return x.m===g[0]});if(!it.length)return;
         h+='<div class="hg"><div class="hg-h"><b>'+g[1]+'<small>'+g[2]+'</small></b><span class="seg"><button type="button" data-g="'+g[0]+'" data-v="y">Hepsi yapıldı</button></span></div>'+
-          it.map(function(x){return row(x.k,x.v,x.sub||(x.d==='I'&&x.k!=='hepb0'?'I. doz':(x.d==='II'||x.d==='III'?x.d+'. doz':x.d)),S.done[x.k])}).join('')+'</div>';
+          it.map(function(x){return row(x.k,x.v,x.sub||(x.d==='I'&&x.k!=='hepb0'?'I. doz':(x.d==='II'||x.d==='III'?x.d+'. doz':x.d)),S.done[x.k],true)}).join('')+'</div>';
       });
       if(!h) h='<p class="lead">Bu yaşta henüz zamanı gelmiş aşı yok.</p>';
       else if(S.dob<SIX) h='<p class="lead">14 Nisan 2025 öncesinde beşli karma (DaBT-İPA-Hib) ve ayrı Hep-B yapılıyordu; o tarihten sonraki dozlar altılı karmayla tamamlandı. Karttaki eski ya da yeni adlı doz aynı sayılır.</p>'+h;
     }
     $('#wHist').innerHTML=h;count2();
   }
-  function row(k,n,sub,s){
+  function row(k,n,sub,s,dt){
     var st=s===true?'y':(s===false?'n':'');
-    return '<div class="dr" data-k="'+k+'" data-s="'+st+'"><span class="n">'+esc(n)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="seg"><button type="button" data-v="y" aria-pressed="'+(st==='y')+'">Yapıldı</button><button type="button" data-v="n" aria-pressed="'+(st==='n')+'">Yapılmadı</button></span></div>';
+    return '<div class="dr" data-k="'+k+'" data-s="'+st+'"><span class="n">'+esc(n)+(sub?'<small>'+esc(sub)+'</small>':'')+(dt?'<label class="dt">Tarih (biliyorsanız) <input type="date" data-dk="'+k+'" value="'+esc(S.dd[k]||'')+'" min="'+ymd(S.dob)+'" max="'+ymd(TODAY)+'"></label>':'')+'</span><span class="seg"><button type="button" data-v="y" aria-pressed="'+(st==='y')+'">Yapıldı</button><button type="button" data-v="n" aria-pressed="'+(st==='n')+'">Yapılmadı</button></span></div>';
   }
   function setRow(r,v){
     var k=r.dataset.k,val=v==='y';
@@ -990,6 +1036,7 @@ footer{padding:80px var(--gut) 22px}
     else{var r=b.closest('.dr');if(r)setRow(r,b.dataset.v)}
     count2();
   });
+  $('#wHist').addEventListener('change',function(e){var k=e.target.dataset.dk;if(!k)return;var v=e.target.value;if(v&&(v<ymd(S.dob)||v>ymd(TODAY))){e.target.value='';v=''}if(v)S.dd[k]=v;else delete S.dd[k]});
   $('#wBulk').addEventListener('click',function(e){var b=e.target.closest('[data-all]');if(!b)return;$$('#wHist .dr').forEach(function(r){setRow(r,b.dataset.all)});count2()});
   $('#wNext2').addEventListener('click',function(){drawOz();show(3)});
 
@@ -1112,13 +1159,13 @@ footer{padding:80px var(--gut) 22px}
     } else {
       /* --- Difteri-boğmaca-tetanos-polio-Hib omurgası --- */
       var dk=['dtp1','dtp2','dtp3','dtp4','dtp5'],dm=[2,4,6,18,48],last=null,D=0;
-      dk.forEach(function(k,i){if(dn(k)){D++;last=nat(dm[i])}});
+      dk.forEach(function(k,i){if(dn(k)){D++;last=ddate(k,dm[i])}});
       var prod=function(d,l){var a=ageM(B,d);if(/48/.test(l))return a<156?'DaBT-İPA':'Tdab (ya da Td)';return a<60?'DaBT-İPA-Hib-HepB':(a<156?'DaBT-İPA':'Tdab (ya da Td)')};
       var dose=function(min,label,natural,note){var date=mx(T,natural||T,min);out.push({date:date,v:prod(date,label),dose:label,kind:(natural&&natural>=T)?'takvim':'gec',note:note||''});last=date;return date};
       if(A<156){
         if(A<12){
           var gaps=[null,{d:28},{d:28},{m:6},{m:6}],lb=['I','II','III','Rapel (18. ay)','Rapel (48. ay)'];
-          dk.forEach(function(k,i){if(dn(k)){last=nat(dm[i]);return}dose(last&&gaps[i]?addI(last,gaps[i]):null,lb[i],nat(dm[i]))});
+          dk.forEach(function(k,i){if(dn(k)){last=ddate(k,dm[i]);return}dose(last&&gaps[i]?addI(last,gaps[i]):null,lb[i],nat(dm[i]))});
         } else if(A<48){
           var D4=['dtp1','dtp2','dtp3','dtp4'].filter(dn).length;
           if(dn('dtp1')&&dn('dtp2')&&dn('dtp3')){if(!dn('dtp4'))dose(addM(last,6),'Rapel (18. ay)',nat(18))}
@@ -1164,7 +1211,7 @@ footer{padding:80px var(--gut) 22px}
 
       /* --- KPA (SPD dipnot e) --- */
       if(A<12){
-        var lk=null;[['kpa1','I',2],['kpa2','II',4],['kpa3','Rapel',12]].forEach(function(x){if(dn(x[0])){lk=nat(x[2]);return}lk=put('KPA',x[1],nat(x[2]),lk?addD(lk,56):null)});
+        var lk=null;[['kpa1','I',2],['kpa2','II',4],['kpa3','Rapel',12]].forEach(function(x){if(dn(x[0])){lk=ddate(x[0],x[2]);return}lk=put('KPA',x[1],nat(x[2]),lk?addD(lk,56):null)});
       } else if(A<24){
         if(!dn('kpa3')){var nd=['kpa1','kpa2'].filter(dn).length>=2?1:2,lk2=null;for(var q=0;q<nd;q++)lk2=put('KPA',nd===1?'Rapel':'Yakalama '+(q+1)+'/2',nd===1?nat(12):T,lk2?addD(lk2,56):null)}
       } else if(A<60){
@@ -1173,20 +1220,20 @@ footer{padding:80px var(--gut) 22px}
 
       /* --- Polio (OPA) --- */
       var lo=null,ov=A>=156?'İPA ya da OPA':'OPA';
-      [['opa1','I',6],['opa2','II',18]].forEach(function(x){if(dn(x[0])){lo=nat(x[2]);return}lo=put(ov,x[1],nat(x[2]),lo?addM(lo,6):null,A>=156?'İlk doz için İPA öncelikli':'')});
+      [['opa1','I',6],['opa2','II',18]].forEach(function(x){if(dn(x[0])){lo=ddate(x[0],x[2]);return}lo=put(ov,x[1],nat(x[2]),lo?addM(lo,6):null,A>=156?'İlk doz için İPA öncelikli':'')});
 
       /* --- KKK ve suçiçeği (canlı aşılar: aynı gün ya da 4 hafta ara) --- */
       var k0=null,k1=null,v1=null;
       if(!dn('kkk0')&&A<12) k0=put('KKK','Ek doz',nat(9));
       else if(!dn('kkk0')) skip.push('KKK ek doz: 12. aydan sonra gerekmez, KKK I ile devam edilir.');
-      var ek=k0||(dn('kkk0')?nat(9):null);
+      var ek=k0||(dn('kkk0')?ddate('kkk0',9):null);
       var n1k=!dn('kkk1'),n1v=!dn('vzv1');
       if(n1k||n1v){
         var d1=mx(T,nat(12),ek?addM(ek,1):null);
         if(n1k)k1=put('KKK','I',nat(12),d1);
         if(n1v)v1=put('Suçiçeği','I',nat(12),d1);
       }
-      k1=k1||(dn('kkk1')?nat(12):null);v1=v1||(dn('vzv1')?nat(12):null);
+      k1=k1||(dn('kkk1')?ddate('kkk1',12):null);v1=v1||(dn('vzv1')?ddate('vzv1',12):null);
       var n2k=!dn('kkk2'),n2v=!dn('vzv2');
       if(n2k||n2v){
         var d2=mx(T,nat(48),k1&&n2k?addD(k1,28):null,v1&&n2v?(A>=156?addM(v1,1):addM(v1,3)):null);
@@ -1196,12 +1243,12 @@ footer{padding:80px var(--gut) 22px}
       }
 
       /* --- Hepatit A (SPD dipnot d) --- */
-      var la=null;[['hepa1','I',18],['hepa2','II',24]].forEach(function(x){if(dn(x[0])){la=nat(x[2]);return}la=put('Hep-A',x[1],nat(x[2]),la?addM(la,6):null)});
+      var la=null;[['hepa1','I',18],['hepa2','II',24]].forEach(function(x){if(dn(x[0])){la=ddate(x[0],x[2]);return}la=put('Hep-A',x[1],nat(x[2]),la?addM(la,6):null)});
       if(S.cond.kro) put('Grip ve pnömokok','',T,null,'Kronik hastalıkta risk grubu aşıları için hekiminize danışın','hekim');
     }
 
     /* --- özel aşılar --- */
-    ozList().forEach(function(o){
+    if(!S.ozOff) ozList().forEach(function(o){
       if(!o.ok)return;var st=S.oz[o.k];
       if(st==='yapildi'){
         if(!o.dz){skip.push(o.n+': yapılmış olarak işaretlendi.');return}
@@ -1248,7 +1295,7 @@ footer{padding:80px var(--gut) 22px}
     var lv=r.skip.filter(function(t){return t.indexOf('Enjeksiyonla')===0});r.skip=r.skip.filter(function(t){return t.indexOf('Enjeksiyonla')!==0});
     /* rapor: yapılmış rutin dozlar da kendi dönem kartında, işaretli */
     var dn=[];
-    if(r.A<216) natList(S.dob).forEach(function(x){if(S.done[x.k]===true)dn.push({date:addM(S.dob,x.m),v:x.v,dose:x.d,kind:'takvim',done:true,note:''})});
+    if(r.A<216) natList(S.dob).forEach(function(x){if(S.done[x.k]===true)dn.push({date:ddate(x.k,x.m),v:x.v,dose:x.d,kind:'takvim',done:true,note:'',k:x.k})});
     var dx=0;r.ozd.forEach(function(z){for(var i=1;i<=z.k;i++){if(z.L&&i===z.k)dn.push({date:z.L,v:z.v,dose:i+'. doz',kind:'ozel',done:true,note:''});else dx++}});
     var all=o.concat(dn),g={};
     all.forEach(function(x){var k=ymd(x.date);(g[k]=g[k]||[]).push(x)});
@@ -1258,18 +1305,22 @@ footer{padding:80px var(--gut) 22px}
     var kSoon=pend.filter(function(k){return k!==kNow&&k<=ymd(addD(TODAY,120))})[0]||null;
     var n=function(k){return o.filter(function(x){return x.kind===k}).length};
     var ac=activeConds(),h='',tot=all.length+dx,yd=dn.length+dx;
-    h+='<h3>Aşı planı</h3><p class="lead">'+esc(ageTxt(S.dob,TODAY))+(S.sex?' · '+(S.sex==='k'?(r.A>=216?'Kadın':'Kız'):'Erkek'):'')+' · Hazırlanma: '+fmt.format(TODAY)+'</p>';
+    h+='<h3>Aşı planı</h3><p class="lead">'+(S.nm?esc(S.nm)+' · ':'')+'Doğum '+fmtS(S.dob)+' · '+esc(ageTxt(S.dob,TODAY))+(S.sex?' · '+(S.sex==='k'?(r.A>=216?'Kadın':'Kız'):'Erkek'):'')+' · Hazırlanma: '+fmt.format(TODAY)+'</p>';
     h+='<div class="prog"><div class="prog-h"><b>Aşı ilerlemesi</b><span id="wProgN" data-dx="'+dx+'">'+yd+' / '+tot+'</span></div>'+
       '<small>Sağlık Bakanlığı Ulusal Çocukluk Dönemi Aşılama Takvimi 2026 (1 Eylül 2026 güncellemesi) · özel aşılar Sosyal Pediatri Derneği 2026</small>'+
       '<div class="bar"><i id="wProgB" style="width:'+(tot?Math.round(yd*100/tot):0)+'%"></i></div>'+
       '<p>'+(dx?dx+' özel aşı dozu tarihsiz olarak yapıldı sayıldı. ':'')+'Dozları yapıldıkça işaretleyebilirsiniz. İşaretler hiçbir yere gönderilmez; planı bu cihaza kaydederseniz işaretler de saklanır. Planı yazdırabilirsiniz. Resmi kayıt aşı kartıdır.</p></div>';
+    if(S.shared) h='<div class="shared"><b>Gönderilen rapor.</b> '+(S.shared.at?fmtS(d0(S.shared.at+'T00:00:00'))+' tarihinde hazırlandı; ':'')+'plan bugünün tarihine göre yeniden hesaplandı. Bilgiler bağlantının içindedir, sunucuda tutulmaz.</div>'+h;
+    var ozAny=ozList().some(function(x){return x.ok&&(S.oz[x.k]==='ekle'||S.oz[x.k]==='yapildi')});
+    if(ozAny||S.ozOff) h+='<div class="ozt" role="group" aria-label="Özel aşılar"><button type="button" data-ozt="0" aria-pressed="'+(!S.ozOff)+'">Özel aşılar dahil</button><button type="button" data-ozt="1" aria-pressed="'+(!!S.ozOff)+'">Özel aşıları çıkar</button></div>';
+    h+=hsum(r,dn);
     h+='<div class="p-head"><div><b>'+n('gec')+'</b><span>Gecikmiş doz</span></div><div><b>'+n('takvim')+'</b><span>Takvimdeki doz</span></div><div><b>'+n('ozel')+'</b><span>Kalan özel aşı dozu</span></div><div><b>'+pend.length+'</b><span>Aşı günü</span></div></div>';
     if(ac.length) h+='<div class="alert"><b>Hekime başvurun.</b> '+(o.some(function(x){return x.hk})?'Seçtiğiniz durumlar nedeniyle “hekim kararı” yazan aşıları aile hekiminiz değerlendirmeden yaptırmayın.':'Seçtiğiniz durum için aşılardan önce aile hekiminizle görüşün.')+'</div>';
     if(r.A<24&&S.hb==='p') h+='<div class="hbw"><b>Anne HBsAg pozitif: planı hekiminiz yapar.</b>Bebeğe doğumda ilk 12 saat içinde Hep-B aşısı ve HBIG (aşıdan farklı bacağa) yapılır. 2000 gramın altında doğduysa 1. ayda ek tekli Hep-B, sonra 2, 4, 6 ve 18. ayda altılı karma. Seri bitince 9–12. ayda HBsAg ve anti-HBs testi. Aşağıdaki liste genel takvimdir; hekiminizin planını izleyin.</div>';
     if(r.A<24&&S.hb==='u') h+='<div class="hbw"><b>Annenin HBsAg sonucu bilinmiyor: hekiminize danışın.</b>Bebeğe ilk 12 saat içinde Hep-B aşısı yapılır ve anneye hemen HBsAg testi yapılır. Sonuç pozitifse bebeğe en geç 7. günde HBIG verilir. 2000 gramın altındaki bebeğe doğumda aşıyla birlikte HBIG de yapılır ve 1. ayda ek tekli Hep-B gerekir.</div>';
     if(n('gec')) h+='<div class="alert" style="background:var(--sun);color:var(--ink)"><b style="color:var(--ink)">Gecikmiş aşılar ilk fırsatta yapılır.</b> Aradan uzun süre geçse de aşılamaya kalınan yerden devam edilir; tarihler en kısa aralıklara göre hesaplandı.</div>';
     /* özel aşılar rehberi: bilimsel bilgi ve uygulama önerisi ayrı */
-    var oz=ozList().filter(function(x){return x.ok&&(S.oz[x.k]==='ekle'||S.oz[x.k]==='yapildi')});
+    var oz=S.ozOff?[]:ozList().filter(function(x){return x.ok&&(S.oz[x.k]==='ekle'||S.oz[x.k]==='yapildi')});
     if(oz.length) h+='<details class="guide"><summary>Özel aşılar rehberi <small>'+oz.length+' aşı</small></summary>'+oz.map(function(x){
       return '<details class="gi"><summary><b>'+esc(x.n)+'</b><span>'+esc(x.s)+'</span></summary>'+(x.sci?'<p><b>Bilimsel bilgi (prospektüs, kılavuz):</b> '+esc(x.sci)+'</p><p><b>Uygulama önerisi:</b> '+esc(x.uyg)+'</p>':'<p>'+esc(x.p)+'</p>')+'<div class="gb">'+wbox(x)+'</div></details>'}).join('')+'</details>';
     if(lv.length) h+='<div class="wbox info"><b>Canlı aşılar arasında 4 hafta.</b> '+esc(lv[0])+'</div>';
@@ -1284,14 +1335,38 @@ footer{padding:80px var(--gut) 22px}
     if(r.skip.length) h+='<div class="skips"><b>Notlar</b><ul>'+r.skip.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div>';
     h+='<p class="disc">Bu plan Bakanlık 2026 aşı kartı, Genişletilmiş Bağışıklama Programı Genelgesi ve Sosyal Pediatri Derneği 2026 önerilerine göre otomatik hesaplanır; bilgilendirme amaçlıdır. Gecikmiş aşılarda doz sayısı yaşa ve ürüne göre değişebilir. Kesin planı aile hekiminiz yapar.</p>';
     var cur=S.pid&&kidGet(S.pid);
-    h+='<div class="save" id="wSave"><b>'+(cur?'Bu cihazda kayıtlı: '+esc(cur.name):'Bu cihaza kaydet')+'</b>'+
+    if(!S.shared) h+='<div class="send" id="wSend"><b>Hekime gönder</b><div class="row"><input type="text" id="wShName" maxlength="30" placeholder="Çocuğun adı (isteğe bağlı)" autocomplete="off" value="'+esc(S.nm||(cur&&cur.name)||'')+'"><button type="button" id="wShare">Hekime gönder</button></div>'+
+      '<small>Telefonun paylaş menüsü açılır (WhatsApp, e-posta…). Giden: kısa özet ve raporu hekimin ekranında aynen açan bağlantı. Bilgiler bağlantıdaki # işaretinden sonra durur; tarayıcı bu kısmı sunucuya göndermez. Bağlantıyı açan herkes raporu görür; yalnız hekiminize gönderin.</small><div id="wShOut"></div></div>';
+    if(!S.shared) h+='<div class="save" id="wSave"><b>'+(cur?'Bu cihazda kayıtlı: '+esc(cur.name):'Bu cihaza kaydet')+'</b>'+
       (cur?'<small>Değişiklikler ve işaretlediğiniz dozlar bu kayda otomatik yazılır.</small>':'<div class="row"><input type="text" id="wKidName" maxlength="30" placeholder="Çocuğun adı ya da takma adı" autocomplete="off"><button type="button" id="wKidSave">Kaydet</button></div>')+
       '<small>Kayıt yalnız bu tarayıcıda durur, sunucuya gönderilmez ve üyelik gerekmez. Başka cihazda görünmez; tarayıcı verisi silinirse ya da gizli sekmede açılırsa kaybolur. Ortak kullanılan cihazda kaydetmeyin.</small></div>';
+    if(S.shared) h+='<p class="disc">Bu raporu hekim olarak açtıysanız: bilgiler cihazınıza kaydedilmez.</p>';
     $('#wPlan').innerHTML=h;
-    var tk2=cur&&cur.ticks||{};
+    var tk2=(cur&&cur.ticks)||S.tk||{};
     $$('#wPlan .vi li[data-key]').forEach(function(li){if(tk2[li.dataset.key]){li.classList.add('ok');$('.ck',li).setAttribute('aria-pressed','true')}});
     prog();
     if(cur)kidPut();
+  }
+  function fmtS(d){var p=function(n){return (n<10?'0':'')+n};return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()}
+  var GONE=/gerekmez|yapılmaz|başlanamaz|geçti|geçtiği/;
+  function hsum(r,dn){
+    var li=function(a){return a.length?'<ul>'+a.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'<p class="none">Yok</p>'};
+    var yap=dn.map(function(x){return x.v+' · '+x.dose+(x.k&&S.dd[x.k]?' · '+fmtS(x.date):(x.k?' · tarih yok':(x.date?' · '+fmtS(x.date):'')))});
+    r.ozd.forEach(function(z){if(z.k&&!z.L)yap.push(z.v+' · '+z.k+' doz · tarih yok')});
+    var eks=r.out.filter(function(x){return x.kind==='gec'||(x.kind==='hekim'&&x.date<=TODAY)}).map(function(x){return x.v+(x.dose?' · '+x.dose:'')+' → '+fmtS(x.date)});
+    var git=r.skip.filter(function(t){return GONE.test(t)});
+    if(!S.ozOff&&r.A<8) ozList().forEach(function(o){if(o.k==='rota'&&!o.ok)git.push('Rotavirüs: 1. doz için yaş sınırı (15. hafta) geçti, yeni seri başlanamaz.')});
+    return '<div class="hs"><b>Hekim için özet</b><div class="cols"><div><h4>Yapılanlar ('+yap.length+')</h4>'+li(yap)+'</div><div><h4>Eksik → yeni tarih ('+eks.length+')</h4>'+li(eks)+'</div><div><h4>Artık yapılmaz / gerekmez ('+git.length+')</h4>'+li(git)+'</div></div></div>';
+  }
+  function b64e(o){var b=new TextEncoder().encode(JSON.stringify(o)),t='';for(var i=0;i<b.length;i++)t+=String.fromCharCode(b[i]);return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';var a=atob(t),u=new Uint8Array(a.length);for(var i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u))}
+  function obj(v){return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}
+  function loadSnap(v,nm){
+    v=obj(v);if(typeof v.dob!=='string'||!/^\d{4}-\d\d-\d\d$/.test(v.dob))return false;
+    var d=d0(v.dob+'T00:00:00');if(isNaN(d)||d>TODAY)return false;
+    S.dob=d;S.sex=v.sex==='k'||v.sex==='e'?v.sex:null;S.hb=['n','p','u'].indexOf(v.hb)>-1?v.hb:null;
+    S.cond=obj(v.cond);S.done=obj(v.done);S.dd=obj(v.dd);S.oz=obj(v.oz);S.ozk=obj(v.ozk);S.ozd=obj(v.ozd);S.flu2=!!v.flu2;S.rsvA=!!v.rsvA;S.adult=obj(v.adult);S.ozOff=!!v.ozOff;
+    S.nm=typeof nm==='string'?nm.slice(0,30):'';return true;
   }
   function prog(){
     var c=$$('#wPlan .ck'),y=c.filter(function(x){return x.getAttribute('aria-pressed')==='true'}).length;
@@ -1304,7 +1379,7 @@ footer{padding:80px var(--gut) 22px}
   function kidAll(){try{var v=JSON.parse(localStorage.getItem(KK)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
   function kidSet(L){try{localStorage.setItem(KK,JSON.stringify(L));return true}catch(e){return false}}
   function kidGet(id){return kidAll().filter(function(k){return k.id===id})[0]||null}
-  function snap(){return {dob:S.dob?ymd(S.dob):null,sex:S.sex,hb:S.hb,cond:S.cond,done:S.done,oz:S.oz,ozk:S.ozk,ozd:S.ozd,flu2:S.flu2,rsvA:!!S.rsvA,adult:S.adult}}
+  function snap(){return {dob:S.dob?ymd(S.dob):null,sex:S.sex,hb:S.hb,cond:S.cond,done:S.done,dd:S.dd,ozOff:!!S.ozOff,oz:S.oz,ozk:S.ozk,ozd:S.ozd,flu2:S.flu2,rsvA:!!S.rsvA,adult:S.adult}}
   function ticks(){var t={};$$('#wPlan .vi li[data-key]').forEach(function(li){if(!li.querySelector('.ck[aria-pressed="true"]'))return;if(li.classList.contains('ok')&&!li.dataset.key)return;t[li.dataset.key]=1});return t}
   function kidPut(){if(!S.pid)return;var L=kidAll(),k=L.filter(function(x){return x.id===S.pid})[0];if(!k)return;k.s=snap();k.ticks=ticks();k.saved=ymd(TODAY);kidSet(L)}
   function drawKids(){
@@ -1328,8 +1403,7 @@ footer{padding:80px var(--gut) 22px}
     if(b.dataset.a==='del'){
       if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Silmek için tekrar basın';return}
       kidSet(kidAll().filter(function(x){return x.id!==id}));if(S.pid===id)S.pid=null;drawKids();return}
-    var v=k.s||{};
-    S.dob=v.dob?d0(v.dob+'T00:00:00'):null;S.sex=v.sex||null;S.hb=v.hb||null;S.cond=v.cond||{};S.done=v.done||{};S.oz=v.oz||{};S.ozk=v.ozk||{};S.ozd=v.ozd||{};S.flu2=!!v.flu2;S.rsvA=!!v.rsvA;S.adult=v.adult||{};S.pid=id;
+    if(!loadSnap(k.s,k.name))return;S.pid=id;S.shared=null;S.tk=null;
     fill1();drawHist();drawOz();drawPlan();show(4);
   });
   $('#wPlan').addEventListener('click',function(e){
@@ -1339,18 +1413,42 @@ footer{padding:80px var(--gut) 22px}
     var L=kidAll(),id='c'+Date.now().toString(36);
     L.push({id:id,name:nm,s:snap(),ticks:ticks(),saved:ymd(TODAY)});
     if(!kidSet(L)){$('#wSave').insertAdjacentHTML('beforeend','<small>Bu tarayıcı kayda izin vermiyor (gizli sekme ya da kapalı depolama olabilir).</small>');return}
-    S.pid=id;drawKids();
+    S.pid=id;S.nm=nm;drawKids();
     $('#wSave').innerHTML='<b>Bu cihazda kayıtlı: '+esc(nm)+'</b><p class="ok">Kaydedildi. Siteye tekrar girdiğinizde ilk adımda “Bu cihazda kayıtlı çocuklar” listesinden açabilirsiniz.</p><small>Değişiklikler ve işaretlediğiniz dozlar bu kayda otomatik yazılır. Kayıt yalnız bu tarayıcıda durur, sunucuya gönderilmez.</small>';
   });
   $('#wPlan').addEventListener('click',function(e){ /* rapor: doz işaretleme, kaydedilmez */
     var b=e.target.closest('.ck');if(!b)return;var on=b.getAttribute('aria-pressed')!=='true';
     b.setAttribute('aria-pressed',on);b.parentNode.classList.toggle('ok',on);
-    prog();kidPut();
+    S.tk=ticks();prog();kidPut();
   });
+  $('#wPlan').addEventListener('click',function(e){
+    var t=e.target.closest('[data-ozt]');if(!t)return;S.tk=ticks();S.ozOff=t.dataset.ozt==='1';drawPlan();
+  });
+  $('#wPlan').addEventListener('click',function(e){
+    if(!e.target.closest('#wShare'))return;
+    var nm=($('#wShName').value||'').trim().slice(0,30);S.nm=nm;
+    var url=location.origin+location.pathname+'#r='+b64e({v:1,s:snap(),t:ticks(),n:nm,at:ymd(TODAY)});
+    var r=build(),g=r.out.filter(function(x){return x.kind==='gec'}).length,nx=r.out.filter(function(x){return x.date>=TODAY})[0];
+    var txt='Aşı durum raporu'+(nm?': '+nm:'')+' · '+ageTxt(S.dob,TODAY)+'. '+(g?g+' gecikmiş doz. ':'Gecikmiş doz yok. ')+(nx?'Sıradaki aşı günü: '+fmtS(nx.date)+'. ':'')+'Raporu açmak için:';
+    var out=$('#wShOut'),show2=function(m){out.innerHTML='<small>'+esc(m)+'</small><a class="lnk" href="'+esc(url)+'">'+esc(url)+'</a>'};
+    if(navigator.share){navigator.share({title:'Aşı durum raporu',text:txt,url:url}).catch(function(){show2('Paylaşım kapatıldı. Bağlantıyı aşağıdan kopyalayabilirsiniz.')})}
+    else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt+' '+url).then(function(){show2('Özet ve bağlantı kopyalandı; hekiminize mesajla yapıştırın.')},function(){show2('Bağlantıyı kopyalayıp hekiminize gönderin.')})}
+    else show2('Bağlantıyı kopyalayıp hekiminize gönderin.');
+  });
+  $('#wForm').addEventListener('click',function(){document.body.classList.add('pf');window.print();setTimeout(function(){document.body.classList.remove('pf')},500)});
   $('#wPrint').addEventListener('click',function(){$$('#wPlan details').forEach(function(d){d.open=true});document.body.classList.add('pp');window.print();setTimeout(function(){document.body.classList.remove('pp')},500)});
-  window.addEventListener('afterprint',function(){document.body.classList.remove('pp')});
+  window.addEventListener('afterprint',function(){document.body.classList.remove('pp');document.body.classList.remove('pf')});
+  /* hekime gönderilen bağlantı: #r=… */
+  function openShared(){
+    var h=location.hash;if(h.indexOf('#r=')!==0)return false;
+    try{var p=b64d(h.slice(3));if(!p||p.v!==1||!loadSnap(p.s,p.n))return false;
+      S.pid=null;S.shared={at:typeof p.at==='string'&&/^\d{4}-\d\d-\d\d$/.test(p.at)?p.at:null};S.tk=obj(p.t);
+      fill1();drawHist();drawOz();drawPlan();show(4);
+      setTimeout(function(){var el=$('#plan');if(el&&el.scrollIntoView)el.scrollIntoView()},50);return true}catch(e){return false}
+  }
 
-  drawConds();drawKids();show(1,true);
+  drawConds();drawKids();if(!openShared())show(1,true);
+  window.addEventListener('hashchange',openShared);
 })();
 </script>
 </body>

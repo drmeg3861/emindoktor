@@ -200,6 +200,7 @@ table.tk{width:100%;min-width:980px;border-collapse:collapse;table-layout:fixed}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--sun)}
 .seg button:hover{background:var(--sun2)}
 .seg button[aria-pressed="true"]:hover{background:var(--ink)}
+.seg button.add[aria-pressed="true"],.seg button.add[aria-pressed="true"]:hover{background:var(--leaf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--leaf)}
 .conds{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .conds li{border-bottom:1px solid var(--line)}
 .conds label{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:start;padding:13px 4px;cursor:pointer}
@@ -1167,12 +1168,13 @@ footer{padding:80px var(--gut) 22px}
       var rdn=rd?L.filter(function(x){return x.k===ro})[0]:null,rdb=rd?'<div class="rdone"><i aria-hidden="true">✓</i><span><b>Rota aşısı yapıldı ('+esc(rdn?rdn.n.replace(/^Rotavirüs \((.*)\)$/,'$1'):'diğer marka')+' ile).</b> Seri aynı aşıyla tamamlanır; bu aşı ayrıca yapılmaz.</span></div>':'';
       return pre+'<article class="'+(o.ok||rd?'':'no')+'" data-o="'+o.k+'"><h4>'+esc(o.n)+'</h4>'+(o.sci?'<p><b>Bilimsel bilgi (prospektüs, kılavuz):</b> '+esc(o.sci)+'</p><p><b>Uygulama önerisi:</b> '+esc(o.uyg)+'</p>':'<p>'+esc(o.p)+'</p>')+'<p class="sch">'+esc(o.s)+'</p>'+wbox(o)+
         (o.sub===true?'<label class="sub"><input type="checkbox" id="wFlu2"'+(S.flu2?' checked':'')+'> Daha önce en az 2 doz grip aşısı oldu</label>':'')+(o.sub&&o.sub.id?'<label class="sub"><input type="checkbox" id="'+o.sub.id+'"'+(S[o.sub.key]?' checked':'')+'> '+esc(o.sub.txt)+'</label>':'')+
-        (rd?rdb:o.ok?'<span class="seg">'+(o.cont?[['yapildi','Yapıldı'],['yok','İstemiyorum']]:[['ekle','Plana ekle'],['yapildi','Yapıldı'],['yok','İstemiyorum']]).map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(st===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>':'')+(st==='yapildi'&&o.dz&&o.dz(ageM(S.dob,TODAY)).length>1?ozRow(o):'')+'</article>';
+        (rd?rdb:o.ok?'<span class="seg">'+(o.cont?[['yapildi','Yapıldı'],['yok','İstemiyorum']]:[['ekle',st==='ekle'?'✓ Plana eklendi':'Plana ekle'],['yapildi','Yapıldı'],['yok','İstemiyorum']]).map(function(x){return '<button type="button" data-v="'+x[0]+'"'+(x[0]==='ekle'?' class="add"'+(st==='ekle'?' title="Plandan çıkarmak için tekrar basın"':''):'')+' aria-pressed="'+(st===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>':'')+(st==='yapildi'&&o.dz&&o.dz(ageM(S.dob,TODAY)).length>1?ozRow(o):'')+'</article>';
     }).join(''):'<p class="lead">Bu yaş için önerilen özel aşı yok.</p>';
   }
   $('#wOz').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;var a=b.closest('[data-o]');
-    S.oz[a.dataset.o]=b.dataset.v;$$('button',a).forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    /* "Plana ekle" aç/kapa: eklenmişken tekrar basılırsa plandan çıkar, hiçbir seçenek seçili kalmaz ('bos') */
+    S.oz[a.dataset.o]=(b.dataset.v==='ekle'&&S.oz[a.dataset.o]==='ekle')?'bos':b.dataset.v;$$('button',a).forEach(function(x){x.setAttribute('aria-pressed',x===b)});
     var ot={rota:'rotq',rotq:'rota'}[a.dataset.o],oa=ot&&$('#wOz [data-o="'+ot+'"]'); /* Rotarix ile RotaTeq'ten yalnız biri */
     if(b.dataset.v!=='yok'&&oa&&S.oz[ot]!=='yok'){S.oz[ot]='yok';$$('button',oa).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v==='yok')})}
     drawOz();

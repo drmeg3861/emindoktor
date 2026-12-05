@@ -152,6 +152,10 @@ table.tk{width:100%;min-width:980px;border-collapse:collapse;table-layout:fixed}
 .stop.next .when{color:var(--ink)}
 
 /* erişkin */
+.pnx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 var(--gut);border:1px solid var(--line);border-top:0}
+.pnx>div{padding:22px 24px;font:400 15px/1.6 var(--sans)}.pnx>div+div{border-left:1px solid var(--line)}
+.pnx b{display:block;font:500 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}.pnx p{margin:0 0 12px}
+@media (max-width:760px){.pnx{grid-template-columns:1fr}.pnx>div+div{border-left:0;border-top:1px solid var(--line)}.pnx>div{padding:18px 16px}}
 .adult{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 var(--gut)}
 .adult article{background:var(--b);color:var(--ink);padding:24px 24px 28px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
 .adult h3{margin:0;font:400 clamp(28px,2.6vw,42px)/1.02 var(--serif);text-transform:uppercase}
@@ -601,6 +605,7 @@ footer{padding:80px var(--gut) 22px}
     <a href="#plan">Kişisel plan</a>
     <a href="#takvim">Takvim</a>
     <a href="#yasa">Yaşa göre</a>
+    <a href="#pnomokok">Pnömokok</a>
     <a href="#eriskin">Erişkin</a>
     <a href="#kisaltmalar">Kısaltmalar</a>
     <a href="#kaynak">Kaynak</a>
@@ -780,6 +785,29 @@ footer{padding:80px var(--gut) 22px}
     </ol>
   </section>
 
+  <section class="sec" id="pnomokok" aria-labelledby="pnH">
+    <header>
+      <h2 id="pnH">Pnömokok aşısı</h2>
+      <p>Pnömokok; zatürre, menenjit, kan enfeksiyonu ve orta kulak iltihabının sık nedenidir. Risk en çok 2 yaş altında, 65 yaş üstünde ve kronik hastalığı olanlarda artar. Çocukta Bakanlık ve Sosyal Pediatri Derneği, erişkinde ACIP/CDC önerileri esas alındı. Kişisel plan bu kurallara göre hesaplanır.</p>
+    </header>
+    <div class="adult">
+      <article style="--b:var(--sun2)"><span class="k">01</span><div><h3>Rutin<br>(Bakanlık)</h3></div><ul><li>KPA13, 3 doz (2+1)<small>2. ve 4. ay sonu, 12. ayda rapel; dozlar arası en az 8 hafta</small></li><li>Ücretsiz<small>Genişletilmiş Bağışıklama Programı kapsamında (SPD)</small></li><li>Prematüre bebek<small>Takvim yaşına göre, tam doz. 28. hafta ve öncesi doğanda ilk dozdan sonra 48–72 saat hastanede gözlem</small></li><li>KPA20’ye geçiş<small>Sağlıklı çocukta seri kaldığı yerden sürer, önceki dozlar tekrarlanmaz</small></li></ul></article>
+      <article style="--b:var(--leaf2)"><span class="k">02</span><div><h3>Geç kalan sağlıklı çocuk</h3></div><ul><li>7–11 ay<small>2 doz (8 hafta ara), 12. aydan sonra ve en az 8 hafta sonra rapel</small></li><li>12–23 ay<small>8 hafta arayla 2 doz; 12 aydan önce 2 doz yapıldıysa 1 doz</small></li><li>24–59 ay<small>Tek doz yeterli</small></li><li>59 aydan sonra<small>Sağlıklı çocukta gerekmez</small></li></ul></article>
+      <article style="--b:var(--sky)"><span class="k">03</span><div><h3>Risk grubundaki çocuk</h3></div><ul><li>Kimler<small>Kronik kalp, akciğer (orta ya da ağır astım dahil), böbrek, karaciğer hastalığı; diyabet; koklear implant; BOS kaçağı; dalak yokluğu ya da orak hücre; HIV; bağışıklık yetmezliği ya da baskılayıcı tedavi; nakil</small></li><li>7 aydan küçük<small>3+1: 2, 4, 6. ay ve 12–15. ayda rapel; tercihen KPA20</small></li><li>24–71 ay<small>3 dozdan azsa 2 doz; KPA13 ile 3 doz yapıldıysa 1 doz KPA20 (ya da PPSV23)</small></li><li>6–18 yaş<small>1 doz KPA20 (ya da KPA13 ve 8 hafta sonra PPSV23)</small></li></ul></article>
+      <article style="--b:var(--tq)"><span class="k">04</span><div><h3>Erişkin<br>(ACIP/CDC)</h3></div><ul><li>Kimler<small>50 yaş ve üzeri herkes; 19–49 yaşta sigara, alkol, kronik hastalık, diyabet, koklear implant, BOS kaçağı, bağışıklık baskılanması, dalak yokluğu</small></li><li>Aşısız ya da bilinmiyor<small>Tek doz PCV20 ya da PCV21; ya da PCV15 ve 1 yıl sonra PPSV23 (bağışıklık baskılanması, dalak yokluğu, koklear implant, BOS kaçağında 8 hafta)</small></li><li>Daha önce aşılı<small>Yalnız PCV13 ya da yalnız PPSV23: 1 yıl sonra PCV20/21. İkisi de yapıldıysa 5 yıl sonra; 19–49 yaşta yalnız sigara ya da kronik hastalıkta 50 yaşını bekleyin</small></li><li>PCV20 ya da PCV21 sonrası<small>Başka doz gerekmez. Gebelikte öneri yok</small></li></ul></article>
+    </div>
+    <div class="pnx">
+      <div><b>Bilimsel bilgi</b>
+        <p>Konjuge aşılar (KPA13, KPA15, KPA20, PCV21) bebeklikten itibaren bağışıklık belleği oluşturur. SPD, KPA20 ile başlanırsa 2, 4, 6. ay ve 12–15. ayda dört doz önerir. Polisakkarit aşı PPSV23 (Pneumovax 23) daha çok serotipi kapsar ama 2 yaşından önce etkisizdir ve bellek oluşturmaz; bu yüzden yalnız risk grubunda, 2 yaşından sonra ve son konjuge dozdan en az 8 hafta sonra yapılır. Dalak yokluğu, bağışıklık yetmezliği, HIV, BOS kaçağı, diyaliz ya da nefrotik sendrom gibi yüksek riskte PPSV23’ten 5 yıl sonra 2. doz PPSV23 ya da 1 doz KPA20 gerekir. Daha önce KPA20 yapılmışsa PPSV23 ve tekrarı gerekmez (SPD 2026, CDC/ACIP).</p>
+        <p>Risk grubunda ek doz neden? Bakanlık takvimindeki 3 doz (2+1) sağlıklı çocuk içindir. SPD, KPA13 ile seriyi tamamlayan riskli bebeğe son dozdan 8 hafta sonra KPA20 önerir; iki yaşın beklenmesi gerekmez. Erişkinde PCV20 ya da PCV21 tek başına seriyi tamamlar; PCV15 ise PPSV23 ile tamamlanır (CDC/ACIP, Ekim 2024).</p>
+      </div>
+      <div><b>Uygulama önerisi</b>
+        <p>Önce aşı kartına ya da e-Nabız’daki kayda bakın: hangi ürünün (KPA13, KPA20, PPSV23) yapıldığı ek doz kararını değiştirir. Planda risk grubu dozları “Hekim” etiketiyle gelir; ürün seçimini ve günü aile hekiminiz ya da çocuk hekiminiz yapar. Risk grubunda mümkünse KPA20 tercih edilir: tek dozla PPSV23 ihtiyacını ortadan kaldırır ve takibi kolaylaştırır.</p>
+        <p>Planlı dalak ameliyatında aşılar mümkünse en az 2 hafta önce tamamlanır (SPD). PCV15 ile PPSV23 aynı gün yapılmaz; önce konjuge aşı yapılır (CDC/ACIP).</p>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="eriskin" aria-labelledby="erH">
     <header>
       <h2 id="erH">Erişkin dönemi</h2>
@@ -801,7 +829,8 @@ footer{padding:80px var(--gut) 22px}
     <dl class="abbr">
       <div><dt>Hep-B</dt><dd>Hepatit B aşısı</dd></div>
       <div><dt>BCG</dt><dd>Verem aşısı</dd></div>
-      <div><dt>KPA</dt><dd>Konjuge pnömokok aşısı</dd></div>
+      <div><dt>KPA</dt><dd>Konjuge pnömokok aşısı (KPA13: Prevenar 13; KPA20: Prevenar 20)</dd></div>
+      <div><dt>PPSV23</dt><dd>23 valanlı polisakkarit pnömokok aşısı (Pneumovax 23); SPD’de PPA23</dd></div>
       <div><dt>DaBT-İPA-Hib-HepB</dt><dd>Difteri, asellüler boğmaca, tetanos, inaktif polio, Hemofilus influenza tip b, hepatit B aşısı</dd></div>
       <div><dt>OPA</dt><dd>Oral polio aşısı</dd></div>
       <div><dt>KKK</dt><dd>Kızamık, kızamıkçık, kabakulak aşısı</dd></div>
@@ -824,6 +853,11 @@ footer{padding:80px var(--gut) 22px}
         <li><a href="https://www.titck.gov.tr/kubkt" target="_blank" rel="noopener">Rotarix ve RotaTeq Kısa Ürün Bilgisi (KÜB)</a><small>TİTCK KÜB/KT listesi · Rotarix: 6. hafta, 4 hafta ara, 24. hafta</small></li>
         <li><a href="https://www.ema.europa.eu/en/medicines/human/EPAR/rotateq" target="_blank" rel="noopener">RotaTeq ürün bilgisi (EPAR)</a><small>Avrupa İlaç Ajansı · 1. doz 6–12. hafta, 32. haftaya kadar 3 doz</small></li>
         <li><a href="https://www.cdc.gov/vaccines/hcp/imz-best-practices/timing-spacing-immunobiologics.html" target="_blank" rel="noopener">Timing and Spacing of Immunobiologics</a><small>CDC / ACIP · canlı aşılar arasındaki aralık; kaydı olmayan dozlar yapılmamış sayılır</small></li>
+        <li><a href="https://www.sosyalpediatri.org.tr/assets/files/asi-uygulamalari/au12.pdf" target="_blank" rel="noopener">Sağlıklı Çocuklarda KPA13 ve KPA20 Arasında Geçiş (PDF)</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · Bakanlık 2+1 şeması, geç başlayan çocuk</small></li>
+        <li><a href="https://www.sosyalpediatri.org.tr/assets/files/asi-uygulamalari/au11.pdf" target="_blank" rel="noopener">Kronik Hastalığı Olan Çocuklar İçin Aşılama Önerileri 1 ve 2 (PDF)</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · pnömokok risk grubu tablosu (KPA13, KPA20, PPA23)</small></li>
+        <li><a href="https://www.sosyalpediatri.org.tr/assets/files/asi-uygulamalari/au7.pdf" target="_blank" rel="noopener">Primer İmmün Yetmezliği Olan Çocuklar İçin Aşılama Önerileri (PDF)</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · yüksek riskte PPA23 tekrarı</small></li>
+        <li><a href="https://www.sosyalpediatri.org.tr/assets/files/asi-uygulamalari/au6.pdf" target="_blank" rel="noopener">Prematüre Bebeklerde Bağışıklama Önerileri (PDF)</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · takvim yaşı, 28. hafta altında gözlem</small></li>
+        <li><a href="https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html" target="_blank" rel="noopener">Child and Adolescent Schedule Notes</a><small>CDC / ACIP · 2 Temmuz 2025 · çocukta pnömokok risk grupları</small></li>
         <li><a href="https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-age.html" target="_blank" rel="noopener">Adult Immunization Schedule by Age</a><small>CDC / ACIP · erişkin aşı takvimi, 2 Temmuz 2025 sürümü, Nisan 2026 RSV eki</small></li>
         <li><a href="https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html" target="_blank" rel="noopener">Adult Schedule Notes</a><small>CDC / ACIP · Td/Tdab, pnömokok, hepatit B, HPV, zona, KKK, suçiçeği ayrıntıları</small></li>
         <li><a href="https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/adults.html" target="_blank" rel="noopener">RSV Vaccine Guidance for Adults</a><small>CDC · 75 yaş ve üzeri, 50–74 yaş risk grubu, tek doz</small></li>
@@ -921,7 +955,8 @@ footer{padding:80px var(--gut) 22px}
     {k:'trb',lv:'onlem',t:'Trombositopeni ya da trombositopenik purpura öyküsü',a:'KKK önlem alınarak yapılır.',vx:['KKK']},
     {k:'ens',lv:'kesin',t:'Boğmaca içeren aşıdan sonra ensefalopati geçirdi',a:'Boğmaca bileşeni çıkarılarak takvime devam edilir.',vx:['DaBT','Tdab']},
     {k:'dbt',lv:'onlem',t:'Önceki karma aşıdan sonra 48 saat içinde 40,5 °C ve üzeri ateş, havale, gevşeklik ve tepkisizlik ya da 3 saatten uzun durmayan ağlama',a:'Boğmaca içeren aşılar önlem alınarak yapılır.',vx:['DaBT','Tdab']},
-    {k:'kro',lv:'bilgi',t:'Kronik hastalık (kalp, akciğer, böbrek, karaciğer, diyabet vb.)',a:'Aşıya engel değildir; risk grubu aşıları plana eklenir.',vx:[]},
+    {k:'kro',lv:'bilgi',t:'Kronik hastalık (kalp, akciğer, böbrek, karaciğer, diyabet; orta ya da ağır astım dahil)',a:'Aşıya engel değildir; pnömokok ve grip gibi risk grubu aşıları plana eklenir.',vx:[]},
+    {k:'koh',lv:'bilgi',t:'Koklear implant ya da beyin-omurilik sıvısı (BOS) kaçağı var ya da planlanıyor',a:'Aşıya engel değildir; ciddi pnömokok enfeksiyonu riski yüksektir, pnömokok aşıları plana eklenir (SPD, CDC/ACIP).',vx:[]},
     {k:'asp',lv:'bilgi',t:'Dalağı alınmış ya da çalışmıyor (orak hücre hastalığı dahil)',a:'Aşıya engel değildir; pnömokok, meningokok ACWY ve B, Hib ek aşıları gerekir.',vx:[]},
     {k:'sig',lv:'bilgi',t:'Sigara içiyor ya da alkol kullanım bozukluğu var',a:'Aşıya engel değildir; 50 yaşından önce de pnömokok aşısı önerilir (CDC/ACIP).',vx:[],min:216},
     {k:'sag',lv:'bilgi',t:'Sağlık çalışanı ya da sağlık öğrencisi',a:'Aşıya engel değildir; KKK ve suçiçeğinde 2 doz kanıtı, hepatit B serisi ve yıllık grip önerilir (CDC/ACIP).',vx:[],min:216},
@@ -1034,7 +1069,7 @@ footer{padding:80px var(--gut) 22px}
   /* adım 2: geçmiş aşılar */
   /* erişkin geçmiş soruları: güncel erişkin kılavuzuna göre (CDC/ACIP); pnömokok soruları yalnız aşı gerektiğinde sorulur */
   function adultQ(A){
-    var c=S.cond,pn=A>=600||c.kro||c.imm||c.ste||c.sig||c.asp,q=[
+    var c=S.cond,pn=A>=600||c.kro||c.imm||c.ste||c.sig||c.asp||c.koh,q=[
       {k:'td3',t:'En az 3 doz tetanos-difteri aşısı oldum',s:'Çocuklukta tamamlanan aşılar da sayılır'},
       {k:'td10',t:'Son 10 yıl içinde Td ya da Tdab aşısı oldum',s:''},
       {k:'tdap',t:'18 yaşından sonra boğmacalı Tdab aşısı oldum',s:'Boostrix ya da Adacel; gebelikte yapılan da sayılır'},
@@ -1050,6 +1085,10 @@ footer{padding:80px var(--gut) 22px}
       {k:'hepb',t:'Hepatit B aşı serisini tamamladım',s:'3 doz (Heplisav-B ise 2 doz) ya da kanda anti-HBs pozitif'});
     return q;
   }
+  /* risk grubundaki çocukta Bakanlık dışı pnömokok dozları (SPD): KPA20 ve PPSV23 yapıldı mı */
+  function kidPnQ(A){var c=S.cond;if(A>=216||A<2||!(c.kro||c.koh||c.asp||c.imm||c.ste))return [];
+    var q=[{k:'pcv20',t:'KPA20 (Prevenar 20) yapıldı',s:'En az 1 doz; aşı kartında ürün adı yazar'}];
+    if(A>=24)q.push({k:'ppsv',t:'PPSV23 (Pneumovax 23) yapıldı',s:'Polisakkarit pnömokok aşısı; 2 yaşından sonra'});return q}
   function drawHist(){
     var A=ageM(S.dob,TODAY),h='';
     if(A>=216){
@@ -1065,6 +1104,7 @@ footer{padding:80px var(--gut) 22px}
         h+='<div class="hg"><div class="hg-h"><b>'+g[1]+'<small>'+g[2]+'</small></b><span class="seg"><button type="button" data-g="'+g[0]+'" data-v="y">Hepsi yapıldı</button></span></div>'+
           it.map(function(x){return row(x.k,x.v,x.sub||(x.d==='I'&&x.k!=='hepb0'?'I. doz':(x.d==='II'||x.d==='III'?x.d+'. doz':x.d)),S.done[x.k],true)}).join('')+'</div>';
       });
+      var cq=kidPnQ(A);if(cq.length)h+='<div class="hg"><div class="hg-h"><b>Pnömokok<small>risk grubu</small></b></div>'+cq.map(function(q){return row('a:'+q.k,q.t,q.s,S.adult[q.k])}).join('')+'</div>';
       if(!h) h='<p class="lead">Bu yaşta henüz zamanı gelmiş aşı yok.</p>';
       else if(S.dob<SIX) h='<p class="lead">14 Nisan 2025\'ten önce aşılanmaya başlayan çocuklarda beşli karma (DaBT-İPA-Hib) ve ayrı Hep-B yapılıyordu; devam dozları altılı karmayla tamamlandı. Karttaki eski ya da yeni adlı doz aynı sayılır. Çocuğunuz aşılamaya altılı karmayla başladıysa Hep-B II ve III satırlarını da yapıldı sayın; Hep-B altılının içindedir.</p>'+h;
     }
@@ -1090,7 +1130,7 @@ footer{padding:80px var(--gut) 22px}
     count2();
   });
   $('#wHist').addEventListener('change',function(e){var k=e.target.dataset.dk;if(!k)return;var v=e.target.value;if(v&&(v<ymd(S.dob)||v>ymd(TODAY))){e.target.value='';v=''}if(v)S.dd[k]=v;else delete S.dd[k]});
-  $('#wBulk').addEventListener('click',function(e){var b=e.target.closest('[data-all]');if(!b)return;$$('#wHist .dr').forEach(function(r){setRow(r,b.dataset.all)});count2()});
+  $('#wBulk').addEventListener('click',function(e){var b=e.target.closest('[data-all]');if(!b)return;var ch=ageM(S.dob,TODAY)<216;$$('#wHist .dr').forEach(function(r){if(ch&&r.dataset.k.indexOf('a:')===0)return;setRow(r,b.dataset.all)});count2()}); /* çocukta topluca işaret yalnız Bakanlık dozlarına; risk grubu pnömokok satırları tek tek */
   $('#wNext2').addEventListener('click',function(){drawOz();show(3)});
 
   /* adım 3: özel aşılar (SPD Rutin Dışı Bağışıklama, 30.08.2026) */
@@ -1310,17 +1350,18 @@ footer{padding:80px var(--gut) 22px}
         if(ad.tdap!==true) put('Tdab','1 doz',T,null,(ad.tdap==='u'?'Hatırlanmıyor: yapılmamış sayıldı. ':'')+'Erişkinlikte hiç Tdab yapılmadıysa son Td’yi beklemeden 1 doz Tdab (CDC/ACIP). Tdab bulunamazsa sıradaki 10 yıllık rapel Tdab olarak yapılır.');
       }
       /* pnömokok: 50 yaş ve üzeri herkes, 19–49 yaş risk grubu (ACIP Ekim 2024); önceki aşılara göre (CDC erişkin takvim notları) */
-      var ic=imm||c.asp,pn=A>=600||c.kro||ic||c.sig,pv=function(k){return ad[k]===true},pi=ic?'8 hafta':'1 yıl';
-      var pw=A<600?'50 yaşından önce risk durumu nedeniyle. ':'',pu=(ad.pcv20==='u'||ad.pcv15==='u'||ad.pcv13==='u'||ad.ppsv==='u')?'Hatırlanmıyor: yapılmamış sayıldı. ':'';
+      var ic=imm||c.asp,pn=A>=600||c.kro||ic||c.sig||c.koh,pv=function(k){return ad[k]===true},pi=ic||c.koh?'8 hafta':'1 yıl',pk=gb?'hekim':undefined;
+      var pw=(gb?'Gebelikte pnömokok aşısı için öneri yok (veri sınırlı); risk durumunda zamanlamayı hekiminiz belirler (CDC/ACIP). ':'')+(A<600?'50 yaşından önce risk durumu nedeniyle. ':''),pu=(ad.pcv20==='u'||ad.pcv15==='u'||ad.pcv13==='u'||ad.ppsv==='u')?'Hatırlanmıyor: yapılmamış sayıldı. ':'';
       if(pn){
         if(pv('pcv20')) skip.push('Pnömokok: PCV20 ya da PCV21 yapılmış; başka doz gerekmez (CDC/ACIP).');
         else if(pv('pcv15')&&pv('ppsv')) skip.push('Pnömokok: PCV15 ve PPSV23 yapılmış; seri tamam (CDC/ACIP).');
-        else if(pv('pcv15')) put('Pnömokok','PPSV23 (Pneumovax 23)',T,null,pw+'PCV15’ten en az '+pi+' sonra tek doz PPSV23; böylece seri tamamlanır (CDC/ACIP).'+(ic?' Bağışıklık baskılanması ve dalak yokluğunda en kısa aralık 8 haftadır.':' Bağışıklık baskılanması, dalak yokluğu, BOS kaçağı ya da koklear implantta en kısa aralık 8 haftadır.')+' PCV15 tarihini aşı kartından kontrol edin.');
+        else if(pv('pcv15')) put('Pnömokok','PPSV23 (Pneumovax 23)',T,null,pw+'PCV15’ten en az '+pi+' sonra tek doz PPSV23; böylece seri tamamlanır (CDC/ACIP).'+(ic||c.koh?' Bağışıklık baskılanması, dalak yokluğu, BOS kaçağı ve koklear implantta en kısa aralık 8 haftadır.':' Bağışıklık baskılanması, dalak yokluğu, BOS kaçağı ya da koklear implantta en kısa aralık 8 haftadır.')+' PPSV23 bulunamazsa seri 1 doz PCV20 ya da PCV21 ile tamamlanabilir. PCV15 tarihini aşı kartından kontrol edin.',pk);
+        else if(pv('pcv13')&&pv('ppsv')&&A<600&&!ic&&!c.koh) skip.push('Pnömokok: PCV13 ve PPSV23 yapılmış; sigara, alkol ya da kronik hastalıkta şimdilik ek doz önerilmez, 50 yaşında yeniden değerlendirilir (CDC/ACIP).');
         else if(pv('pcv13')&&pv('ppsv')) put('Pnömokok','PCV20 ya da PCV21',T,null,pw+'Son pnömokok aşısından en az 5 yıl sonra tek doz. PCV13 ve PPSV23’ün ikisi de 65 yaşından sonra yapıldıysa ek doz hekimle birlikte karar verilir (CDC/ACIP).',A>=780?'hekim':undefined);
-        else if(pv('pcv13')) put('Pnömokok','PCV20 ya da PCV21',T,null,pw+'Son PCV13’ten en az 1 yıl sonra tek doz; PPSV23 gerekmez (CDC/ACIP). PCV13 tarihini aşı kartından kontrol edin.');
-        else if(pv('ppsv')) put('Pnömokok','PCV20, PCV21 ya da PCV15',T,null,pw+'PPSV23’ten en az 1 yıl sonra tek doz; PCV15 yapılırsa sonra yeniden PPSV23 gerekmez (CDC/ACIP).');
+        else if(pv('pcv13')) put('Pnömokok','PCV20 ya da PCV21',T,null,pw+'Son PCV13’ten en az 1 yıl sonra tek doz; PPSV23 gerekmez (CDC/ACIP). PCV13 tarihini aşı kartından kontrol edin.',pk);
+        else if(pv('ppsv')) put('Pnömokok','PCV20, PCV21 ya da PCV15',T,null,pw+'PPSV23’ten en az 1 yıl sonra tek doz; PCV15 yapılırsa sonra yeniden PPSV23 gerekmez (CDC/ACIP).',pk);
         else if(ad.pnk===true&&ad.pcv20===undefined&&ad.pcv15===undefined&&ad.pcv13===undefined&&ad.ppsv===undefined) put('Pnömokok','Türüne göre',T,null,'Pnömokok aşısı yapılmış, türü bilinmiyor: aşı kartından PCV20/21, PCV15, PCV13 ya da PPSV23 olduğuna bakın; gerekip gerekmediğini hekiminiz belirler (CDC/ACIP).','hekim');
-        else put('Pnömokok','PCV20 ya da PCV21, tek doz',T,null,pu+pw+'Aşısız ya da geçmişi bilinmeyende tek doz PCV20 ya da PCV21; ya da PCV15 ve en az '+pi+' sonra PPSV23 (CDC/ACIP, Ekim 2024).');
+        else put('Pnömokok','PCV20 ya da PCV21, tek doz',T,null,pu+pw+'Aşısız ya da geçmişi bilinmeyende tek doz PCV20 ya da PCV21; ya da PCV15 ve en az '+pi+' sonra PPSV23 (CDC/ACIP, Ekim 2024). PCV20 ya da PCV21 yapıldıktan sonra başka pnömokok dozu gerekmez.',pk);
       }
       /* hepatit B: 19–59 yaş herkes; 60 yaş ve üzeri risk varsa ya da isteyene (CDC/ACIP 2022) */
       var hbv=ad.hepb;
@@ -1410,13 +1451,36 @@ footer{padding:80px var(--gut) 22px}
         else skip.push('BCG: 6 yaşından büyük aşısız çocukta gerekmez (Bakanlık genelgesi).');
       }
 
-      /* --- KPA (SPD dipnot e) --- */
+      /* --- KPA: Bakanlık 2+1 (2., 4. ay, 12. ayda rapel; KPA13). Yakalama: SPD aşısız çocuk (dipnot e) ve KPA13/KPA20 geçiş önerileri.
+         Risk grubu (SPD kronik hastalık ve immün yetmezlik önerileri, Tablo 1–2; CDC çocuk notları): <7 ayda 3+1, özellikle KPA20; 24–71 ay ve 6–18 yaşta ek doz. --- */
+      var cn=S.cond,prk=!!(cn.kro||cn.koh||cn.asp||cn.imm||cn.ste),phr=!!(cn.asp||cn.imm||cn.ste),k20=S.adult.pcv20===true,p23=S.adult.ppsv===true;
+      var kpaN=['kpa1','kpa2','kpa3'].filter(dn).length,kpaL=null;[['kpa1',2],['kpa2',4],['kpa3',12]].forEach(function(x){if(dn(x[0]))kpaL=ddate(x[0],x[1])});
+      var apn=S.bga&&S.bga<=28&&!dn('kpa1')?'28. hafta ve öncesinde doğan bebek ilk doz KPA ve karma aşıdan sonra hastanede 48–72 saat gözlemde tutulur (SPD prematüre önerileri). ':'';
+      var rN='Risk grubunda dozların özellikle KPA20 (Prevenar 20) ile yapılması önerilir (SPD). ';
       if(A<12){
-        var lk=null;[['kpa1','I',2],['kpa2','II',4],['kpa3','Rapel',12]].forEach(function(x){if(dn(x[0])){lk=ddate(x[0],x[2]);return}lk=put('KPA',x[1],nat(x[2]),lk?addD(lk,56):null)});
+        var lk=null,sq=prk&&A<7?[['kpa1','I',2],['kpa2','II',4],[null,'III (risk grubu, 3+1)',6],['kpa3','Rapel',12]]:[['kpa1','I',2],['kpa2','II',4],['kpa3','Rapel',12]];
+        sq.forEach(function(x){if(x[0]&&dn(x[0])){lk=ddate(x[0],x[2]);return}
+          var mi=lk?addD(lk,x[0]?56:28):null;
+          lk=x[0]?put('KPA',x[1],nat(x[2]),mi,(x[0]==='kpa1'?apn:'')+(prk&&x[0]==='kpa1'?rN:'')):put('KPA',x[1],nat(x[2]),mi,'Risk grubundaki bebekte 2, 4 ve 6. ayda 3 primer doz, 12–15. ayda rapel (3+1); primer dozlar arası en az 4 hafta (SPD). '+rN,'hekim')});
+        if(prk&&!k20) put('KPA20','Risk grubu ek doz',T,addD(lk,56),'Seri KPA13 ile tamamlandıysa son dozdan en az 8 hafta sonra 1 doz KPA20; iki yaşı beklemeye gerek yok. Dozlardan en az biri KPA20 ile yapıldıysa gerekmez (SPD).','hekim');
       } else if(A<24){
-        if(!dn('kpa3')){var nd=['kpa1','kpa2'].filter(dn).length>=2?1:2,lk2=null;for(var q=0;q<nd;q++)lk2=put('KPA',nd===1?'Rapel':'Yakalama '+(q+1)+'/2',nd===1?nat(12):T,lk2?addD(lk2,56):null)}
+        var lk2=null;
+        if(!dn('kpa3')){var nd=dn('kpa1')&&dn('kpa2')?1:2;for(var q=0;q<nd;q++)lk2=put('KPA',nd===1?'Rapel':'Yakalama '+(q+1)+'/2',nd===1?nat(12):T,lk2?addD(lk2,56):(kpaL?addD(kpaL,56):null),q===0?(nd===1?'12 aydan önce 2 doz yapılmış; tek rapel doz yeterli (SPD). ':'12–23 ayda başlayan ya da 12 aydan önce tek doz yapılan çocukta en az 8 hafta arayla 2 doz (SPD). ')+(prk?rN:''):'')}
+        if(prk&&!k20) put('KPA20','Risk grubu ek doz',T,addD(lk2||kpaL||T,56),'Seri KPA13 ile tamamlandıysa son dozdan en az 8 hafta sonra 1 doz KPA20 (SPD). Dozlardan en az biri KPA20 ile yapıldıysa gerekmez.','hekim');
+      } else if(prk&&A<72){
+        var pl=kpaL?addD(kpaL,56):null;
+        if(kpaN<3&&!(k20&&kpaN>=2)){var a1=put('KPA20','Risk grubu 1/2',T,pl,'24–71 ayda risk grubunda, 3 dozdan az KPA yapılmışsa en az 8 hafta arayla 2 doz; tercihen KPA20. KPA13 yapılırsa ikinci doz yerine PPSV23 de seçilebilir (SPD; CDC).','hekim');put('KPA20','Risk grubu 2/2',T,addD(a1,56),'','hekim')}
+        else if(k20) skip.push('KPA (risk grubu): KPA20 yapılmış; ek KPA ya da PPSV23 gerekmez (SPD, CDC).');
+        else if(p23) skip.push('KPA (risk grubu): KPA13 serisi ve PPSV23 yapılmış.'+(phr?' Yüksek riskte PPSV23’ten 5 yıl sonra 2. doz PPSV23 ya da 1 doz KPA20; tarihi hekiminiz belirler (SPD).':''));
+        else put('KPA20','Risk grubu ek doz',T,pl,'KPA13 ile 3 doz yapılmış risk grubundaki çocuğa son dozdan en az 8 hafta sonra 1 doz KPA20 (SPD). Seçenek: 1 doz PPSV23 (Pneumovax 23); bu yol seçilirse '+(phr?'5 yıl sonra 2. doz PPSV23 ya da KPA20 gerekir.':'tekrar dozu gerekmez.'),'hekim');
+      } else if(prk){
+        var pl2=kpaL?addD(kpaL,56):null;
+        if(k20) skip.push('Pnömokok (risk grubu): KPA20 yapılmış; ek doz gerekmez (SPD, CDC).');
+        else if(p23&&kpaN) skip.push('Pnömokok (risk grubu): KPA ve PPSV23 yapılmış.'+(phr?' Yüksek riskte PPSV23’ten 5 yıl sonra 2. doz PPSV23 ya da 1 doz KPA20; tarihi hekiminiz belirler (SPD).':''));
+        else if(p23) put('KPA20','Risk grubu tek doz',T,null,'Yalnız PPSV23 yapılmış: en az 8 hafta sonra 1 doz KPA20 (SPD). PPSV23 tarihini aşı kartından kontrol edin.','hekim');
+        else put('KPA20','Risk grubu tek doz',T,pl2,'6–18 yaşta risk grubunda 1 doz KPA20 (SPD; CDC: PCV20). Seçenek: KPA13 ve en az 8 hafta sonra PPSV23. '+(kpaN?'Bebeklikte KPA yapılmış olması bu dozu gereksiz kılmaz. ':''),'hekim');
       } else if(A<60){
-        if(!dn('kpa3')) put('KPA','Tek doz',T,null,'24–59 ay arasında tek doz yeterlidir');
+        if(!dn('kpa3')) put('KPA','Tek doz',T,kpaL?addD(kpaL,56):null,'24–59 ay arasında aşısız ya da eksik aşılı sağlıklı çocukta tek doz yeterlidir (SPD)');
       } else if(!dn('kpa3')) skip.push('KPA: 59 aydan büyük sağlıklı çocukta gerekmez (SPD).');
 
       /* --- Polio (OPA) --- */
@@ -1449,8 +1513,8 @@ footer{padding:80px var(--gut) 22px}
 
       /* --- Hepatit A (SPD dipnot d) --- */
       var la=null;[['hepa1','I',18],['hepa2','II',24]].forEach(function(x){if(dn(x[0])){la=ddate(x[0],x[2]);return}la=put('Hep-A',x[1],nat(x[2]),la?addM(la,6):null)});
-      if(S.cond.kro) put('Grip ve pnömokok','',T,null,'Kronik hastalıkta risk grubu aşıları için hekiminize danışın','hekim');
-      if(S.cond.asp) put('Dalak yokluğu aşıları','',T,null,'Pnömokok, meningokok ACWY ve B, Hib ek dozları gerekir; şemayı yaşa göre hekiminiz planlar (SPD).','hekim');
+      if(S.cond.kro&&A>=6) put('Grip','Her yıl',T,null,'Kronik hastalıkta 6 aydan itibaren her yıl grip aşısı önerilir; pnömokok dozları planda ayrıca yer alır (SPD).','hekim');
+      if(S.cond.asp) put('Dalak yokluğu aşıları','Meningokok ve Hib',T,null,'Meningokok ACWY ve B, Hib ek dozları gerekir; şemayı yaşa göre hekiminiz planlar. Pnömokok dozları planda ayrıca yer alır. Planlı ameliyatta aşılar en az 2 hafta önce yapılır (SPD).','hekim');
     }
 
     /* --- özel aşılar --- */
@@ -1580,7 +1644,7 @@ footer{padding:80px var(--gut) 22px}
     var li=function(a){return a.length?'<ul>'+a.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'<p class="none">Yok</p>'};
     var yap=dn.map(function(x){return x.v+' · '+x.dose+(x.k&&S.dd[x.k]?' · '+fmtS(x.date):(x.k?' · tarih yok':(x.date?' · '+fmtS(x.date):'')))});
     r.ozd.forEach(function(z){if(z.k&&!z.L)yap.push(z.v+' · '+z.k+' doz · tarih yok')});
-    if(r.A>=216) adultQ(r.A).forEach(function(q){if(S.adult[q.k]===true)yap.push(q.t+' (beyan)')});
+    (r.A>=216?adultQ(r.A):kidPnQ(r.A)).forEach(function(q){if(S.adult[q.k]===true)yap.push(q.t+' (beyan)')});
     var eks=r.out.filter(function(x){return x.kind==='gec'||((x.kind==='hekim'||(r.A>=216&&x.kind==='takvim'))&&x.date<=TODAY)}).map(function(x){return x.v+(x.dose?' · '+x.dose:'')+' → '+fmtS(x.date)});
     var git=r.skip.filter(function(t){return GONE.test(t)});
     if(!S.ozOff&&r.A<8) ozList().forEach(function(o){if(o.k==='rota'&&!o.ok)git.push('Rotavirüs: 1. doz için yaş sınırı (15. hafta) geçti, yeni seri başlanamaz.')});

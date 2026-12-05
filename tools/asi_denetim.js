@@ -162,6 +162,45 @@ const V=[
  b:'Abrysvo bugün (36+6\'ya kadar)',f:r=>ok(r.bugun.some(x=>/^RSV aşısı \(gebelikte/.test(x.asi)))},
 {id:'G4',g:'Gebelik',t:'30 yaş gebe, 37. hafta',o:{dob:ago(30),sex:'k',adult:true,conds:['geb'],gw:37,marks:{td3:'y',td10:'y'}},
  b:'Abrysvo penceresi geçti, planda yok',f:r=>ok(!has(r,/^RSV aşısı \(gebelikte/))},
+/* ---- Pnömokok (5 Ara: Bakanlık 2+1, SPD yakalama ve risk grubu tabloları, CDC/ACIP erişkin) ---- */
+{id:'PN1',g:'Pnömokok · çocuk',t:'2 aylık, kronik kalp hastalığı, KPA yok',o:{dob:ago(0,2),hb:'n',conds:['kro'],marks:{hepb0:'y'}},
+ b:'Risk grubunda 3+1: KPA I, II, 6. ayda III (risk grubu), 12. ay rapel; seri KPA13 ile biterse KPA20 ek doz',
+ f:r=>ok(has(r,/^KPA · I$/)&&has(r,/^KPA · III \(risk grubu/)&&has(r,/^KPA · Rapel/)&&has(r,/^KPA20 · Risk grubu ek doz/))},
+{id:'PN2',g:'Pnömokok · çocuk',t:'2 aylık, sağlıklı',o:{dob:ago(0,2),hb:'n',marks:{hepb0:'y'}},
+ b:'Bakanlık 2+1: KPA I, II, 12. ay rapel; risk grubu dozu yok',
+ f:r=>ok(has(r,/^KPA · I$/)&&has(r,/^KPA · II$/)&&has(r,/^KPA · Rapel/)&&!has(r,/^KPA · III|^KPA20/))},
+{id:'PN3',g:'Pnömokok · çocuk',t:'9 aylık, sağlıklı, hiç KPA yok',o:{dob:ago(0,9),hb:'n',bulk:'y',marks:{kpa1:'n',kpa2:'n'}},
+ b:'7–11 ayda 2 primer doz (en az 8 hafta ara) ve 12. aydan sonra rapel (SPD)',
+ f:r=>ok(r.bugun.some(x=>/^KPA · I$/.test(x.asi))&&has(r,/^KPA · II$/)&&has(r,/^KPA · Rapel/))},
+{id:'PN4',g:'Pnömokok · çocuk',t:'18 aylık, yalnız KPA I yapılmış',o:{dob:ago(0,18),hb:'n',bulk:'y',marks:{kpa2:'n',kpa3:'n'}},
+ b:'12 aydan önce tek doz: en az 8 hafta arayla 2 doz (SPD)',f:r=>ok(has(r,/^KPA · Yakalama 1\/2/)&&has(r,/^KPA · Yakalama 2\/2/))},
+{id:'PN5',g:'Pnömokok · çocuk',t:'3 yaş, koklear implant, Bakanlık 3 dozu tam',o:{dob:ago(3),bulk:'y',conds:['koh']},
+ b:'KPA13 ile 3 doz yapılmış risk grubundaki çocuğa 1 doz KPA20 (SPD), Hekim',
+ f:r=>{const k=item(r,/^KPA20 · Risk grubu ek doz/);return ok(k&&/Hekim/.test(k.etiket))}},
+{id:'PN6',g:'Pnömokok · çocuk',t:'4 yaş, kronik akciğer hastalığı, hiç KPA yok',o:{dob:ago(4),bulk:'y',conds:['kro'],marks:{kpa1:'n',kpa2:'n',kpa3:'n'}},
+ b:'24–71 ay risk grubu, 3 dozdan az: 8 hafta arayla 2 doz KPA20',f:r=>ok(has(r,/^KPA20 · Risk grubu 1\/2/)&&has(r,/^KPA20 · Risk grubu 2\/2/))},
+{id:'PN7',g:'Pnömokok · çocuk',t:'3 yaş, dalak yok, KPA tam ve PPSV23 yapılmış',o:{dob:ago(3),bulk:'y',conds:['asp'],marks:{'a:ppsv':'y'}},
+ b:'Şimdilik ek doz yok; yüksek riskte 5 yıl sonra 2. doz PPSV23 ya da KPA20 notu',f:r=>ok(!has(r,/^KPA/)&&note(r,/5 yıl sonra 2\. doz PPSV23/))},
+{id:'PN8',g:'Pnömokok · çocuk',t:'3 yaş, kronik hastalık, KPA20 yapılmış',o:{dob:ago(3),bulk:'y',conds:['kro'],marks:{'a:pcv20':'y'}},
+ b:'KPA20 yapılmışsa ek KPA ya da PPSV23 gerekmez',f:r=>ok(!has(r,/^KPA/)&&note(r,/KPA20 yapılmış/))},
+{id:'PN9',g:'Pnömokok · çocuk',t:'10 yaş, dalak yok, bebeklikte KPA tam',o:{dob:ago(10),sex:'e',bulk:'y',conds:['asp']},
+ b:'6–18 yaş risk grubu: 1 doz KPA20 (Hekim); bebeklikteki KPA bu dozu gereksiz kılmaz',f:r=>{const k=item(r,/^KPA20 · Risk grubu tek doz/);return ok(k&&/Hekim/.test(k.etiket)&&/Bebeklikte KPA/.test(k.not))}},
+{id:'PN9b',g:'Pnömokok · çocuk',t:'10 yaş, bağışıklık baskılanması, aşı geçmişi işaretlenmedi',o:{dob:ago(10),sex:'k',conds:['imm']},
+ b:'6–18 yaş risk grubu: 1 doz KPA20 (Hekim)',f:r=>ok(has(r,/^KPA20 · Risk grubu tek doz/))},
+{id:'PN10',g:'Pnömokok · çocuk',t:'10 yaş, sağlıklı',o:{dob:ago(10),sex:'e',bulk:'y'},
+ b:'Sağlıklı çocukta 59 aydan sonra KPA yok',f:r=>ok(!has(r,/^KPA/))},
+{id:'PN11',g:'Pnömokok · çocuk',t:'27. haftada doğmuş, 1 aylık, 1100 g',o:{dob:ago(0,1),hb:'n',bw:1100,bga:27,conds:['pre'],marks:{hepb0:'y'}},
+ b:'KPA takvim yaşına göre; ilk dozdan sonra 48–72 saat hastanede gözlem notu (SPD)',f:r=>ok(/48–72 saat/.test((item(r,/^KPA · I$/)||{}).not||''))},
+{id:'PE1',g:'Pnömokok · erişkin',t:'40 yaş, koklear implant',o:{dob:ago(40),sex:'e',adult:true,conds:['koh'],marks:{td3:'y',td10:'y'}},
+ b:'Risk nedeniyle pnömokok; PCV15 yolunda PPSV23 en kısa 8 hafta',f:r=>{const p=item(r,/^Pnömokok/);return ok(p&&/en az 8 hafta sonra PPSV23/.test(p.not))}},
+{id:'PE2',g:'Pnömokok · erişkin',t:'45 yaş, sigara, PCV13 + PPSV23 yapılmış',o:{dob:ago(45),sex:'e',adult:true,conds:['sig'],marks:{td3:'y',td10:'y',pcv13:'y',ppsv:'y'}},
+ b:'Şimdilik ek doz yok, 50 yaşında yeniden değerlendirilir',f:r=>ok(!has(r,/^Pnömokok/)&&note(r,/50 yaşında yeniden/))},
+{id:'PE3',g:'Pnömokok · erişkin',t:'45 yaş, bağışıklık baskılanması, PCV13 + PPSV23 yapılmış',o:{dob:ago(45),sex:'e',adult:true,conds:['imm'],marks:{td3:'y',td10:'y',pcv13:'y',ppsv:'y'}},
+ b:'PCV20 ya da PCV21, son dozdan en az 5 yıl sonra',f:r=>{const p=item(r,/^Pnömokok/);return ok(p&&/5 yıl/.test(p.not))}},
+{id:'PE4',g:'Pnömokok · erişkin',t:'30 yaş gebe, kronik hastalık',o:{dob:ago(30),sex:'k',adult:true,conds:['geb','kro'],gw:20,marks:{td3:'y',td10:'y'}},
+ b:'Gebelikte öneri yok: pnömokok satırı Hekim etiketli, not ile',f:r=>{const p=item(r,/^Pnömokok/);return ok(p&&/Hekim/.test(p.etiket)&&/Gebelikte pnömokok/.test(p.not))}},
+{id:'PE5',g:'Pnömokok · erişkin',t:'55 yaş, PCV20 yapılmış',o:{dob:ago(55),sex:'e',adult:true,marks:{td3:'y',td10:'y',pcv20:'y'}},
+ b:'Başka pnömokok dozu gerekmez',f:r=>ok(!has(r,/^Pnömokok/)&&note(r,/PCV20 ya da PCV21 yapılmış/))},
 ];
 
 const res=V.map(v=>{let r,e;try{r=run(v.o);e=v.f(r);if(r.log.length)e={ok:false,m:r.log.join('; ')}}catch(x){r={acik:[],uyari:[],notlar:[],kartlar:[],log:[String(x)]};e={ok:false,m:String(x)}}
@@ -172,7 +211,7 @@ const res=V.map(v=>{let r,e;try{r=run(v.o);e=v.f(r);if(r.log.length)e={ok:false,
 const nOk=res.filter(x=>x.gecti).length;
 console.log('Denetim: '+nOk+'/'+res.length+' vaka geçti · motor '+SHA);
 res.filter(x=>!x.gecti).forEach(x=>console.log('  BAŞARISIZ '+x.id+' '+x.vaka+' — '+x.aciklama+'\n    bugün: '+x.bugun.join(' | ')+'\n    sonraki: '+x.sonraki.join(' | ')));
-if(CHECK){process.exit(nOk===res.length?0:1)}
+if(CHECK){process.exitCode=nOk===res.length?0:1;return} /* exit() çıktıyı kesebilir */
 
 const KURAL=[
  ['Çocukluk rutin takvimi','Sağlık Bakanlığı Ulusal Çocukluk Dönemi Aşılama Takvimi 2026 (1 Eylül 2026): doğumda Hep-B; 2. ay BCG, KPA, altılı karma; 4. ay KPA, altılı karma; 6. ay altılı karma, OPA; 9. ay KKK ek doz; 12. ay KPA rapel, KKK, suçiçeği; 18. ay altılı karma rapel, OPA, Hep-A; 24. ay Hep-A; 48. ay DaBT-İPA, KKK, suçiçeği; 13 yaş Td.','Bakanlık'],
@@ -182,7 +221,8 @@ const KURAL=[
  ['Hepatit B, yenidoğan','Anne HBsAg pozitif: doğumda (12 saat) Hep-B + HBIG, 1. ay tekli Hep-B, 9–12. ayda HBsAg ve anti-HBs. Anne bilinmiyor: 12 saat içinde Hep-B, anneye test; bebek 2000 g altındaysa HBIG de beklenmeden ve 1. ayda ek doz. 2000 g altında doğum dozu seriye sayılmaz.','Bakanlık HSGM 19.03.2025 · CDC/ACIP · Türk Neonatoloji Derneği 2026'],
  ['BCG, prematüre','34. haftadan önce doğan: düzeltilmiş 34 hafta, en az 2 aylık ve 2000 g; 34. haftadan sonra doğan: 2. ayda. 2000 g altında karar hekimin.','Türk Neonatoloji Derneği 2026'],
  ['Erişkin genel','Td/Tdab: seri eksikse 3 doz, sonra 10 yılda bir; erişkinlikte 1 Tdab; her gebelikte 27–36. hafta Tdab. Grip her yıl (65 yaş ve üzeri yüksek doz, rekombinant ya da adjuvanlı). COVID-19 2026–27 sezon aşısı. Hep-B 19–59 yaş rutin; 60 ve üzeri risk varsa önerilir, yoksa isteyen yaptırabilir.','ACIP/CDC erişkin takvimi (2 Temmuz 2025 + Nisan 2026 RSV eki) · CDC COVID 2026–27'],
- ['Pnömokok','50 yaş ve üzeri ya da 19–49 yaş risk: aşısız ya da bilinmeyende PCV20/PCV21 tek doz ya da PCV15 + PPSV23 (1 yıl; bağışıklık baskılanması/aspleni 8 hf). Yalnız PCV13: PCV20/21 ≥1 yıl. Yalnız PPSV23: PCV15/20/21 ≥1 yıl. PCV13 + PPSV23: PCV20/21 ≥5 yıl (ikisi de 65 sonrası ise hekimle karar).','ACIP/CDC'],
+ ['Pnömokok · çocuk','Bakanlık: KPA13, 2+1 şema (2. ve 4. ay, 12. ayda rapel; dozlar arası en az 8 hafta). Geç başlayan sağlıklı çocuk: 7–11 ay 2 doz + 12 ay sonrası rapel, 12–23 ay 8 hafta arayla 2 doz (12 aydan önce 2 doz yapıldıysa 1), 24–59 ay tek doz, 59 aydan sonra gerekmez. Risk grubu (kronik kalp, akciğer, böbrek, karaciğer hastalığı, diyabet, koklear implant, BOS kaçağı, dalak yokluğu, bağışıklık baskılanması): <7 ayda 3+1, özellikle KPA20; KPA13 ile biterse 8 hafta sonra 1 doz KPA20; 24–71 ay 3 dozdan azsa 2 doz, 3 doz KPA13 ise 1 doz KPA20 (ya da PPSV23); 6–18 yaş 1 doz KPA20 (ya da KPA13 + PPSV23). PPSV23 yalnız 2 yaşından sonra, son KPA’dan en az 8 hafta sonra; yüksek riskte 5 yıl sonra 2. doz PPSV23 ya da KPA20. KPA20 yapıldıysa PPSV23 gerekmez. Prematüre: takvim yaşına göre; ≤28. hafta doğanda ilk dozdan sonra 48–72 saat hastanede gözlem.','Bakanlık 2026 · SPD KPA13/KPA20 geçiş, aşısız çocuk, kronik hastalık, immün yetmezlik ve prematüre önerileri (30 Ağustos 2026) · CDC çocuk notları'],
+ ['Pnömokok · erişkin','50 yaş ve üzeri ya da 19–49 yaş risk (sigara, alkol, kronik hastalık, diyabet, koklear implant, BOS kaçağı, bağışıklık baskılanması, dalak yokluğu): aşısız ya da bilinmeyende PCV20/PCV21 tek doz ya da PCV15 + PPSV23 (1 yıl; bağışıklık baskılanması, dalak yokluğu, koklear implant, BOS kaçağı 8 hf). Yalnız PCV13: PCV20/21 ≥1 yıl. Yalnız PPSV23: PCV15/20/21 ≥1 yıl. PCV13 + PPSV23: PCV20/21 ≥5 yıl (ikisi de 65 sonrası ise hekimle karar); 19–49 yaşta yalnız sigara, alkol ya da kronik hastalıkta şimdilik ek doz yok, 50 yaşında yeniden. PCV20/21 sonrası başka doz yok. Gebelikte öneri yok.','ACIP/CDC erişkin notları (2 Temmuz 2025)'],
  ['Zona, RSV, HPV','Zona (Shingrix) 50 yaş ve üzeri ya da bağışıklığı baskılanmış 19 yaş ve üzeri, 2 doz; zona geçirmiş olana da; geciken 2. doz seriyi baştan başlatmaz. Erişkin RSV: 75 yaş ve üzeri ya da 50–74 yaş risk, tek doz, yıllık değil. HPV: 26 yaşa kadar önerilir, 27–45 hekimle karar; 15 yaştan önce başlanırsa 2 doz (≥5 ay), sonra 3 doz.','ACIP/CDC'],
  ['Gebelik','KKK ve suçiçeği canlı aşı, gebelikte yapılmaz (doğumdan sonra). HPV ve zona canlı değil ama ertelenir. Abrysvo 32+0 ile 36+6. hafta arası (ABD sezonu Eylül–Ocak; Türkiye RSV sezonu Ekim–Mart, SPD).','ACIP/CDC · SPD'],
  ['Risk grupları','Canlı aşılar yalnız ağır bağışıklık baskılanmasında yapılmaz (CD4 ≥200 HIV\'de yapılabilir); sigara, kronik hastalık ya da dalak yokluğu canlı aşıya engel değildir. Dalak yokluğu: pnömokok + MenACWY 2 doz (8 hf) + MenB 2 doz + Hib 1 doz.','ACIP/CDC'],

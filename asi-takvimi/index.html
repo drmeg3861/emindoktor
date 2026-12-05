@@ -152,6 +152,21 @@ table.tk{width:100%;min-width:980px;border-collapse:collapse;table-layout:fixed}
 .stop.next .when{color:var(--ink)}
 
 /* erişkin */
+.pntr{margin:0 var(--gut);border:1px solid var(--line);border-top:0;background:var(--white)}
+.pntr-h{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:end;padding:22px 24px;background:var(--tq);color:var(--ink)}
+.pntr-h .k{font:500 13px/1 var(--sans)}.pntr-h h3{margin:0;font:400 clamp(26px,2.4vw,38px)/1.05 var(--serif);text-transform:uppercase}.pntr-h p{margin:0;font:400 14px/1.5 var(--sans)}
+.pntr-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.pntr-b>div{padding:22px 24px}.pntr-b>div+div{border-left:1px solid var(--line)}
+.pntr .lb{display:block;font:500 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin:4px 0 8px}
+.pntr ul{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid var(--line)}.pntr ul li{padding:10px 0;border-bottom:1px solid var(--line);font:600 15px/1.35 var(--sans)}
+.pntr ul small{display:block;font-weight:400;font-size:14px;line-height:1.5;color:rgba(13,27,42,.78);margin-top:2px}
+.pn-s{margin:0 0 12px;font:400 14px/1.5 var(--sans)}
+.flow{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.flow li{padding:12px 0;border-bottom:1px solid var(--line)}
+.flow li>b{display:block;font:600 14px/1.35 var(--sans);margin-bottom:8px}
+.flow .ch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.flow em{font-style:normal;font:600 14px/1 var(--sans);padding:7px 10px;background:var(--sun2);border:1px solid var(--sun)}
+.flow i{font-style:normal;font:500 12px/1.3 var(--sans);color:var(--tqd);display:inline-flex;align-items:center;gap:6px}
+.flow i::before{content:"→";font-size:18px;color:var(--tq);font-weight:700}
+@media (max-width:760px){.pntr-h{grid-template-columns:1fr;gap:8px;padding:18px 16px}.pntr-b{grid-template-columns:1fr}.pntr-b>div{padding:18px 16px}.pntr-b>div+div{border-left:0;border-top:1px solid var(--line)}}
 .pnx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 var(--gut);border:1px solid var(--line);border-top:0}
 .pnx>div{padding:22px 24px;font:400 15px/1.6 var(--sans)}.pnx>div+div{border-left:1px solid var(--line)}
 .pnx b{display:block;font:500 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}.pnx p{margin:0 0 12px}
@@ -796,6 +811,32 @@ footer{padding:80px var(--gut) 22px}
       <article style="--b:var(--sky)"><span class="k">03</span><div><h3>Risk grubundaki çocuk</h3></div><ul><li>Kimler<small>Kronik kalp, akciğer (orta ya da ağır astım dahil), böbrek, karaciğer hastalığı; diyabet; koklear implant; BOS kaçağı; dalak yokluğu ya da orak hücre; HIV; bağışıklık yetmezliği ya da baskılayıcı tedavi; nakil</small></li><li>7 aydan küçük<small>3+1: 2, 4, 6. ay ve 12–15. ayda rapel; tercihen KPA20</small></li><li>24–71 ay<small>3 dozdan azsa 2 doz; KPA13 ile 3 doz yapıldıysa 1 doz KPA20 (ya da PPSV23)</small></li><li>6–18 yaş<small>1 doz KPA20 (ya da KPA13 ve 8 hafta sonra PPSV23)</small></li></ul></article>
       <article style="--b:var(--tq)"><span class="k">04</span><div><h3>Erişkin<br>(ACIP/CDC)</h3></div><ul><li>Kimler<small>50 yaş ve üzeri herkes; 19–49 yaşta sigara, alkol, kronik hastalık, diyabet, koklear implant, BOS kaçağı, bağışıklık baskılanması, dalak yokluğu</small></li><li>Aşısız ya da bilinmiyor<small>Tek doz PCV20 ya da PCV21; ya da PCV15 ve 1 yıl sonra PPSV23 (bağışıklık baskılanması, dalak yokluğu, koklear implant, BOS kaçağında 8 hafta)</small></li><li>Daha önce aşılı<small>Yalnız PCV13 ya da yalnız PPSV23: 1 yıl sonra PCV20/21. İkisi de yapıldıysa 5 yıl sonra; 19–49 yaşta yalnız sigara ya da kronik hastalıkta 50 yaşını bekleyin</small></li><li>PCV20 ya da PCV21 sonrası<small>Başka doz gerekmez. Gebelikte öneri yok</small></li></ul></article>
     </div>
+    <div class="pntr" id="pnomokok-tr">
+      <div class="pntr-h"><span class="k">05</span><h3>Türkiye’de uygulama · erişkin</h3><p>Bilgi notu. Kişisel plan erişkinde ACIP/CDC’ye göre hesaplanır; Türk derneklerinin güncel önerisi de aynı yönde (tek doz KPA20).</p></div>
+      <div class="pntr-b">
+        <div>
+          <b class="lb">Kimlere</b>
+          <ul><li><b>65 yaş ve üzeri herkes</b><small>Sağlık Bakanlığı erişkin aşılama; KLİMİK uzlaşı raporu (2018)</small></li>
+          <li><b>65 yaş altında risk grubu</b><small>Kronik kalp, akciğer (astım, KOAH), karaciğer, böbrek hastalığı, nefrotik sendrom, diyabet, alkolizm; bağışıklık yetmezliği ya da baskılayıcı tedavi, kanser, lösemi, lenfoma, miyelom, organ nakli, HIV; dalak yokluğu, orak hücre ve diğer hemoglobinopatiler; BOS kaçağı, koklear implant (EKMUD 2025). Sigara bu listede yok; ACIP/CDC ve KLİMİK sayar.</small></li></ul>
+          <b class="lb">Güncel dernek önerisi</b>
+          <ul><li><b>Tek doz KPA20</b><small>EKMUD Erişkin Bağışıklama Rehberi 2025: 50 yaş ve üzerinde ve 19–49 yaş risk grubunda, daha önce yapılmadıysa tek doz KPA20. Yalnız KPA13 ya da yalnız PPA23 olana 1 yıl sonra KPA20; ikisini de olana son dozdan en az 5 yıl sonra.</small></li></ul>
+          <b class="lb">Ücret</b>
+          <ul><li><b>Konjuge aşı (KPA)</b><small>Sağlık kuruluşlarında ücretsiz uygulanır (Sağlık Bakanlığı). Hangi aşının (KPA13 ya da KPA20) bulunduğunu aile hekiminize sorun.</small></li>
+          <li><b>Polisakkarit aşı (PPA23)</b><small>SGK, 65 yaş ve üzerinde rapor aramadan, risk grubunda sağlık raporuyla 5 yılda bir öder (SUT 2.4.3-C).</small></li></ul>
+        </div>
+        <div>
+          <b class="lb">Sıralı şema: KPA13 ve PPA23</b>
+          <p class="pn-s">KPA20 yerine KPA13 ile aşılanan ya da önceden aşılanmış kişiler için (EKMUD Erişkin Bağışıklama Rehberi 2019; KLİMİK 2018). Dalak yokluğu, BOS kaçağı, koklear implant ve bağışıklık yetmezliğinde KPA13 ile PPA23 arası en az 8 haftadır; bağışıklığı baskılanmış ve dalağı olmayan kişiye ilk PPA23’ten 5 yıl sonra bir doz daha yapılır.</p>
+          <ol class="flow">
+            <li><b>65 yaş ve üzeri, daha önce pnömokok aşısı yok</b><span class="ch"><em>KPA13</em><i>en az 1 yıl</i><em>PPA23</em></span></li>
+            <li><b>65 yaş ve üzerinde PPA23 olmuş</b><span class="ch"><em>PPA23</em><i>en az 1 yıl</i><em>KPA13</em></span></li>
+            <li><b>65 yaşından önce 1 ya da daha çok PPA23 olmuş</b><span class="ch"><em>PPA23</em><i>en az 1 yıl</i><em>KPA13</em><i>en az 1 yıl; ilk PPA23’ten en az 5 yıl</i><em>PPA23</em></span></li>
+            <li><b>65 yaşından önce KPA13 olmuş, PPA23 yok</b><span class="ch"><em>KPA13</em><i>en az 1 yıl</i><em>PPA23</em></span></li>
+            <li><b>65 yaşından önce KPA13 ve PPA23 olmuş</b><span class="ch"><em>KPA13 + PPA23</em><i>65 yaşından sonra; KPA13’ten en az 1 yıl, son PPA23’ten en az 5 yıl</i><em>PPA23</em></span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
     <div class="pnx">
       <div><b>Bilimsel bilgi</b>
         <p>Konjuge aşılar (KPA13, KPA15, KPA20, PCV21) bebeklikten itibaren bağışıklık belleği oluşturur. SPD, KPA20 ile başlanırsa 2, 4, 6. ay ve 12–15. ayda dört doz önerir. Polisakkarit aşı PPSV23 (Pneumovax 23) daha çok serotipi kapsar ama 2 yaşından önce etkisizdir ve bellek oluşturmaz; bu yüzden yalnız risk grubunda, 2 yaşından sonra ve son konjuge dozdan en az 8 hafta sonra yapılır. Dalak yokluğu, bağışıklık yetmezliği, HIV, BOS kaçağı, diyaliz ya da nefrotik sendrom gibi yüksek riskte PPSV23’ten 5 yıl sonra 2. doz PPSV23 ya da 1 doz KPA20 gerekir. Daha önce KPA20 yapılmışsa PPSV23 ve tekrarı gerekmez (SPD 2026, CDC/ACIP).</p>
@@ -857,6 +898,11 @@ footer{padding:80px var(--gut) 22px}
         <li><a href="https://www.sosyalpediatri.org.tr/assets/files/asi-uygulamalari/au11.pdf" target="_blank" rel="noopener">Kronik Hastalığı Olan Çocuklar İçin Aşılama Önerileri 1 ve 2 (PDF)</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · pnömokok risk grubu tablosu (KPA13, KPA20, PPA23)</small></li>
         <li><a href="https://www.sosyalpediatri.org.tr/assets/files/asi-uygulamalari/au7.pdf" target="_blank" rel="noopener">Primer İmmün Yetmezliği Olan Çocuklar İçin Aşılama Önerileri (PDF)</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · yüksek riskte PPA23 tekrarı</small></li>
         <li><a href="https://www.sosyalpediatri.org.tr/assets/files/asi-uygulamalari/au6.pdf" target="_blank" rel="noopener">Prematüre Bebeklerde Bağışıklama Önerileri (PDF)</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · takvim yaşı, 28. hafta altında gözlem</small></li>
+        <li><a href="https://www.ekmud.org.tr/files/EKMUD_A%C5%9F%C4%B1_Tablo1%262_2025.pdf" target="_blank" rel="noopener">Erişkin Bağışıklama Rehberi 2025 · özet tablolar (PDF)</a><small>EKMUD · 30 Eylül 2025 · erişkinde tek doz KPA20, risk grupları</small></li>
+        <li><a href="https://www.klimikdergisi.org/tr/2021/01/05/eriskin-bagisiklamasinin-hedefindeki-asilardan-biri-olarak-pnomokok-asisi-turk-klinik-mikrobiyoloji-ve-infeksiyon-hastaliklari-dernegi-eriskin-bagisiklamasi-calisma-grubu-uzlasi-raporu/" target="_blank" rel="noopener">Erişkin bağışıklamasında pnömokok aşısı · uzlaşı raporu</a><small>KLİMİK Erişkin Bağışıklaması Çalışma Grubu · Klimik Dergisi 2018 · KPA13 sonra PPA23</small></li>
+        <li><a href="https://www.tuberktoraks.org/managete/fu_folder/2020-03/305-320%20Tevfik%20Ozlu.pdf" target="_blank" rel="noopener">Erişkin kronik akciğer hastalıklarında pnömokok aşısı (PDF)</a><small>Tüberküloz ve Toraks 2020 · Tablo 3: EKMUD 2019 sıralı şeması</small></li>
+        <li><a href="https://asi.saglik.gov.tr/kimlere-asi-yapilir/eriskin-asilama.html" target="_blank" rel="noopener">Erişkin aşılama</a><small>T.C. Sağlık Bakanlığı Aşı Portalı · konjuge aşı ücretsiz, PPA23 SUT kapsamında</small></li>
+        <li><a href="https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/9.5.17229.pdf" target="_blank" rel="noopener">Sağlık Uygulama Tebliği (SUT), madde 2.4.3-C (PDF)</a><small>SGK · Mevzuat Bilgi Sistemi · polisakkarit pnömokok aşısı 5 yılda bir</small></li>
         <li><a href="https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html" target="_blank" rel="noopener">Child and Adolescent Schedule Notes</a><small>CDC / ACIP · 2 Temmuz 2025 · çocukta pnömokok risk grupları</small></li>
         <li><a href="https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-age.html" target="_blank" rel="noopener">Adult Immunization Schedule by Age</a><small>CDC / ACIP · erişkin aşı takvimi, 2 Temmuz 2025 sürümü, Nisan 2026 RSV eki</small></li>
         <li><a href="https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html" target="_blank" rel="noopener">Adult Schedule Notes</a><small>CDC / ACIP · Td/Tdab, pnömokok, hepatit B, HPV, zona, KKK, suçiçeği ayrıntıları</small></li>

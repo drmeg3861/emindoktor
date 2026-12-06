@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dr. Öğr. Üyesi Muhammed Emin Göktepe</title>
-<meta name="description" content="Trabzon Üniversitesi Tıp Fakültesi Aile Hekimliği Anabilim Dalı — klinik araçlar ve çalışmalar.">
+<title>Dr. Öğr. Üyesi Muhammed Emin Göktepe · Aile Hekimliği Uzmanı</title>
+<meta name="description" content="Aile hekimliği uzmanı Dr. Öğr. Üyesi Muhammed Emin Göktepe: çocuk ve erişkin aşı takvimi, kişisel aşı planı, döküntülü hastalıklar rehberi ve akademik yayınlar.">
 <link rel="canonical" href="https://emindoktor.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dr. Öğr. Üyesi Muhammed Emin Göktepe">
-<meta property="og:description" content="Trabzon Üniversitesi Tıp Fakültesi Aile Hekimliği Anabilim Dalı — klinik araçlar ve çalışmalar.">
+<meta property="og:description" content="Aile hekimliği uzmanı Dr. Öğr. Üyesi Muhammed Emin Göktepe: çocuk ve erişkin aşı takvimi, kişisel aşı planı, döküntülü hastalıklar rehberi ve akademik yayınlar.">
 <meta property="og:url" content="https://emindoktor.com/">
 <meta property="og:image" content="https://emindoktor.com/img/emin-goktepe.webp">
 <meta property="og:locale" content="tr_TR">
@@ -183,6 +183,11 @@ footer{padding:70px var(--gut) 22px}
 .fnav ul+ul{text-align:right}
 .big{display:block;margin:30px 0 26px;font:400 14.2vw/.8 var(--serif);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;text-align:center}
 .legal{display:flex;justify-content:space-between;gap:20px;font:500 12px/1.4 var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.ed{border-top:1px solid var(--line);padding:16px 0 18px;margin-bottom:10px;font:400 14px/1.6 var(--sans)}
+.ed p{margin:0 0 4px}
+.ed b{font-weight:600}
+.ed a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ed a:hover{color:var(--tqd)}
 
 /* ---------- mobil ---------- */
 @media (max-width:900px){
@@ -247,6 +252,12 @@ footer{padding:70px var(--gut) 22px}
   .fnav a,.fnav button{font-size:14px}
   .legal{flex-direction:column;gap:6px}
 }
+@media (max-width:440px){
+  .top{grid-template-columns:1fr auto}
+  .clock{display:none}
+  .mark{justify-self:start}
+  .cta{white-space:nowrap}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -310,8 +321,8 @@ details .plist{counter-reset:p 3}
 <section class="hero" id="hero" aria-label="Giriş">
   <img src="img/hero.webp" srcset="img/hero-780.webp 780w, img/hero.webp 1500w" sizes="100vw" alt="Dr. Muhammed Emin Göktepe, Trabzon Üniversitesi cübbesiyle" width="1500" height="2000" fetchpriority="high">
   <nav class="cells" aria-label="Bölümler">
-    <a class="cell c1" href="#araclar"><span class="lb">Klinik araçlar</span><span class="ar" aria-hidden="true">→</span></a>
-    <a class="cell c2" href="#hipnoz"><span class="lb">Hipnoz eğitimi</span><span class="ar" aria-hidden="true">→</span></a>
+    <a class="cell c1" href="asi-takvimi/"><span class="lb">Aşı takvimi</span><span class="ar" aria-hidden="true">→</span></a>
+    <a class="cell c2" href="#araclar"><span class="lb">Araçlar ve eğitim</span><span class="ar" aria-hidden="true">→</span></a>
     <a class="cell c3" href="#yayinlar"><span class="lb">Yayınlar</span><span class="ar" aria-hidden="true">→</span></a>
     <div class="cell h c4"><small>Dr. Öğr. Üyesi · Aile hekimliği uzmanı</small><h1>Muhammed<br>Emin<br>Göktepe</h1></div>
     <button type="button" class="cell c5" id="whoOpen2" aria-haspopup="dialog"><span class="lb">Ben kimim</span><span class="ar" aria-hidden="true">→</span></button>
@@ -387,13 +398,13 @@ details .plist{counter-reset:p 3}
       <button type="button" data-f="hipnoz" aria-pressed="false">Hipnoz eğitimi</button>
     </div>
     <ul class="rows">
+      <li data-g="arac"><a class="rw" href="asi-takvimi/" data-k="Takvim" data-v="Aç">
+        <div><h3>Aşı takvimi</h3><small>Çocuk ve erişkin · Bakanlık 2026</small></div>
+        <p>Çocukta Bakanlık takvimi, erişkinde güncel öneriler; kişisel aşı planı ve hekime gönderilecek rapor</p>
+        <span class="ar" aria-hidden="true">→</span></a></li>
       <li data-g="arac"><a class="rw" href="ahurapor/" data-k="AHU Rapor" data-v="Aç">
         <div><h3>AHU Rapor</h3><small>Klinik araç · rapor</small></div>
         <p>Aile hekimliği uzmanlarının rapor çıkarabildiği ilaçlar ve tıbbi malzemeler</p>
-        <span class="ar" aria-hidden="true">→</span></a></li>
-      <li data-g="arac"><a class="rw" href="asi-takvimi/" data-k="Takvim" data-v="Aç">
-        <div><h3>Aşı takvimi</h3><small>Klinik araç · Bakanlık 2026</small></div>
-        <p>Ulusal çocukluk dönemi aşılama takvimi, kişisel aşı planıyla</p>
         <span class="ar" aria-hidden="true">→</span></a></li>
       <li data-g="arac"><a class="rw" href="dokuntulu-hastaliklar/" data-k="Rehber" data-v="Aç">
         <div><h3>Döküntülü hastalıklar</h3><small>Klinik araç · pediatri rehberi</small></div>
@@ -442,6 +453,7 @@ details .plist{counter-reset:p 3}
 <footer>
   <div class="fnav">
     <ul>
+      <li><a href="asi-takvimi/">Aşı takvimi</a></li>
       <li><a href="#araclar">Klinik araçlar</a></li>
       <li><a href="#hipnoz">Hipnoz eğitimi</a></li>
       <li><a href="#yayinlar">Yayınlar</a></li>
@@ -455,7 +467,12 @@ details .plist{counter-reset:p 3}
     </ul>
   </div>
   <span class="big" aria-hidden="true">emindoktor</span>
-  <div class="legal"><span>Bu sitedeki bilgiler hap bilgidir; güncel SUT ve Medula ile doğrulayınız.</span><span>© 2026 emindoktor.com</span></div>
+  <div class="ed" id="editor">
+    <p><b>Site editörü:</b> Dr. Öğr. Üyesi Muhammed Emin Göktepe, aile hekimliği uzmanı · <a href="mailto:muhammedemingoktepe@trabzon.edu.tr">muhammedemingoktepe@trabzon.edu.tr</a> · <a href="mailto:drmeg38@gmail.com">drmeg38@gmail.com</a> (yedek)</p>
+    <p><b>Son güncelleme:</b> 6 Aralık 2026 · Hatalı ya da eskimiş bir bilgi mi gördünüz? <a href="mailto:muhammedemingoktepe@trabzon.edu.tr?cc=drmeg38@gmail.com&amp;subject=emindoktor.com%20d%C3%BCzeltme%20bildirimi">Düzeltme bildirin</a></p>
+    <p>Reklam ya da izleme çerezi kullanılmaz; ziyaretler Cloudflare Web Analytics ile adsız ve toplu sayılır.</p>
+  </div>
+  <div class="legal"><span>Bilgilendirme amaçlıdır; muayene ve tedavinin yerini tutmaz.</span><span>© 2026 emindoktor.com</span></div>
 </footer>
 
 <div class="follow" id="follow" aria-hidden="true"><b id="followK"></b><i id="followV"></i></div>

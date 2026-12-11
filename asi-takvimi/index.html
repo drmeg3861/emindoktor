@@ -174,6 +174,7 @@ table.tk{width:100%;min-width:980px;border-collapse:collapse;table-layout:fixed}
 .pnx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 var(--gut);border:1px solid var(--line);border-top:0}
 .pnx>div{padding:22px 24px;font:400 15px/1.6 var(--sans)}.pnx>div+div{border-left:1px solid var(--line)}
 .pnx b{display:block;font:500 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}.pnx p{margin:0 0 12px}
+.pnx b.in{display:inline;font:600 15px/1.6 var(--sans);letter-spacing:0;text-transform:none;margin:0 6px 0 0}
 @media (max-width:760px){.pnx{grid-template-columns:1fr}.pnx>div+div{border-left:0;border-top:1px solid var(--line)}.pnx>div{padding:18px 16px}}
 .adult{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 var(--gut)}
 .adult article{background:var(--b);color:var(--ink);padding:24px 24px 28px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
@@ -616,7 +617,7 @@ footer{padding:80px var(--gut) 22px}
       <div><span class="k">Sitede son kontrol</span><p>4 Aralık 2026 · Bakanlık aşı kartı (PDF)</p></div>
     </div>
   </section>
-  <p class="byline"><span><b>Hazırlayan:</b> Dr. Öğr. Üyesi Muhammed Emin Göktepe, aile hekimliği uzmanı</span><span><b>Sayfa son güncelleme:</b> 5 Aralık 2026</span><a href="#editor">Hata mı gördünüz? Düzeltme bildirin</a></p>
+  <p class="byline"><span><b>Hazırlayan:</b> Dr. Öğr. Üyesi Muhammed Emin Göktepe, aile hekimliği uzmanı</span><span><b>Sayfa son güncelleme:</b> 11 Aralık 2026</span><a href="#editor">Hata mı gördünüz? Düzeltme bildirin</a></p>
 
   <div class="nums" aria-label="Özet">
     <div><b>10</b><span>Aşı</span></div>
@@ -822,21 +823,25 @@ footer{padding:80px var(--gut) 22px}
       <article style="--b:var(--tq)"><span class="k">04</span><div><h3>Erişkin<br>(ACIP/CDC)</h3></div><ul><li>Kimler<small>50 yaş ve üzeri herkes; 19–49 yaşta sigara, alkol, kronik hastalık, diyabet, koklear implant, BOS kaçağı, bağışıklık baskılanması, dalak yokluğu</small></li><li>Aşısız ya da bilinmiyor<small>Tek doz PCV20 ya da PCV21; ya da PCV15 ve 1 yıl sonra PPSV23 (bağışıklık baskılanması, dalak yokluğu, koklear implant, BOS kaçağında 8 hafta)</small></li><li>Daha önce aşılı<small>Yalnız PCV13 ya da yalnız PPSV23: 1 yıl sonra PCV20/21. İkisi de yapıldıysa 5 yıl sonra; 19–49 yaşta yalnız sigara ya da kronik hastalıkta 50 yaşını bekleyin</small></li><li>PCV20 ya da PCV21 sonrası<small>Başka doz gerekmez. Gebelikte öneri yok</small></li></ul></article>
     </div>
     <div class="pntr" id="pnomokok-tr">
-      <div class="pntr-h"><span class="k">05</span><h3>Türkiye’de uygulama · erişkin</h3><p>Bilgi notu. Kişisel plan erişkinde ACIP/CDC’ye göre hesaplanır; Türk derneklerinin güncel önerisi de aynı yönde (tek doz KPA20).</p></div>
+      <div class="pntr-h"><span class="k">05</span><h3>Türkiye’de uygulama · erişkin</h3><p>Bilgi notu. Türk Toraks Derneği’nin 10 Aralık 2026 aşılama kartı ve dayandığı EKMUD Erişkin Bağışıklama Rehberi 2026 (henüz taslak). Kişisel plan erişkinde ACIP/CDC’ye göre hesaplanır; temel öneri aynı: tek doz KPA20.</p></div>
       <div class="pntr-b">
         <div>
           <b class="lb">Kimlere</b>
-          <ul><li><b>65 yaş ve üzeri herkes</b><small>Sağlık Bakanlığı erişkin aşılama; KLİMİK uzlaşı raporu (2018)</small></li>
-          <li><b>65 yaş altında risk grubu</b><small>Kronik kalp, akciğer (astım, KOAH), karaciğer, böbrek hastalığı, nefrotik sendrom, diyabet, alkolizm; bağışıklık yetmezliği ya da baskılayıcı tedavi, kanser, lösemi, lenfoma, miyelom, organ nakli, HIV; dalak yokluğu, orak hücre ve diğer hemoglobinopatiler; BOS kaçağı, koklear implant (EKMUD 2025). Sigara bu listede yok; ACIP/CDC ve KLİMİK sayar.</small></li></ul>
+          <ul><li><b>50 yaş ve üzeri herkes</b><small>EKMUD 2026 taslağı ve Türk Toraks Derneği kartı. Türk Toraks kartına göre Bakanlığın ücretsiz programında eşik 65 yaştır.</small></li>
+          <li><b>50 yaş altında risk grubu</b><small>Kronik kalp, akciğer (astım, KOAH), karaciğer, böbrek hastalığı, nefrotik sendrom, diyabet, alkolizm, sigara, huzurevinde yaşama; bağışıklık yetmezliği ya da baskılayıcı tedavi, kanser, organ nakli, HIV; dalak yokluğu, orak hücre ve diğer hemoglobinopatiler; BOS kaçağı, koklear implant (EKMUD 2026 taslağı; 2025 rehberinde sigara ve huzurevi yoktu).</small></li></ul>
           <b class="lb">Güncel dernek önerisi</b>
-          <ul><li><b>Tek doz KPA20</b><small>EKMUD Erişkin Bağışıklama Rehberi 2025: 50 yaş ve üzerinde ve 19–49 yaş risk grubunda, daha önce yapılmadıysa tek doz KPA20. Yalnız KPA13 ya da yalnız PPA23 olana 1 yıl sonra KPA20; ikisini de olana son dozdan en az 5 yıl sonra.</small></li></ul>
+          <ul><li><b>Aşısız ya da öyküsü bilinmiyor</b><small>Tek doz KPA20; sonrasında PPA23 gerekmez. KPA20 bulunamazsa KPA13 ve en az 1 yıl sonra PPA23 (bağışıklık baskılanması, dalak yokluğu, BOS kaçağı, koklear implantta 8 hafta). Kayıt yoksa aşılanmamış sayılır.</small></li>
+          <li><b>Yalnız KPA13 ya da KPA15 olmuş</b><small>En az 1 yıl sonra PPA23; bulunamazsa KPA20.</small></li>
+          <li><b>Yalnız PPA23 olmuş</b><small>En az 1 yıl sonra KPA20 (ya da KPA13).</small></li>
+          <li><b>KPA13 ya da KPA15 ve PPA23 tamamlanmış</b><small>Türk Toraks kartı ve EKMUD 2026 taslağının özet bölümü: tekrar aşı gerekmez; hekim değerlendirmesiyle 1 doz KPA20 yapılabilir. Taslağın yaşlılık, böbrek ve diyabet bölümleri ise PPA23 65 yaşından önce yapıldıysa son dozdan en az 5 yıl sonra tek doz KPA20 der (ACIP/CDC de böyle). Bu konuyu hekiminizle konuşun.</small></li>
+          <li><b>Pratik</b><small>Konjuge aşı polisakkarit aşıdan önce yapılır. Pnömokok aşısı grip, RSV ve COVID-19 aşılarıyla aynı gün, ayrı kollardan yapılabilir.</small></li></ul>
           <b class="lb">Ücret</b>
           <ul><li><b>Konjuge aşı (KPA)</b><small>Sağlık kuruluşlarında ücretsiz uygulanır (Sağlık Bakanlığı). Hangi aşının (KPA13 ya da KPA20) bulunduğunu aile hekiminize sorun.</small></li>
           <li><b>Polisakkarit aşı (PPA23)</b><small>SGK, 65 yaş ve üzerinde rapor aramadan, risk grubunda sağlık raporuyla 5 yılda bir öder (SUT 2.4.3-C).</small></li></ul>
         </div>
         <div>
           <b class="lb">Sıralı şema: KPA13 ve PPA23</b>
-          <p class="pn-s">KPA20 yerine KPA13 ile aşılanan ya da önceden aşılanmış kişiler için (EKMUD Erişkin Bağışıklama Rehberi 2019; KLİMİK 2018). Dalak yokluğu, BOS kaçağı, koklear implant ve bağışıklık yetmezliğinde KPA13 ile PPA23 arası en az 8 haftadır; bağışıklığı baskılanmış ve dalağı olmayan kişiye ilk PPA23’ten 5 yıl sonra bir doz daha yapılır.</p>
+          <p class="pn-s">Eski şema: KPA20 öncesi dönemde KPA13 ile aşılanmış kişiler için (EKMUD Erişkin Bağışıklama Rehberi 2019; KLİMİK 2018). 2026 taslağı, KPA13 ve PPA23’ü tamamlamış kişiye rutin ek doz önermiyor (yukarıda). Dalak yokluğu, BOS kaçağı, koklear implant ve bağışıklık yetmezliğinde KPA13 ile PPA23 arası en az 8 haftadır; bağışıklığı baskılanmış ve dalağı olmayan kişiye ilk PPA23’ten 5 yıl sonra bir doz daha yapılır.</p>
           <ol class="flow">
             <li><b>65 yaş ve üzeri, daha önce pnömokok aşısı yok</b><span class="ch"><em>KPA13</em><i>en az 1 yıl</i><em>PPA23</em></span></li>
             <li><b>65 yaş ve üzerinde PPA23 olmuş</b><span class="ch"><em>PPA23</em><i>en az 1 yıl</i><em>KPA13</em></span></li>
@@ -869,6 +874,20 @@ footer{padding:80px var(--gut) 22px}
       <article style="--b:var(--leaf2)"><span class="k">02</span><div><h3>Yaşa göre</h3></div><ul><li>HPV<small>26 yaşa kadar; 27–45 yaş hekimle birlikte karar</small></li><li>Pnömokok<small>50 yaş ve üzeri, önceki aşılara göre; aşısızda tek doz PCV20 ya da PCV21, ya da PCV15 ve 1 yıl sonra PPSV23</small></li><li>Zona (Shingrix)<small>50 yaş ve üzeri, 2 doz; zona geçirmiş olana da</small></li><li>Grip<small>65 yaş ve üzerinde yüksek doz, rekombinant ya da adjuvanlı tercih</small></li><li>RSV<small>75 yaş ve üzeri, tek doz</small></li></ul></article>
       <article style="--b:var(--sun2)"><span class="k">03</span><div><h3>Gebelik</h3></div><ul><li>Tdab<small>Her gebelikte, 27–36. hafta</small></li><li>Grip<small>Gebeliğin her döneminde</small></li><li>RSV (Abrysvo)<small>ACIP/CDC: 32+0 ile 36+6. hafta; Eylül–Ocak penceresi ABD’deki RSV sezonuna göre</small></li><li>Yapılmaz (canlı aşı)<small>KKK, suçiçeği; doğumdan sonra</small></li><li>Ertelenir<small>HPV’nin kalan dozları ve zona, doğumdan sonra</small></li></ul></article>
       <article style="--b:var(--tq)"><span class="k">04</span><div><h3>Risk grubu ve bağışıklık baskılanması</h3></div><ul><li>Pnömokok<small>19–49 yaşta kronik hastalık, sigara, bağışıklık baskılanması</small></li><li>Zona (Shingrix)<small>19 yaş ve üzeri, bağışıklığı baskılanmış</small></li><li>RSV<small>50–74 yaşta ağır RSV riski</small></li><li>Hepatit A<small>Kronik karaciğer hastalığı, HIV, seyahat, iş riski; isteyen her erişkin</small></li><li>Meningokok ACWY<small>Dalak yokluğu, HIV, kompleman bozukluğu ya da inhibitörü, hac ve umre, yurtta kalan öğrenci</small></li><li>Meningokok B<small>Dalak yokluğu, kompleman bozukluğu ya da inhibitörü</small></li><li>Hib<small>Dalak yokluğu, kök hücre nakli</small></li><li>Canlı aşılar<small>Yalnız ağır bağışıklık baskılanmasında yapılmaz (KKK, suçiçeği); diğer risk gruplarında engel değildir</small></li></ul></article>
+    </div>
+    <div class="pnx" id="eriskin-tr">
+      <div><b>Türkiye’de durum · bilgi notu</b>
+        <p>Türk Toraks Derneği 10 Aralık 2026’da erişkin aşılama kartını EKMUD Erişkin Bağışıklama Rehberi 2026’ya (henüz taslak) göre güncelledi. Öneriler ACIP/CDC ile büyük ölçüde aynı. Türkiye’ye özgü notlar:</p>
+        <p><b class="in">RSV</b> Arexvy ve Abrysvo Türkiye’de ruhsatlı ve ulaşılabilir. 75 yaş ve üzeri herkese, 50–74 yaşta ağır RSV riski olana tek doz; tekrar dozu yok. Gebelikte yalnız Abrysvo, 32–36. haftada.</p>
+        <p><b class="in">COVID-19</b> Güncel varyant içeren aşı 2 Ekim 2026 itibarıyla Türkiye’de rutin aşılama için bulunmuyor (EKMUD).</p>
+        <p><b class="in">Grip</b> 65 yaş ve üzerinde ve bağışıklığı baskılanmış kişide yüksek doz ya da adjuvanlı aşı tercih edilir. EKMUD taslağı bu aşıların Türkiye’de bulunmadığını yazıyor; Türk Toraks kartı yüksek doz aşının ruhsatlı (60 yaş ve üzeri) ama SGK ödemesi dışında olduğunu söylüyor. Kaynaklar çelişiyor; eczanenize ya da aile hekiminize sorun.</p>
+      </div>
+      <div><b>ACIP/CDC’den farklar</b>
+        <p><b class="in">COVID-19</b> EKMUD: 18–64 yaşta 1 doz; 65 yaş ve üzeri ve bağışıklığı baskılanmışta yaklaşık 6 ay arayla 2 doz. Kişisel plan CDC 2026–2027 önerisine göre hesaplanır.</p>
+        <p><b class="in">Zona (Shingrix)</b> EKMUD: bağışıklığı baskılanmışta 18 yaştan itibaren (ACIP: 19 yaş); 2 doz, 2–6 ay arayla.</p>
+        <p><b class="in">Suçiçeği</b> Bağışıklık kanıtı olmayan her erişkine, yaş sınırı olmadan 4–8 hafta arayla 2 doz.</p>
+        <p><b class="in">HPV</b> EKMUD: 15–45 yaşta 3 doz; 45 yaştan sonra bireysel karar. Kişisel plan ACIP’e göre (26 yaşa kadar rutin, 27–45 yaş hekimle karar).</p>
+      </div>
     </div>
   </section>
 
@@ -908,6 +927,9 @@ footer{padding:80px var(--gut) 22px}
         <li><a href="https://www.sosyalpediatri.org.tr/assets/files/asi-uygulamalari/au11.pdf" target="_blank" rel="noopener">Kronik Hastalığı Olan Çocuklar İçin Aşılama Önerileri 1 ve 2 (PDF)</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · pnömokok risk grubu tablosu (KPA13, KPA20, PPA23)</small></li>
         <li><a href="https://www.sosyalpediatri.org.tr/assets/files/asi-uygulamalari/au7.pdf" target="_blank" rel="noopener">Primer İmmün Yetmezliği Olan Çocuklar İçin Aşılama Önerileri (PDF)</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · yüksek riskte PPA23 tekrarı</small></li>
         <li><a href="https://www.sosyalpediatri.org.tr/assets/files/asi-uygulamalari/au6.pdf" target="_blank" rel="noopener">Prematüre Bebeklerde Bağışıklama Önerileri (PDF)</a><small>Sosyal Pediatri Derneği · 30 Ağustos 2026 · takvim yaşı, 28. hafta altında gözlem</small></li>
+        <li><a href="https://www.ekmud.org.tr/files/Ekmud_Eriskin_Bagisiklama_Rehberi_2026_TASLAK.pdf" target="_blank" rel="noopener">Erişkin Bağışıklama Rehberi 2026 · taslak (PDF)</a><small>EKMUD · son yayın değil; pnömokok risk grupları, RSV, COVID-19 (2 Ekim 2026), grip, zona</small></li>
+        <li><a href="https://www.ekmud.org.tr/files/Eriskin_Asi_Karti_EKMUD_2026.html" target="_blank" rel="noopener">Erişkin aşı kartı 2026</a><small>EKMUD · etkileşimli kart</small></li>
+        <li>Toraks Kartları-9 · Aşılama<small>Türk Toraks Derneği Solunum Sistemi Enfeksiyonları Çalışma Grubu · 10 Aralık 2026 · EKMUD 2026 taslağına göre</small></li>
         <li><a href="https://www.ekmud.org.tr/files/EKMUD_A%C5%9F%C4%B1_Tablo1%262_2025.pdf" target="_blank" rel="noopener">Erişkin Bağışıklama Rehberi 2025 · özet tablolar (PDF)</a><small>EKMUD · 30 Eylül 2025 · erişkinde tek doz KPA20, risk grupları</small></li>
         <li><a href="https://www.klimikdergisi.org/tr/2021/01/05/eriskin-bagisiklamasinin-hedefindeki-asilardan-biri-olarak-pnomokok-asisi-turk-klinik-mikrobiyoloji-ve-infeksiyon-hastaliklari-dernegi-eriskin-bagisiklamasi-calisma-grubu-uzlasi-raporu/" target="_blank" rel="noopener">Erişkin bağışıklamasında pnömokok aşısı · uzlaşı raporu</a><small>KLİMİK Erişkin Bağışıklaması Çalışma Grubu · Klimik Dergisi 2018 · KPA13 sonra PPA23</small></li>
         <li><a href="https://www.tuberktoraks.org/managete/fu_folder/2020-03/305-320%20Tevfik%20Ozlu.pdf" target="_blank" rel="noopener">Erişkin kronik akciğer hastalıklarında pnömokok aşısı (PDF)</a><small>Tüberküloz ve Toraks 2020 · Tablo 3: EKMUD 2019 sıralı şeması</small></li>
@@ -957,7 +979,7 @@ footer{padding:80px var(--gut) 22px}
   <span class="big" aria-hidden="true">emindoktor</span>
   <div class="ed" id="editor">
     <p><b>Hazırlayan ve site editörü:</b> Dr. Öğr. Üyesi Muhammed Emin Göktepe, aile hekimliği uzmanı · <a href="mailto:muhammedemingoktepe@trabzon.edu.tr">muhammedemingoktepe@trabzon.edu.tr</a> · <a href="mailto:drmeg38@gmail.com">drmeg38@gmail.com</a> (yedek)</p>
-    <p><b>Sayfa son güncelleme:</b> 5 Aralık 2026 · Hatalı ya da eskimiş bir bilgi mi gördünüz? <a href="mailto:muhammedemingoktepe@trabzon.edu.tr?cc=drmeg38@gmail.com&amp;subject=A%C5%9F%C4%B1%20takvimi%20d%C3%BCzeltme%20bildirimi">Düzeltme bildirin</a> (lütfen çocuğunuzun ya da kendinizin sağlık bilgisini yazmayın)</p>
+    <p><b>Sayfa son güncelleme:</b> 11 Aralık 2026 · Hatalı ya da eskimiş bir bilgi mi gördünüz? <a href="mailto:muhammedemingoktepe@trabzon.edu.tr?cc=drmeg38@gmail.com&amp;subject=A%C5%9F%C4%B1%20takvimi%20d%C3%BCzeltme%20bildirimi">Düzeltme bildirin</a> (lütfen çocuğunuzun ya da kendinizin sağlık bilgisini yazmayın)</p>
     <p>Reklam ya da izleme çerezi kullanılmaz; ziyaretler Cloudflare Web Analytics ile adsız ve toplu sayılır. Plana girdiğiniz bilgiler sunucuya gönderilmez.</p>
   </div>
   <div class="legal"><span>Bilgilendirme amaçlıdır; güncel takvim için asi.saglik.gov.tr ve aile hekiminiz.</span><span>© 2026 emindoktor.com</span></div>

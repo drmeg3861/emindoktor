@@ -1,6 +1,6 @@
 {
- "motor_sha256_12": "8c9e5486a5a3",
- "calistirma_gunu": "2026-12-06",
+ "motor_sha256_12": "555ccddb0569",
+ "calistirma_gunu": "2026-12-11",
  "saat_dilimi": "Europe/Istanbul",
  "gecen": 60,
  "toplam": 60,
@@ -72,7 +72,7 @@
    "grup": "Çocuk · yenidoğan",
    "vaka": "Yenidoğan, anne HBsAg negatif, 1990 g, 33. hafta",
    "girdi": {
-    "dob": "2026-12-05",
+    "dob": "2026-12-10",
     "hb": "n",
     "bw": 1990,
     "bga": 33
@@ -85,14 +85,14 @@
     "RSV (nirsevimab · Beyfortus) · Tek doz (1. RSV sezonu) [Antikor]"
    ],
    "sonraki": [
-    "5 Şubat 2027: DaBT-İPA-Hib-HepB · I [Rutin]",
-    "5 Şubat 2027: BCG · I · en erken [Hekim] — 33. haftada doğdu: düzeltilmiş 34. haftayı doldurmuş ve en az 2 aylık olmalı; bebek 2000 grama ulaşmış olmalı; tartıyla hekiminiz karar verir (Türk Neonatoloji Derneği 2026).",
-    "5 Şubat 2027: KPA · I [Rutin]",
-    "5 Şubat 2027: Rotavirüs (Rotarix) · 1. doz [Özel]",
-    "5 Nisan 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
-    "5 Nisan 2027: KPA · II [Rutin]",
-    "5 Nisan 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
-    "5 Haziran 2027: DaBT-İPA-Hib-HepB · III [Rutin]"
+    "10 Şubat 2027: DaBT-İPA-Hib-HepB · I [Rutin]",
+    "10 Şubat 2027: BCG · I · en erken [Hekim] — 33. haftada doğdu: düzeltilmiş 34. haftayı doldurmuş ve en az 2 aylık olmalı; bebek 2000 grama ulaşmış olmalı; tartıyla hekiminiz karar verir (Türk Neonatoloji Derneği 2026).",
+    "10 Şubat 2027: KPA · I [Rutin]",
+    "10 Şubat 2027: Rotavirüs (Rotarix) · 1. doz [Özel]",
+    "10 Nisan 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
+    "10 Nisan 2027: KPA · II [Rutin]",
+    "10 Nisan 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
+    "10 Haziran 2027: DaBT-İPA-Hib-HepB · III [Rutin]"
    ],
    "uyarilar": [],
    "notlar": [],
@@ -108,7 +108,7 @@
    "grup": "Çocuk · yenidoğan",
    "vaka": "Yenidoğan, anne HBsAg bilinmiyor, 1900 g",
    "girdi": {
-    "dob": "2026-12-05",
+    "dob": "2026-12-10",
     "hb": "u",
     "bw": 1900,
     "bga": 32
@@ -122,14 +122,14 @@
     "RSV (nirsevimab · Beyfortus) · Tek doz (1. RSV sezonu) [Antikor]"
    ],
    "sonraki": [
-    "5 Ocak 2027: Hep-B (tekli) · 1. ay [Rutin] — Anne HBsAg bilinmiyor ve bebek 2000 gramın altında: doğum dozu sayılmadığı için 1. ayda ek doz; sonra altılı karmayla devam (CDC/ACIP)",
-    "5 Şubat 2027: DaBT-İPA-Hib-HepB · I [Rutin]",
-    "5 Şubat 2027: BCG · I · en erken [Hekim] — 32. haftada doğdu: düzeltilmiş 34. haftayı doldurmuş ve en az 2 aylık olmalı; bebek 2000 grama ulaşmış olmalı; tartıyla hekiminiz karar verir (Türk Neonatoloji Derneği 2026).",
-    "5 Şubat 2027: KPA · I [Rutin]",
-    "5 Şubat 2027: Rotavirüs (Rotarix) · 1. doz [Özel]",
-    "5 Nisan 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
-    "5 Nisan 2027: KPA · II [Rutin]",
-    "5 Nisan 2027: Rotavirüs (Rotarix) · 2. doz [Özel]"
+    "10 Ocak 2027: Hep-B (tekli) · 1. ay [Rutin] — Anne HBsAg bilinmiyor ve bebek 2000 gramın altında: doğum dozu sayılmadığı için 1. ayda ek doz; sonra altılı karmayla devam (CDC/ACIP)",
+    "10 Şubat 2027: DaBT-İPA-Hib-HepB · I [Rutin]",
+    "10 Şubat 2027: BCG · I · en erken [Hekim] — 32. haftada doğdu: düzeltilmiş 34. haftayı doldurmuş ve en az 2 aylık olmalı; bebek 2000 grama ulaşmış olmalı; tartıyla hekiminiz karar verir (Türk Neonatoloji Derneği 2026).",
+    "10 Şubat 2027: KPA · I [Rutin]",
+    "10 Şubat 2027: Rotavirüs (Rotarix) · 1. doz [Özel]",
+    "10 Nisan 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
+    "10 Nisan 2027: KPA · II [Rutin]",
+    "10 Nisan 2027: Rotavirüs (Rotarix) · 2. doz [Özel]"
    ],
    "uyarilar": [],
    "notlar": [],
@@ -145,7 +145,7 @@
    "grup": "Çocuk · yenidoğan",
    "vaka": "Yenidoğan, anne HBsAg pozitif, 3200 g",
    "girdi": {
-    "dob": "2026-12-05",
+    "dob": "2026-12-10",
     "hb": "p",
     "bw": 3200,
     "bga": 39
@@ -158,14 +158,14 @@
     "RSV (nirsevimab · Beyfortus) · Tek doz (1. RSV sezonu) [Antikor]"
    ],
    "sonraki": [
-    "5 Ocak 2027: Hep-B (tekli) · 1. ay [Rutin] — Anne HBsAg pozitif: 1. ay sonunda 2. Hep-B dozu, sonra 2. aydan itibaren altılı karma (Bakanlık, 19.03.2025)",
-    "5 Şubat 2027: DaBT-İPA-Hib-HepB · I [Rutin]",
-    "5 Şubat 2027: BCG · I [Rutin]",
-    "5 Şubat 2027: KPA · I [Rutin]",
-    "5 Şubat 2027: Rotavirüs (Rotarix) · 1. doz [Özel]",
-    "5 Nisan 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
-    "5 Nisan 2027: KPA · II [Rutin]",
-    "5 Nisan 2027: Rotavirüs (Rotarix) · 2. doz [Özel]"
+    "10 Ocak 2027: Hep-B (tekli) · 1. ay [Rutin] — Anne HBsAg pozitif: 1. ay sonunda 2. Hep-B dozu, sonra 2. aydan itibaren altılı karma (Bakanlık, 19.03.2025)",
+    "10 Şubat 2027: DaBT-İPA-Hib-HepB · I [Rutin]",
+    "10 Şubat 2027: BCG · I [Rutin]",
+    "10 Şubat 2027: KPA · I [Rutin]",
+    "10 Şubat 2027: Rotavirüs (Rotarix) · 1. doz [Özel]",
+    "10 Nisan 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
+    "10 Nisan 2027: KPA · II [Rutin]",
+    "10 Nisan 2027: Rotavirüs (Rotarix) · 2. doz [Özel]"
    ],
    "uyarilar": [],
    "notlar": [],
@@ -181,7 +181,7 @@
    "grup": "Çocuk · yenidoğan",
    "vaka": "Yenidoğan, anne HBsAg negatif, 3200 g (term)",
    "girdi": {
-    "dob": "2026-12-05",
+    "dob": "2026-12-10",
     "hb": "n",
     "bw": 3200,
     "bga": 39
@@ -194,14 +194,14 @@
     "RSV (nirsevimab · Beyfortus) · Tek doz (1. RSV sezonu) [Antikor]"
    ],
    "sonraki": [
-    "5 Şubat 2027: DaBT-İPA-Hib-HepB · I [Rutin]",
-    "5 Şubat 2027: BCG · I [Rutin]",
-    "5 Şubat 2027: KPA · I [Rutin]",
-    "5 Şubat 2027: Rotavirüs (Rotarix) · 1. doz [Özel]",
-    "5 Nisan 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
-    "5 Nisan 2027: KPA · II [Rutin]",
-    "5 Nisan 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
-    "5 Haziran 2027: DaBT-İPA-Hib-HepB · III [Rutin]"
+    "10 Şubat 2027: DaBT-İPA-Hib-HepB · I [Rutin]",
+    "10 Şubat 2027: BCG · I [Rutin]",
+    "10 Şubat 2027: KPA · I [Rutin]",
+    "10 Şubat 2027: Rotavirüs (Rotarix) · 1. doz [Özel]",
+    "10 Nisan 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
+    "10 Nisan 2027: KPA · II [Rutin]",
+    "10 Nisan 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
+    "10 Haziran 2027: DaBT-İPA-Hib-HepB · III [Rutin]"
    ],
    "uyarilar": [],
    "notlar": [],
@@ -217,7 +217,7 @@
    "grup": "Çocuk · prematüre",
    "vaka": "29. haftada doğmuş, bugün 2 aylık, doğum ağırlığı 1800 g",
    "girdi": {
-    "dob": "2026-10-06",
+    "dob": "2026-10-11",
     "hb": "n",
     "bw": 1800,
     "bga": 29,
@@ -241,14 +241,14 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "6 Şubat 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
-    "6 Şubat 2027: KPA · II [Rutin]",
-    "6 Şubat 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
-    "6 Şubat 2027: Meningokok ACWY (Nimenrix) · 2. doz [Özel]",
-    "6 Şubat 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Nisan 2027: DaBT-İPA-Hib-HepB · III [Rutin]",
-    "6 Nisan 2027: OPA · I [Rutin]",
-    "6 Temmuz 2027: KKK · Ek doz [Rutin]"
+    "11 Şubat 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
+    "11 Şubat 2027: KPA · II [Rutin]",
+    "11 Şubat 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
+    "11 Şubat 2027: Meningokok ACWY (Nimenrix) · 2. doz [Özel]",
+    "11 Şubat 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Nisan 2027: DaBT-İPA-Hib-HepB · III [Rutin]",
+    "11 Nisan 2027: OPA · I [Rutin]",
+    "11 Temmuz 2027: KKK · Ek doz [Rutin]"
    ],
    "uyarilar": [],
    "notlar": [],
@@ -266,7 +266,7 @@
    "grup": "Çocuk · prematüre",
    "vaka": "25. haftada doğmuş, 1 aylık, 800 g",
    "girdi": {
-    "dob": "2026-11-06",
+    "dob": "2026-11-11",
     "hb": "n",
     "bw": 800,
     "bga": 25,
@@ -279,19 +279,19 @@
    },
    "beklenen": "BCG en erken tarihi düzeltilmiş 34. haftaya (doğumdan 63 gün sonra) kayar",
    "gecti": true,
-   "aciklama": "beklenen 8 Ocak 2027",
+   "aciklama": "beklenen 13 Ocak 2027",
    "bugun": [
     "RSV (nirsevimab · Beyfortus) · Tek doz (1. RSV sezonu) [Antikor]"
    ],
    "sonraki": [
-    "6 Ocak 2027: DaBT-İPA-Hib-HepB · I [Rutin]",
-    "6 Ocak 2027: KPA · I [Rutin] — 28. hafta ve öncesinde doğan bebek ilk doz KPA ve karma aşıdan sonra hastanede 48–72 saat gözlemde tutulur (SPD prematüre önerileri). ",
-    "6 Ocak 2027: Rotavirüs (Rotarix) · 1. doz [Özel]",
-    "8 Ocak 2027: BCG · I · en erken [Hekim] — 25. haftada doğdu: düzeltilmiş 34. haftayı doldurmuş ve en az 2 aylık olmalı; bebek 2000 grama ulaşmış olmalı; tartıyla hekiminiz karar verir (Türk Neonatoloji Derneği 2026).",
-    "6 Mart 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
-    "6 Mart 2027: KPA · II [Rutin]",
-    "6 Mart 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
-    "6 Mayıs 2027: DaBT-İPA-Hib-HepB · III [Rutin]"
+    "11 Ocak 2027: DaBT-İPA-Hib-HepB · I [Rutin]",
+    "11 Ocak 2027: KPA · I [Rutin] — 28. hafta ve öncesinde doğan bebek ilk doz KPA ve karma aşıdan sonra hastanede 48–72 saat gözlemde tutulur (SPD prematüre önerileri). ",
+    "11 Ocak 2027: Rotavirüs (Rotarix) · 1. doz [Özel]",
+    "13 Ocak 2027: BCG · I · en erken [Hekim] — 25. haftada doğdu: düzeltilmiş 34. haftayı doldurmuş ve en az 2 aylık olmalı; bebek 2000 grama ulaşmış olmalı; tartıyla hekiminiz karar verir (Türk Neonatoloji Derneği 2026).",
+    "11 Mart 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
+    "11 Mart 2027: KPA · II [Rutin]",
+    "11 Mart 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
+    "11 Mayıs 2027: DaBT-İPA-Hib-HepB · III [Rutin]"
    ],
    "uyarilar": [],
    "notlar": [],
@@ -307,7 +307,7 @@
    "grup": "Çocuk · rotavirüs",
    "vaka": "14 hafta 6 günlük (104. gün), rotavirüs aşısız",
    "girdi": {
-    "dob": "2026-08-24",
+    "dob": "2026-08-29",
     "hb": "n",
     "bulk": "y"
    },
@@ -321,14 +321,14 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "24 Aralık 2026: DaBT-İPA-Hib-HepB · II [Rutin]",
-    "24 Aralık 2026: KPA · II [Rutin]",
-    "6 Şubat 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
-    "6 Şubat 2027: Meningokok ACWY (Nimenrix) · 2. doz [Özel]",
-    "6 Şubat 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "24 Şubat 2027: DaBT-İPA-Hib-HepB · III [Rutin]",
-    "24 Şubat 2027: OPA · I [Rutin]",
-    "24 Mayıs 2027: KKK · Ek doz [Rutin]"
+    "29 Aralık 2026: DaBT-İPA-Hib-HepB · II [Rutin]",
+    "29 Aralık 2026: KPA · II [Rutin]",
+    "11 Şubat 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
+    "11 Şubat 2027: Meningokok ACWY (Nimenrix) · 2. doz [Özel]",
+    "11 Şubat 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "28 Şubat 2027: DaBT-İPA-Hib-HepB · III [Rutin]",
+    "28 Şubat 2027: OPA · I [Rutin]",
+    "29 Mayıs 2027: KKK · Ek doz [Rutin]"
    ],
    "uyarilar": [],
    "notlar": [],
@@ -346,7 +346,7 @@
    "grup": "Çocuk · rotavirüs",
    "vaka": "15 hafta 0 günlük (105. gün), rotavirüs aşısız",
    "girdi": {
-    "dob": "2026-08-23",
+    "dob": "2026-08-28",
     "hb": "n",
     "bulk": "y"
    },
@@ -359,14 +359,14 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "23 Aralık 2026: DaBT-İPA-Hib-HepB · II [Rutin]",
-    "23 Aralık 2026: KPA · II [Rutin]",
-    "6 Şubat 2027: Meningokok ACWY (Nimenrix) · 2. doz [Özel]",
-    "6 Şubat 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "23 Şubat 2027: DaBT-İPA-Hib-HepB · III [Rutin]",
-    "23 Şubat 2027: OPA · I [Rutin]",
-    "23 Mayıs 2027: KKK · Ek doz [Rutin]",
-    "23 Ağustos 2027: KPA · Rapel [Rutin]"
+    "28 Aralık 2026: DaBT-İPA-Hib-HepB · II [Rutin]",
+    "28 Aralık 2026: KPA · II [Rutin]",
+    "11 Şubat 2027: Meningokok ACWY (Nimenrix) · 2. doz [Özel]",
+    "11 Şubat 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "28 Şubat 2027: DaBT-İPA-Hib-HepB · III [Rutin]",
+    "28 Şubat 2027: OPA · I [Rutin]",
+    "28 Mayıs 2027: KKK · Ek doz [Rutin]",
+    "28 Ağustos 2027: KPA · Rapel [Rutin]"
    ],
    "uyarilar": [],
    "notlar": [],
@@ -384,7 +384,7 @@
    "grup": "Çocuk · KPA yakalama",
    "vaka": "23 ay 29 günlük, hiç KPA yok",
    "girdi": {
-    "dob": "2024-12-07",
+    "dob": "2024-12-12",
     "bulk": "y",
     "marks": {
      "kpa1": "n",
@@ -402,14 +402,14 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "7 Aralık 2026: Hep-A · II [Rutin]",
-    "3 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
-    "31 Ocak 2027: KPA · Yakalama 2/2 [Gecikmiş]",
-    "6 Şubat 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Şubat 2028: Meningokok B (Bexsero) · 3. doz [Özel]",
-    "7 Aralık 2028: DaBT-İPA · Rapel (48. ay) [Rutin]",
-    "7 Aralık 2028: KKK · II [Rutin]",
-    "4 Ocak 2029: Suçiçeği · II [Rutin] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı."
+    "12 Aralık 2026: Hep-A · II [Rutin]",
+    "8 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
+    "5 Şubat 2027: KPA · Yakalama 2/2 [Gecikmiş]",
+    "11 Şubat 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Şubat 2028: Meningokok B (Bexsero) · 3. doz [Özel]",
+    "12 Aralık 2028: DaBT-İPA · Rapel (48. ay) [Rutin]",
+    "12 Aralık 2028: KKK · II [Rutin]",
+    "9 Ocak 2029: Suçiçeği · II [Rutin] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı."
    ],
    "uyarilar": [
     "Gecikmiş aşılar ilk fırsatta yapılır. Aradan uzun süre geçse de aşılamaya kalınan yerden devam edilir; tarihler en kısa aralıklara göre hesaplandı. Tarihi girilmeyen dozlar takvimdeki zamanında yapılmış sayıldı. Son aylarda yapılmış bir doz varsa tarihini girin ya da aşı kartıyla hekiminize başvurun; aksi hâlde en erken tarih kesin değildir."
@@ -428,7 +428,7 @@
    "grup": "Çocuk · KPA yakalama",
    "vaka": "Tam 24 aylık, hiç KPA yok",
    "girdi": {
-    "dob": "2024-12-06",
+    "dob": "2024-12-11",
     "bulk": "y",
     "marks": {
      "kpa1": "n",
@@ -446,12 +446,12 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Aralık 2028: DaBT-İPA · Rapel (48. ay) [Rutin]",
-    "6 Aralık 2028: KKK · II [Rutin]",
-    "3 Ocak 2029: Suçiçeği · II [Rutin] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Aralık 2037: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
+    "8 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Aralık 2028: DaBT-İPA · Rapel (48. ay) [Rutin]",
+    "11 Aralık 2028: KKK · II [Rutin]",
+    "8 Ocak 2029: Suçiçeği · II [Rutin] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Aralık 2037: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
    ],
    "uyarilar": [
     "Gecikmiş aşılar ilk fırsatta yapılır. Aradan uzun süre geçse de aşılamaya kalınan yerden devam edilir; tarihler en kısa aralıklara göre hesaplandı. Tarihi girilmeyen dozlar takvimdeki zamanında yapılmış sayıldı. Son aylarda yapılmış bir doz varsa tarihini girin ya da aşı kartıyla hekiminize başvurun; aksi hâlde en erken tarih kesin değildir."
@@ -469,7 +469,7 @@
    "grup": "Çocuk · KPA yakalama",
    "vaka": "59 aylık, hiç KPA yok",
    "girdi": {
-    "dob": "2022-01-06",
+    "dob": "2022-01-11",
     "bulk": "y",
     "marks": {
      "kpa1": "n",
@@ -487,9 +487,9 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Ocak 2035: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
+    "8 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Ocak 2035: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
    ],
    "uyarilar": [
     "Gecikmiş aşılar ilk fırsatta yapılır. Aradan uzun süre geçse de aşılamaya kalınan yerden devam edilir; tarihler en kısa aralıklara göre hesaplandı. Tarihi girilmeyen dozlar takvimdeki zamanında yapılmış sayıldı. Son aylarda yapılmış bir doz varsa tarihini girin ya da aşı kartıyla hekiminize başvurun; aksi hâlde en erken tarih kesin değildir."
@@ -507,7 +507,7 @@
    "grup": "Çocuk · KPA yakalama",
    "vaka": "Tam 60 aylık, sağlıklı, hiç KPA yok",
    "girdi": {
-    "dob": "2021-12-06",
+    "dob": "2021-12-11",
     "bulk": "y",
     "marks": {
      "kpa1": "n",
@@ -524,9 +524,9 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Aralık 2034: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
+    "8 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Aralık 2034: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
    ],
    "uyarilar": [],
    "notlar": [
@@ -544,7 +544,7 @@
    "grup": "Çocuk · aşısız",
    "vaka": "71 ay 29 günlük, hiç aşı yok",
    "girdi": {
-    "dob": "2020-12-07",
+    "dob": "2020-12-12",
     "bulk": "n"
    },
    "beklenen": "48–71 ay grubu: PPD sonrası BCG, DaBT-İPA 4 doz, KKK ve suçiçeği 2 doz, KPA yok",
@@ -561,14 +561,14 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Hep-B · Yakalama 2/3 [Gecikmiş]",
-    "3 Ocak 2027: KKK · I [Gecikmiş] — Uygulama önerisi: TCT/BCG ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "3 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
-    "6 Ocak 2027: DaBT-İPA · Yakalama 2/4 [Gecikmiş]",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "31 Ocak 2027: Suçiçeği · I [Gecikmiş] — Uygulama önerisi: TCT/BCG ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Mart 2027: KKK · II [Gecikmiş]",
-    "28 Mart 2027: Hep-B · Yakalama 3/3 [Gecikmiş]"
+    "8 Ocak 2027: Hep-B · Yakalama 2/3 [Gecikmiş]",
+    "8 Ocak 2027: KKK · I [Gecikmiş] — Uygulama önerisi: TCT/BCG ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "8 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
+    "11 Ocak 2027: DaBT-İPA · Yakalama 2/4 [Gecikmiş]",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "5 Şubat 2027: Suçiçeği · I [Gecikmiş] — Uygulama önerisi: TCT/BCG ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Mart 2027: KKK · II [Gecikmiş]",
+    "2 Nisan 2027: Hep-B · Yakalama 3/3 [Gecikmiş]"
    ],
    "uyarilar": [
     "Gecikmiş aşılar ilk fırsatta yapılır. Aradan uzun süre geçse de aşılamaya kalınan yerden devam edilir; tarihler en kısa aralıklara göre hesaplandı."
@@ -589,7 +589,7 @@
    "grup": "Çocuk · aşısız",
    "vaka": "Tam 72 aylık, hiç aşı yok",
    "girdi": {
-    "dob": "2020-12-06",
+    "dob": "2020-12-11",
     "bulk": "n"
    },
    "beklenen": "6 yaş ve üzeri: BCG yok (not), DaBT-İPA 3 doz",
@@ -606,14 +606,14 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Hep-B · Yakalama 2/3 [Gecikmiş]",
-    "3 Ocak 2027: Suçiçeği · I [Gecikmiş] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "3 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
-    "6 Ocak 2027: DaBT-İPA · Yakalama 2/3 [Gecikmiş]",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Mart 2027: KKK · II [Gecikmiş]",
-    "28 Mart 2027: Hep-B · Yakalama 3/3 [Gecikmiş]",
-    "3 Nisan 2027: Suçiçeği · II [Gecikmiş] — Yakalama dozu: 1 Eylül 2026'dan beri 49–72 aylık, ikinci dozu olmayan çocuklara Bakanlık programında yapılır"
+    "8 Ocak 2027: Hep-B · Yakalama 2/3 [Gecikmiş]",
+    "8 Ocak 2027: Suçiçeği · I [Gecikmiş] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "8 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
+    "11 Ocak 2027: DaBT-İPA · Yakalama 2/3 [Gecikmiş]",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Mart 2027: KKK · II [Gecikmiş]",
+    "2 Nisan 2027: Hep-B · Yakalama 3/3 [Gecikmiş]",
+    "8 Nisan 2027: Suçiçeği · II [Gecikmiş] — Yakalama dozu: 1 Eylül 2026'dan beri 49–72 aylık, ikinci dozu olmayan çocuklara Bakanlık programında yapılır"
    ],
    "uyarilar": [
     "Gecikmiş aşılar ilk fırsatta yapılır. Aradan uzun süre geçse de aşılamaya kalınan yerden devam edilir; tarihler en kısa aralıklara göre hesaplandı."
@@ -635,7 +635,7 @@
    "grup": "Çocuk · aşısız",
    "vaka": "Tam 13 yaşında, hiç aşı yok",
    "girdi": {
-    "dob": "2013-12-06",
+    "dob": "2013-12-11",
     "bulk": "n"
    },
    "beklenen": "≥13 yaş şeması: Tdab 3 doz, Hep-B, polio, KKK, suçiçeği, Hep-A; BCG, KPA, altılı karma yok",
@@ -653,14 +653,14 @@
     "HPV (Gardasil 9) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Hep-B · Yakalama 2/3 [Gecikmiş]",
-    "3 Ocak 2027: Suçiçeği · I [Gecikmiş] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Ocak 2027: Tdab (ya da Td) · Yakalama 2/3 [Gecikmiş] — Tdab tercih edilir",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "31 Ocak 2027: KKK · II [Gecikmiş] — Uygulama önerisi: Suçiçeği ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "28 Şubat 2027: Suçiçeği · II [Gecikmiş] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "28 Mart 2027: Hep-B · Yakalama 3/3 [Gecikmiş]",
-    "6 Haziran 2027: İPA ya da OPA · II [Gecikmiş] — İlk doz için İPA öncelikli"
+    "8 Ocak 2027: Hep-B · Yakalama 2/3 [Gecikmiş]",
+    "8 Ocak 2027: Suçiçeği · I [Gecikmiş] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Ocak 2027: Tdab (ya da Td) · Yakalama 2/3 [Gecikmiş] — Tdab tercih edilir",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "5 Şubat 2027: KKK · II [Gecikmiş] — Uygulama önerisi: Suçiçeği ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "5 Mart 2027: Suçiçeği · II [Gecikmiş] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "2 Nisan 2027: Hep-B · Yakalama 3/3 [Gecikmiş]",
+    "11 Haziran 2027: İPA ya da OPA · II [Gecikmiş] — İlk doz için İPA öncelikli"
    ],
    "uyarilar": [
     "Gecikmiş aşılar ilk fırsatta yapılır. Aradan uzun süre geçse de aşılamaya kalınan yerden devam edilir; tarihler en kısa aralıklara göre hesaplandı."
@@ -684,7 +684,7 @@
    "grup": "Çocuk · aralık",
    "vaka": "5 yaş, Suçiçeği I üç hafta önce (tarihli)",
    "girdi": {
-    "dob": "2021-10-06",
+    "dob": "2021-10-11",
     "bulk": "y",
     "marks": {
      "vzv2": "n",
@@ -692,7 +692,7 @@
      "dtp5": "n"
     },
     "dates": {
-     "vzv1": "2026-11-15"
+     "vzv1": "2026-11-20"
     }
    },
    "beklenen": "Suçiçeği II hemen önerilmez; Suçiçeği I'den en az 3 ay sonra",
@@ -705,11 +705,11 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "15 Şubat 2027: KKK · II [Gecikmiş] — KKK I tarihi girilmedi; takvimdeki gününde yapıldığı varsayıldı, bu yüzden en erken tarih kesin değil. KKK I son 4 hafta içinde yapıldıysa aşı kartındaki tarihi girin ya da hekiminize sorun. ",
-    "15 Mart 2027: Suçiçeği · II [Gecikmiş] — Yakalama dozu: 1 Eylül 2026'dan beri 49–72 aylık, ikinci dozu olmayan çocuklara Bakanlık programında yapılır Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Ekim 2034: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
+    "8 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "20 Şubat 2027: KKK · II [Gecikmiş] — KKK I tarihi girilmedi; takvimdeki gününde yapıldığı varsayıldı, bu yüzden en erken tarih kesin değil. KKK I son 4 hafta içinde yapıldıysa aşı kartındaki tarihi girin ya da hekiminize sorun. ",
+    "20 Mart 2027: Suçiçeği · II [Gecikmiş] — Yakalama dozu: 1 Eylül 2026'dan beri 49–72 aylık, ikinci dozu olmayan çocuklara Bakanlık programında yapılır Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Ekim 2034: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
    ],
    "uyarilar": [
     "KKK I: tarih girilmedi, takvimdeki gününde yapıldığı varsayıldı. Daha geç yapıldıysa aşı kartındaki tarihi girin: iki canlı aşı arasında en az 4 hafta gerekir ve sonraki doz buna göre kayar.",
@@ -728,7 +728,7 @@
    "grup": "Çocuk · tarih bilinmiyor",
    "vaka": "6 yaş, KKK I \"Yapıldı\" ama tarih girilmedi",
    "girdi": {
-    "dob": "2020-09-06",
+    "dob": "2020-09-11",
     "bulk": "y",
     "marks": {
      "kkk2": "n",
@@ -745,10 +745,10 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Suçiçeği · II [Hekim] — Suçiçeği I tarihi girilmedi; takvimdeki gününde yapıldığı varsayıldı, bu yüzden en erken tarih kesin değil. Suçiçeği I son 3 ay içinde yapıldıysa aşı kartındaki tarihi girin ya da hekiminize sorun. Bakanlık yakalama programı 49–72. ay (72. ay dahil) içindir; daha büyük çocukta ikinci doz için hekiminize danışın (SPD iki doz önerir) Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "3 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Eylül 2033: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
+    "8 Ocak 2027: Suçiçeği · II [Hekim] — Suçiçeği I tarihi girilmedi; takvimdeki gününde yapıldığı varsayıldı, bu yüzden en erken tarih kesin değil. Suçiçeği I son 3 ay içinde yapıldıysa aşı kartındaki tarihi girin ya da hekiminize sorun. Bakanlık yakalama programı 49–72. ay (72. ay dahil) içindir; daha büyük çocukta ikinci doz için hekiminize danışın (SPD iki doz önerir) Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "8 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Eylül 2033: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
    ],
    "uyarilar": [
     "KKK I, Suçiçeği I: tarih girilmedi, takvimdeki gününde yapıldığı varsayıldı. Daha geç yapıldıysa aşı kartındaki tarihi girin: iki canlı aşı arasında en az 4 hafta gerekir ve sonraki doz buna göre kayar.",
@@ -767,7 +767,7 @@
    "grup": "Erişkin · pnömokok",
    "vaka": "49 yaş 364 gün, sağlıklı",
    "girdi": {
-    "dob": "1976-12-07",
+    "dob": "1976-12-12",
     "sex": "e",
     "adult": true,
     "marks": {
@@ -786,8 +786,8 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [],
    "notlar": [
@@ -806,7 +806,7 @@
    "grup": "Erişkin · pnömokok",
    "vaka": "Tam 50 yaş, pnömokok aşısız",
    "girdi": {
-    "dob": "1976-12-06",
+    "dob": "1976-12-11",
     "sex": "e",
     "adult": true,
     "marks": {
@@ -827,9 +827,9 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [],
    "notlar": [
@@ -849,7 +849,7 @@
    "grup": "Erişkin · pnömokok",
    "vaka": "55 yaş, yalnız PPSV23",
    "girdi": {
-    "dob": "1971-12-06",
+    "dob": "1971-12-11",
     "sex": "e",
     "adult": true,
     "marks": {
@@ -871,9 +871,9 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [],
    "notlar": [
@@ -893,7 +893,7 @@
    "grup": "Erişkin · pnömokok",
    "vaka": "60 yaş, yalnız PCV13",
    "girdi": {
-    "dob": "1966-12-06",
+    "dob": "1966-12-11",
     "sex": "e",
     "adult": true,
     "marks": {
@@ -915,7 +915,7 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]"
+    "11 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]"
    ],
    "uyarilar": [],
    "notlar": [
@@ -935,7 +935,7 @@
    "grup": "Erişkin · pnömokok",
    "vaka": "68 yaş, PCV13 + PPSV23",
    "girdi": {
-    "dob": "1958-12-06",
+    "dob": "1958-12-11",
     "sex": "k",
     "adult": true,
     "marks": {
@@ -958,7 +958,7 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]"
+    "11 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]"
    ],
    "uyarilar": [],
    "notlar": [
@@ -978,7 +978,7 @@
    "grup": "Erişkin · aspleni",
    "vaka": "52 yaş, splenektomi, PCV15 olmuş",
    "girdi": {
-    "dob": "1974-12-06",
+    "dob": "1974-12-11",
     "sex": "e",
     "adult": true,
     "conds": [
@@ -1006,11 +1006,11 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Önerilen]",
-    "31 Ocak 2027: Meningokok ACWY (Nimenrix) · 2. doz [Önerilen]",
-    "6 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Önerilen]",
+    "5 Şubat 2027: Meningokok ACWY (Nimenrix) · 2. doz [Önerilen]",
+    "11 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1030,7 +1030,7 @@
    "grup": "Erişkin · aspleni",
    "vaka": "40 yaş, splenektomi",
    "girdi": {
-    "dob": "1986-12-06",
+    "dob": "1986-12-11",
     "sex": "e",
     "adult": true,
     "conds": [
@@ -1056,12 +1056,12 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Suçiçeği · 1. doz [Önerilen] — Bağışıklık kanıtı (2 doz aşı kaydı, hekimin tanı koyduğu suçiçeği ya da zona, kanda IgG) yoksa 4–8 hafta arayla 2 doz (CDC/ACIP). Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Önerilen]",
-    "31 Ocak 2027: Meningokok ACWY (Nimenrix) · 2. doz [Önerilen]",
-    "3 Şubat 2027: Suçiçeği · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "8 Ocak 2027: Suçiçeği · 1. doz [Önerilen] — Bağışıklık kanıtı (2 doz aşı kaydı, hekimin tanı koyduğu suçiçeği ya da zona, kanda IgG) yoksa 4–8 hafta arayla 2 doz (CDC/ACIP). Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Önerilen]",
+    "5 Şubat 2027: Meningokok ACWY (Nimenrix) · 2. doz [Önerilen]",
+    "8 Şubat 2027: Suçiçeği · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1080,7 +1080,7 @@
    "grup": "Erişkin · risk / immünsüpresyon",
    "vaka": "45 yaş, yalnız sigara",
    "girdi": {
-    "dob": "1981-12-06",
+    "dob": "1981-12-11",
     "sex": "e",
     "adult": true,
     "conds": [
@@ -1103,10 +1103,10 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Suçiçeği · 1. doz [Önerilen] — Bağışıklık kanıtı (2 doz aşı kaydı, hekimin tanı koyduğu suçiçeği ya da zona, kanda IgG) yoksa 4–8 hafta arayla 2 doz (CDC/ACIP). Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "3 Şubat 2027: Suçiçeği · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "8 Ocak 2027: Suçiçeği · 1. doz [Önerilen] — Bağışıklık kanıtı (2 doz aşı kaydı, hekimin tanı koyduğu suçiçeği ya da zona, kanda IgG) yoksa 4–8 hafta arayla 2 doz (CDC/ACIP). Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "8 Şubat 2027: Suçiçeği · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1125,7 +1125,7 @@
    "grup": "Erişkin · risk / immünsüpresyon",
    "vaka": "32 yaş, ağır bağışıklık baskılanması",
    "girdi": {
-    "dob": "1994-12-06",
+    "dob": "1994-12-11",
     "sex": "k",
     "adult": true,
     "conds": [
@@ -1149,9 +1149,9 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Ocak 2027: Zona (Shingrix) · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Ocak 2027: Zona (Shingrix) · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [
     "Hekime başvurun. Seçtiğiniz durum için aşılardan önce aile hekiminizle görüşün."
@@ -1175,7 +1175,7 @@
    "grup": "Erişkin · Hep-B",
    "vaka": "60 yaş, risk yok, Hep-B serisi yok",
    "girdi": {
-    "dob": "1966-12-06",
+    "dob": "1966-12-11",
     "sex": "e",
     "adult": true,
     "marks": {
@@ -1197,7 +1197,7 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]"
+    "11 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1217,7 +1217,7 @@
    "grup": "Erişkin · grip",
    "vaka": "65 yaş",
    "girdi": {
-    "dob": "1961-12-06",
+    "dob": "1961-12-11",
     "sex": "k",
     "adult": true,
     "marks": {
@@ -1238,7 +1238,7 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]"
+    "11 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1258,7 +1258,7 @@
    "grup": "Erişkin · RSV",
    "vaka": "74 yaş 364 gün, sağlıklı",
    "girdi": {
-    "dob": "1951-12-07",
+    "dob": "1951-12-12",
     "sex": "k",
     "adult": true,
     "marks": {
@@ -1278,7 +1278,7 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]"
+    "11 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1299,7 +1299,7 @@
    "grup": "Erişkin · RSV",
    "vaka": "Tam 75 yaş",
    "girdi": {
-    "dob": "1951-12-06",
+    "dob": "1951-12-11",
     "sex": "k",
     "adult": true,
     "marks": {
@@ -1320,7 +1320,7 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]"
+    "11 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1342,7 +1342,7 @@
    "grup": "Erişkin · RSV",
    "vaka": "58 yaş, KOAH ve kalp yetersizliği",
    "girdi": {
-    "dob": "1968-12-06",
+    "dob": "1968-12-11",
     "sex": "e",
     "adult": true,
     "conds": [
@@ -1368,10 +1368,10 @@
     "Hepatit A (Havrix) · 1. doz [İsteğe bağlı]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez",
-    "6 Haziran 2027: Hepatit A (Havrix) · 2. doz [İsteğe bağlı]"
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez",
+    "11 Haziran 2027: Hepatit A (Havrix) · 2. doz [İsteğe bağlı]"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1392,7 +1392,7 @@
    "grup": "Erişkin · RSV",
    "vaka": "78 yaş, geçen yıl RSV aşısı olmuş",
    "girdi": {
-    "dob": "1948-12-06",
+    "dob": "1948-12-11",
     "sex": "k",
     "adult": true,
     "marks": {
@@ -1417,7 +1417,7 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]"
+    "11 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1440,7 +1440,7 @@
    "grup": "Erişkin · zona",
    "vaka": "55 yaş, Shingrix I dokuz ay önce",
    "girdi": {
-    "dob": "1971-12-06",
+    "dob": "1971-12-11",
     "sex": "k",
     "adult": true,
     "marks": {
@@ -1451,7 +1451,7 @@
      "zona": {
       "s": "yapildi",
       "k": "1",
-      "d": "2026-03-06"
+      "d": "2026-03-11"
      }
     }
    },
@@ -1468,8 +1468,8 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1489,7 +1489,7 @@
    "grup": "Erişkin · zona",
    "vaka": "55 yaş, daha önce zona geçirmiş",
    "girdi": {
-    "dob": "1971-12-06",
+    "dob": "1971-12-11",
     "sex": "k",
     "adult": true,
     "marks": {
@@ -1510,9 +1510,9 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1532,14 +1532,14 @@
    "grup": "HPV",
    "vaka": "15 yaş, 1. doz 14 yaş 364 günlükken",
    "girdi": {
-    "dob": "2011-09-07",
+    "dob": "2011-09-12",
     "sex": "k",
     "bulk": "y",
     "oz": {
      "hpv": {
       "s": "yapildi",
       "k": "1",
-      "d": "2026-09-06"
+      "d": "2026-09-11"
      }
     }
    },
@@ -1552,8 +1552,8 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Mart 2027: HPV (Gardasil 9) · 2. doz [Özel] — Önceki 1 doz yapıldı"
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Mart 2027: HPV (Gardasil 9) · 2. doz [Özel] — Önceki 1 doz yapıldı"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1572,14 +1572,14 @@
    "grup": "HPV",
    "vaka": "15 yaş, 1. doz 15 yaş 1 günlükken",
    "girdi": {
-    "dob": "2011-09-05",
+    "dob": "2011-09-10",
     "sex": "k",
     "bulk": "y",
     "oz": {
      "hpv": {
       "s": "yapildi",
       "k": "1",
-      "d": "2026-09-06"
+      "d": "2026-09-11"
      }
     }
    },
@@ -1593,8 +1593,8 @@
     "HPV (Gardasil 9) · 2. doz [Özel] — Önceki 1 doz yapıldı"
    ],
    "sonraki": [
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Nisan 2027: HPV (Gardasil 9) · 3. doz [Özel] — Önceki 1 doz yapıldı"
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Nisan 2027: HPV (Gardasil 9) · 3. doz [Özel] — Önceki 1 doz yapıldı"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1613,7 +1613,7 @@
    "grup": "HPV",
    "vaka": "25 yaş",
    "girdi": {
-    "dob": "2001-12-06",
+    "dob": "2001-12-11",
     "sex": "k",
     "adult": true,
     "marks": {
@@ -1633,12 +1633,12 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Suçiçeği · 1. doz [Önerilen] — Bağışıklık kanıtı (2 doz aşı kaydı, hekimin tanı koyduğu suçiçeği ya da zona, kanda IgG) yoksa 4–8 hafta arayla 2 doz (CDC/ACIP). Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "3 Şubat 2027: Suçiçeği · 2. doz [Önerilen]",
-    "6 Şubat 2027: HPV (Gardasil 9) · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez",
-    "6 Haziran 2027: HPV (Gardasil 9) · 3. doz [Önerilen]"
+    "8 Ocak 2027: Suçiçeği · 1. doz [Önerilen] — Bağışıklık kanıtı (2 doz aşı kaydı, hekimin tanı koyduğu suçiçeği ya da zona, kanda IgG) yoksa 4–8 hafta arayla 2 doz (CDC/ACIP). Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "8 Şubat 2027: Suçiçeği · 2. doz [Önerilen]",
+    "11 Şubat 2027: HPV (Gardasil 9) · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez",
+    "11 Haziran 2027: HPV (Gardasil 9) · 3. doz [Önerilen]"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1657,7 +1657,7 @@
    "grup": "HPV",
    "vaka": "28 yaş",
    "girdi": {
-    "dob": "1998-12-06",
+    "dob": "1998-12-11",
     "sex": "k",
     "adult": true,
     "marks": {
@@ -1676,10 +1676,10 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Suçiçeği · 1. doz [Önerilen] — Bağışıklık kanıtı (2 doz aşı kaydı, hekimin tanı koyduğu suçiçeği ya da zona, kanda IgG) yoksa 4–8 hafta arayla 2 doz (CDC/ACIP). Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "3 Şubat 2027: Suçiçeği · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "8 Ocak 2027: Suçiçeği · 1. doz [Önerilen] — Bağışıklık kanıtı (2 doz aşı kaydı, hekimin tanı koyduğu suçiçeği ya da zona, kanda IgG) yoksa 4–8 hafta arayla 2 doz (CDC/ACIP). Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "8 Şubat 2027: Suçiçeği · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1698,7 +1698,7 @@
    "grup": "HPV",
    "vaka": "46 yaş",
    "girdi": {
-    "dob": "1980-12-06",
+    "dob": "1980-12-11",
     "sex": "k",
     "adult": true,
     "marks": {
@@ -1717,10 +1717,10 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Suçiçeği · 1. doz [Önerilen] — Bağışıklık kanıtı (2 doz aşı kaydı, hekimin tanı koyduğu suçiçeği ya da zona, kanda IgG) yoksa 4–8 hafta arayla 2 doz (CDC/ACIP). Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "3 Şubat 2027: Suçiçeği · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "8 Ocak 2027: Suçiçeği · 1. doz [Önerilen] — Bağışıklık kanıtı (2 doz aşı kaydı, hekimin tanı koyduğu suçiçeği ya da zona, kanda IgG) yoksa 4–8 hafta arayla 2 doz (CDC/ACIP). Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "8 Şubat 2027: Suçiçeği · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [],
    "notlar": [
@@ -1738,7 +1738,7 @@
    "grup": "Gebelik",
    "vaka": "30 yaş gebe, 31. hafta",
    "girdi": {
-    "dob": "1996-12-06",
+    "dob": "1996-12-11",
     "sex": "k",
     "adult": true,
     "conds": [
@@ -1760,9 +1760,9 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "13 Aralık 2026: RSV aşısı (gebelikte · Abrysvo) · Gebelikte tek doz [Önerilen]",
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "18 Aralık 2026: RSV aşısı (gebelikte · Abrysvo) · Gebelikte tek doz [Önerilen]",
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [
     "Hekime başvurun. Seçtiğiniz durum için aşılardan önce aile hekiminizle görüşün."
@@ -1785,7 +1785,7 @@
    "grup": "Gebelik",
    "vaka": "30 yaş gebe, 32. hafta",
    "girdi": {
-    "dob": "1996-12-06",
+    "dob": "1996-12-11",
     "sex": "k",
     "adult": true,
     "conds": [
@@ -1808,8 +1808,8 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [
     "Hekime başvurun. Seçtiğiniz durum için aşılardan önce aile hekiminizle görüşün."
@@ -1832,7 +1832,7 @@
    "grup": "Gebelik",
    "vaka": "30 yaş gebe, 36. hafta",
    "girdi": {
-    "dob": "1996-12-06",
+    "dob": "1996-12-11",
     "sex": "k",
     "adult": true,
     "conds": [
@@ -1855,8 +1855,8 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [
     "Hekime başvurun. Seçtiğiniz durum için aşılardan önce aile hekiminizle görüşün."
@@ -1879,7 +1879,7 @@
    "grup": "Gebelik",
    "vaka": "30 yaş gebe, 37. hafta",
    "girdi": {
-    "dob": "1996-12-06",
+    "dob": "1996-12-11",
     "sex": "k",
     "adult": true,
     "conds": [
@@ -1901,8 +1901,8 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [
     "Hekime başvurun. Seçtiğiniz durum için aşılardan önce aile hekiminizle görüşün."
@@ -1925,7 +1925,7 @@
    "grup": "Pnömokok · çocuk",
    "vaka": "2 aylık, kronik kalp hastalığı, KPA yok",
    "girdi": {
-    "dob": "2026-10-06",
+    "dob": "2026-10-11",
     "hb": "n",
     "conds": [
      "kro"
@@ -1947,14 +1947,14 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "6 Şubat 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
-    "6 Şubat 2027: KPA · II [Rutin]",
-    "6 Şubat 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
-    "6 Şubat 2027: Meningokok ACWY (Nimenrix) · 2. doz [Özel]",
-    "6 Şubat 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Nisan 2027: DaBT-İPA-Hib-HepB · III [Rutin]",
-    "6 Nisan 2027: KPA · III (risk grubu, 3+1) [Hekim] — Risk grubundaki bebekte 2, 4 ve 6. ayda 3 primer doz, 12–15. ayda rapel (3+1); primer dozlar arası en az 4 hafta (SPD). Risk grubunda dozların özellikle KPA20 (Prevenar 20) ile yapılması önerilir (SPD). ",
-    "6 Nisan 2027: OPA · I [Rutin]"
+    "11 Şubat 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
+    "11 Şubat 2027: KPA · II [Rutin]",
+    "11 Şubat 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
+    "11 Şubat 2027: Meningokok ACWY (Nimenrix) · 2. doz [Özel]",
+    "11 Şubat 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Nisan 2027: DaBT-İPA-Hib-HepB · III [Rutin]",
+    "11 Nisan 2027: KPA · III (risk grubu, 3+1) [Hekim] — Risk grubundaki bebekte 2, 4 ve 6. ayda 3 primer doz, 12–15. ayda rapel (3+1); primer dozlar arası en az 4 hafta (SPD). Risk grubunda dozların özellikle KPA20 (Prevenar 20) ile yapılması önerilir (SPD). ",
+    "11 Nisan 2027: OPA · I [Rutin]"
    ],
    "uyarilar": [],
    "notlar": [],
@@ -1972,7 +1972,7 @@
    "grup": "Pnömokok · çocuk",
    "vaka": "2 aylık, sağlıklı",
    "girdi": {
-    "dob": "2026-10-06",
+    "dob": "2026-10-11",
     "hb": "n",
     "marks": {
      "hepb0": "y"
@@ -1991,14 +1991,14 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "6 Şubat 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
-    "6 Şubat 2027: KPA · II [Rutin]",
-    "6 Şubat 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
-    "6 Şubat 2027: Meningokok ACWY (Nimenrix) · 2. doz [Özel]",
-    "6 Şubat 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Nisan 2027: DaBT-İPA-Hib-HepB · III [Rutin]",
-    "6 Nisan 2027: OPA · I [Rutin]",
-    "6 Temmuz 2027: KKK · Ek doz [Rutin]"
+    "11 Şubat 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
+    "11 Şubat 2027: KPA · II [Rutin]",
+    "11 Şubat 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
+    "11 Şubat 2027: Meningokok ACWY (Nimenrix) · 2. doz [Özel]",
+    "11 Şubat 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Nisan 2027: DaBT-İPA-Hib-HepB · III [Rutin]",
+    "11 Nisan 2027: OPA · I [Rutin]",
+    "11 Temmuz 2027: KKK · Ek doz [Rutin]"
    ],
    "uyarilar": [],
    "notlar": [],
@@ -2016,7 +2016,7 @@
    "grup": "Pnömokok · çocuk",
    "vaka": "9 aylık, sağlıklı, hiç KPA yok",
    "girdi": {
-    "dob": "2026-03-06",
+    "dob": "2026-03-11",
     "hb": "n",
     "bulk": "y",
     "marks": {
@@ -2034,14 +2034,14 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
-    "31 Ocak 2027: KPA · II [Gecikmiş]",
-    "6 Mart 2027: KKK · I [Rutin]",
-    "6 Mart 2027: Meningokok ACWY (Nimenrix) · 2. doz [Özel]",
-    "6 Mart 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "28 Mart 2027: KPA · Rapel [Rutin]",
-    "3 Nisan 2027: Suçiçeği · I [Rutin] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Mayıs 2027: Meningokok B (Bexsero) · 3. doz [Özel]"
+    "8 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
+    "5 Şubat 2027: KPA · II [Gecikmiş]",
+    "11 Mart 2027: KKK · I [Rutin]",
+    "11 Mart 2027: Meningokok ACWY (Nimenrix) · 2. doz [Özel]",
+    "11 Mart 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "2 Nisan 2027: KPA · Rapel [Rutin]",
+    "8 Nisan 2027: Suçiçeği · I [Rutin] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Mayıs 2027: Meningokok B (Bexsero) · 3. doz [Özel]"
    ],
    "uyarilar": [
     "KKK Ek doz: tarih girilmedi, takvimdeki gününde yapıldığı varsayıldı. Daha geç yapıldıysa aşı kartındaki tarihi girin: iki canlı aşı arasında en az 4 hafta gerekir ve sonraki doz buna göre kayar.",
@@ -2061,7 +2061,7 @@
    "grup": "Pnömokok · çocuk",
    "vaka": "18 aylık, yalnız KPA I yapılmış",
    "girdi": {
-    "dob": "2025-06-06",
+    "dob": "2025-06-11",
     "hb": "n",
     "bulk": "y",
     "marks": {
@@ -2079,14 +2079,14 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
-    "31 Ocak 2027: KPA · Yakalama 2/2 [Gecikmiş]",
-    "6 Şubat 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Haziran 2027: Hep-A · II [Rutin]",
-    "6 Şubat 2028: Meningokok B (Bexsero) · 3. doz [Özel]",
-    "6 Haziran 2029: DaBT-İPA · Rapel (48. ay) [Rutin]",
-    "6 Haziran 2029: KKK · II [Rutin]",
-    "4 Temmuz 2029: Suçiçeği · II [Rutin] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı."
+    "8 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
+    "5 Şubat 2027: KPA · Yakalama 2/2 [Gecikmiş]",
+    "11 Şubat 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Haziran 2027: Hep-A · II [Rutin]",
+    "11 Şubat 2028: Meningokok B (Bexsero) · 3. doz [Özel]",
+    "11 Haziran 2029: DaBT-İPA · Rapel (48. ay) [Rutin]",
+    "11 Haziran 2029: KKK · II [Rutin]",
+    "9 Temmuz 2029: Suçiçeği · II [Rutin] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı."
    ],
    "uyarilar": [
     "KKK I, Suçiçeği I: tarih girilmedi, takvimdeki gününde yapıldığı varsayıldı. Daha geç yapıldıysa aşı kartındaki tarihi girin: iki canlı aşı arasında en az 4 hafta gerekir ve sonraki doz buna göre kayar.",
@@ -2106,7 +2106,7 @@
    "grup": "Pnömokok · çocuk",
    "vaka": "3 yaş, koklear implant, Bakanlık 3 dozu tam",
    "girdi": {
-    "dob": "2023-12-06",
+    "dob": "2023-12-11",
     "bulk": "y",
     "conds": [
      "koh"
@@ -2122,12 +2122,12 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Aralık 2027: DaBT-İPA · Rapel (48. ay) [Rutin]",
-    "6 Aralık 2027: KKK · II [Rutin]",
-    "3 Ocak 2028: Suçiçeği · II [Rutin] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Aralık 2036: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
+    "8 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Aralık 2027: DaBT-İPA · Rapel (48. ay) [Rutin]",
+    "11 Aralık 2027: KKK · II [Rutin]",
+    "8 Ocak 2028: Suçiçeği · II [Rutin] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Aralık 2036: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
    ],
    "uyarilar": [],
    "notlar": [],
@@ -2143,7 +2143,7 @@
    "grup": "Pnömokok · çocuk",
    "vaka": "4 yaş, kronik akciğer hastalığı, hiç KPA yok",
    "girdi": {
-    "dob": "2022-12-06",
+    "dob": "2022-12-11",
     "bulk": "y",
     "conds": [
      "kro"
@@ -2165,10 +2165,10 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "31 Ocak 2027: KPA20 · Risk grubu 2/2 [Hekim]",
-    "6 Aralık 2035: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
+    "8 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "5 Şubat 2027: KPA20 · Risk grubu 2/2 [Hekim]",
+    "11 Aralık 2035: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
    ],
    "uyarilar": [
     "KKK II, Suçiçeği II: tarih girilmedi, takvimdeki gününde yapıldığı varsayıldı. Daha geç yapıldıysa aşı kartındaki tarihi girin: iki canlı aşı arasında en az 4 hafta gerekir ve sonraki doz buna göre kayar."
@@ -2186,7 +2186,7 @@
    "grup": "Pnömokok · çocuk",
    "vaka": "3 yaş, dalak yok, KPA tam ve PPSV23 yapılmış",
    "girdi": {
-    "dob": "2023-12-06",
+    "dob": "2023-12-11",
     "bulk": "y",
     "conds": [
      "asp"
@@ -2205,12 +2205,12 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Aralık 2027: DaBT-İPA · Rapel (48. ay) [Rutin]",
-    "6 Aralık 2027: KKK · II [Rutin]",
-    "3 Ocak 2028: Suçiçeği · II [Rutin] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Aralık 2036: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
+    "8 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Aralık 2027: DaBT-İPA · Rapel (48. ay) [Rutin]",
+    "11 Aralık 2027: KKK · II [Rutin]",
+    "8 Ocak 2028: Suçiçeği · II [Rutin] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Aralık 2036: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
    ],
    "uyarilar": [],
    "notlar": [
@@ -2228,7 +2228,7 @@
    "grup": "Pnömokok · çocuk",
    "vaka": "3 yaş, kronik hastalık, KPA20 yapılmış",
    "girdi": {
-    "dob": "2023-12-06",
+    "dob": "2023-12-11",
     "bulk": "y",
     "conds": [
      "kro"
@@ -2247,12 +2247,12 @@
     "Meningokok B (Bexsero) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Aralık 2027: DaBT-İPA · Rapel (48. ay) [Rutin]",
-    "6 Aralık 2027: KKK · II [Rutin]",
-    "3 Ocak 2028: Suçiçeği · II [Rutin] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Aralık 2036: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
+    "8 Ocak 2027: Grip (mevsimsel · Vaxigrip, Influvac, Fluarix) · 2. doz [Özel]",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Aralık 2027: DaBT-İPA · Rapel (48. ay) [Rutin]",
+    "11 Aralık 2027: KKK · II [Rutin]",
+    "8 Ocak 2028: Suçiçeği · II [Rutin] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Aralık 2036: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
    ],
    "uyarilar": [],
    "notlar": [
@@ -2270,7 +2270,7 @@
    "grup": "Pnömokok · çocuk",
    "vaka": "10 yaş, dalak yok, bebeklikte KPA tam",
    "girdi": {
-    "dob": "2016-12-06",
+    "dob": "2016-12-11",
     "sex": "e",
     "bulk": "y",
     "conds": [
@@ -2289,9 +2289,9 @@
     "HPV (Gardasil 9) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Haziran 2027: HPV (Gardasil 9) · 2. doz [Özel]",
-    "6 Aralık 2029: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Haziran 2027: HPV (Gardasil 9) · 2. doz [Özel]",
+    "11 Aralık 2029: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
    ],
    "uyarilar": [],
    "notlar": [],
@@ -2308,7 +2308,7 @@
    "grup": "Pnömokok · çocuk",
    "vaka": "10 yaş, bağışıklık baskılanması, aşı geçmişi işaretlenmedi",
    "girdi": {
-    "dob": "2016-12-06",
+    "dob": "2016-12-11",
     "sex": "k",
     "conds": [
      "imm"
@@ -2330,14 +2330,14 @@
     "HPV (Gardasil 9) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Hep-B · Yakalama 2/3 [Gecikmiş]",
-    "3 Ocak 2027: Suçiçeği · I [Hekim kararı] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı. Canlı aşılar yapılmaz: BCG, OPA, KKK, suçiçeği, rotavirüs.",
-    "6 Ocak 2027: DaBT-İPA · Yakalama 2/3 [Gecikmiş]",
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Mart 2027: KKK · II [Hekim kararı] — Canlı aşılar yapılmaz: BCG, OPA, KKK, suçiçeği, rotavirüs.",
-    "28 Mart 2027: Hep-B · Yakalama 3/3 [Gecikmiş]",
-    "3 Nisan 2027: Suçiçeği · II [Hekim kararı] — Bakanlık yakalama programı 49–72. ay (72. ay dahil) içindir; daha büyük çocukta ikinci doz için hekiminize danışın (SPD iki doz önerir) Canlı aşılar yapılmaz: BCG, OPA, KKK, suçiçeği, rotavirüs.",
-    "6 Haziran 2027: OPA · II [Hekim kararı] — Canlı aşılar yapılmaz: BCG, OPA, KKK, suçiçeği, rotavirüs."
+    "8 Ocak 2027: Hep-B · Yakalama 2/3 [Gecikmiş]",
+    "8 Ocak 2027: Suçiçeği · I [Hekim kararı] — Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı. Canlı aşılar yapılmaz: BCG, OPA, KKK, suçiçeği, rotavirüs.",
+    "11 Ocak 2027: DaBT-İPA · Yakalama 2/3 [Gecikmiş]",
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Mart 2027: KKK · II [Hekim kararı] — Canlı aşılar yapılmaz: BCG, OPA, KKK, suçiçeği, rotavirüs.",
+    "2 Nisan 2027: Hep-B · Yakalama 3/3 [Gecikmiş]",
+    "8 Nisan 2027: Suçiçeği · II [Hekim kararı] — Bakanlık yakalama programı 49–72. ay (72. ay dahil) içindir; daha büyük çocukta ikinci doz için hekiminize danışın (SPD iki doz önerir) Canlı aşılar yapılmaz: BCG, OPA, KKK, suçiçeği, rotavirüs.",
+    "11 Haziran 2027: OPA · II [Hekim kararı] — Canlı aşılar yapılmaz: BCG, OPA, KKK, suçiçeği, rotavirüs."
    ],
    "uyarilar": [
     "Hekime başvurun. Seçtiğiniz durumlar nedeniyle “hekim kararı” yazan aşıları aile hekiminiz değerlendirmeden yaptırmayın.",
@@ -2360,7 +2360,7 @@
    "grup": "Pnömokok · çocuk",
    "vaka": "10 yaş, sağlıklı",
    "girdi": {
-    "dob": "2016-12-06",
+    "dob": "2016-12-11",
     "sex": "e",
     "bulk": "y"
    },
@@ -2374,9 +2374,9 @@
     "HPV (Gardasil 9) · 1. doz [Özel]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
-    "6 Haziran 2027: HPV (Gardasil 9) · 2. doz [Özel]",
-    "6 Aralık 2029: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
+    "11 Ocak 2027: Meningokok B (Bexsero) · 2. doz [Özel]",
+    "11 Haziran 2027: HPV (Gardasil 9) · 2. doz [Özel]",
+    "11 Aralık 2029: Td · 13 yaş rapeli [Rutin] — SPD, 13 yaşta Td yerine Tdab önerir"
    ],
    "uyarilar": [],
    "notlar": [],
@@ -2393,7 +2393,7 @@
    "grup": "Pnömokok · çocuk",
    "vaka": "27. haftada doğmuş, 1 aylık, 1100 g",
    "girdi": {
-    "dob": "2026-11-06",
+    "dob": "2026-11-11",
     "hb": "n",
     "bw": 1100,
     "bga": 27,
@@ -2411,14 +2411,14 @@
     "RSV (nirsevimab · Beyfortus) · Tek doz (1. RSV sezonu) [Antikor]"
    ],
    "sonraki": [
-    "6 Ocak 2027: DaBT-İPA-Hib-HepB · I [Rutin]",
-    "6 Ocak 2027: BCG · I · en erken [Hekim] — 27. haftada doğdu: düzeltilmiş 34. haftayı doldurmuş ve en az 2 aylık olmalı; bebek 2000 grama ulaşmış olmalı; tartıyla hekiminiz karar verir (Türk Neonatoloji Derneği 2026).",
-    "6 Ocak 2027: KPA · I [Rutin] — 28. hafta ve öncesinde doğan bebek ilk doz KPA ve karma aşıdan sonra hastanede 48–72 saat gözlemde tutulur (SPD prematüre önerileri). ",
-    "6 Ocak 2027: Rotavirüs (Rotarix) · 1. doz [Özel]",
-    "6 Mart 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
-    "6 Mart 2027: KPA · II [Rutin]",
-    "6 Mart 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
-    "6 Mayıs 2027: DaBT-İPA-Hib-HepB · III [Rutin]"
+    "11 Ocak 2027: DaBT-İPA-Hib-HepB · I [Rutin]",
+    "11 Ocak 2027: BCG · I · en erken [Hekim] — 27. haftada doğdu: düzeltilmiş 34. haftayı doldurmuş ve en az 2 aylık olmalı; bebek 2000 grama ulaşmış olmalı; tartıyla hekiminiz karar verir (Türk Neonatoloji Derneği 2026).",
+    "11 Ocak 2027: KPA · I [Rutin] — 28. hafta ve öncesinde doğan bebek ilk doz KPA ve karma aşıdan sonra hastanede 48–72 saat gözlemde tutulur (SPD prematüre önerileri). ",
+    "11 Ocak 2027: Rotavirüs (Rotarix) · 1. doz [Özel]",
+    "11 Mart 2027: DaBT-İPA-Hib-HepB · II [Rutin]",
+    "11 Mart 2027: KPA · II [Rutin]",
+    "11 Mart 2027: Rotavirüs (Rotarix) · 2. doz [Özel]",
+    "11 Mayıs 2027: DaBT-İPA-Hib-HepB · III [Rutin]"
    ],
    "uyarilar": [],
    "notlar": [],
@@ -2434,7 +2434,7 @@
    "grup": "Pnömokok · erişkin",
    "vaka": "40 yaş, koklear implant",
    "girdi": {
-    "dob": "1986-12-06",
+    "dob": "1986-12-11",
     "sex": "e",
     "adult": true,
     "conds": [
@@ -2457,10 +2457,10 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Suçiçeği · 1. doz [Önerilen] — Bağışıklık kanıtı (2 doz aşı kaydı, hekimin tanı koyduğu suçiçeği ya da zona, kanda IgG) yoksa 4–8 hafta arayla 2 doz (CDC/ACIP). Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "3 Şubat 2027: Suçiçeği · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "8 Ocak 2027: Suçiçeği · 1. doz [Önerilen] — Bağışıklık kanıtı (2 doz aşı kaydı, hekimin tanı koyduğu suçiçeği ya da zona, kanda IgG) yoksa 4–8 hafta arayla 2 doz (CDC/ACIP). Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "8 Şubat 2027: Suçiçeği · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [],
    "notlar": [
@@ -2479,7 +2479,7 @@
    "grup": "Pnömokok · erişkin",
    "vaka": "45 yaş, sigara, PCV13 + PPSV23 yapılmış",
    "girdi": {
-    "dob": "1981-12-06",
+    "dob": "1981-12-11",
     "sex": "e",
     "adult": true,
     "conds": [
@@ -2503,10 +2503,10 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "3 Ocak 2027: Suçiçeği · 1. doz [Önerilen] — Bağışıklık kanıtı (2 doz aşı kaydı, hekimin tanı koyduğu suçiçeği ya da zona, kanda IgG) yoksa 4–8 hafta arayla 2 doz (CDC/ACIP). Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "3 Şubat 2027: Suçiçeği · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "8 Ocak 2027: Suçiçeği · 1. doz [Önerilen] — Bağışıklık kanıtı (2 doz aşı kaydı, hekimin tanı koyduğu suçiçeği ya da zona, kanda IgG) yoksa 4–8 hafta arayla 2 doz (CDC/ACIP). Uygulama önerisi: KKK ile aynı gün yapılmaz (iki enjeksiyonlu canlı aşı), 4 hafta sonraya alındı.",
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "8 Şubat 2027: Suçiçeği · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [],
    "notlar": [
@@ -2526,7 +2526,7 @@
    "grup": "Pnömokok · erişkin",
    "vaka": "45 yaş, bağışıklık baskılanması, PCV13 + PPSV23 yapılmış",
    "girdi": {
-    "dob": "1981-12-06",
+    "dob": "1981-12-11",
     "sex": "e",
     "adult": true,
     "conds": [
@@ -2552,9 +2552,9 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Ocak 2027: Zona (Shingrix) · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Ocak 2027: Zona (Shingrix) · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [
     "Hekime başvurun. Seçtiğiniz durum için aşılardan önce aile hekiminizle görüşün."
@@ -2578,7 +2578,7 @@
    "grup": "Pnömokok · erişkin",
    "vaka": "30 yaş gebe, kronik hastalık",
    "girdi": {
-    "dob": "1996-12-06",
+    "dob": "1996-12-11",
     "sex": "k",
     "adult": true,
     "conds": [
@@ -2602,10 +2602,10 @@
     "Hepatit A (Havrix) · 1. doz [İsteğe bağlı]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "24 Ocak 2027: Tdab · Gebelik dozu [Önerilen] — Her gebelikte 1 doz; 27. haftada yapılır, şu an 20. hafta (CDC/ACIP).",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez",
-    "6 Haziran 2027: Hepatit A (Havrix) · 2. doz [İsteğe bağlı]"
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "29 Ocak 2027: Tdab · Gebelik dozu [Önerilen] — Her gebelikte 1 doz; 27. haftada yapılır, şu an 20. hafta (CDC/ACIP).",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez",
+    "11 Haziran 2027: Hepatit A (Havrix) · 2. doz [İsteğe bağlı]"
    ],
    "uyarilar": [
     "Hekime başvurun. Seçtiğiniz durum için aşılardan önce aile hekiminizle görüşün."
@@ -2628,7 +2628,7 @@
    "grup": "Pnömokok · erişkin",
    "vaka": "55 yaş, PCV20 yapılmış",
    "girdi": {
-    "dob": "1971-12-06",
+    "dob": "1971-12-11",
     "sex": "e",
     "adult": true,
     "marks": {
@@ -2649,9 +2649,9 @@
     "COVID-19 (güncel sezon aşısı) · Bu sezonun dozu [Önerilen]"
    ],
    "sonraki": [
-    "6 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
-    "6 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]",
-    "6 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
+    "11 Ocak 2027: Hepatit B · 2. doz [Önerilen]",
+    "11 Şubat 2027: Zona (Shingrix) · 2. doz [Önerilen]",
+    "11 Haziran 2027: Hepatit B · 3. doz [Önerilen] — Heplisav-B yapıldıysa bu doz gerekmez"
    ],
    "uyarilar": [],
    "notlar": [

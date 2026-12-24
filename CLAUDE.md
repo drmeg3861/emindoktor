@@ -56,6 +56,7 @@ Cloudflare Pages GitHub uygulaması yalnızca bu depoya yetkili.
 3. https://emindoktor.com/ahurapor/ açıp kontrol et.
 
 ## Bekleyenler
+- Ben kimim penceresi (24.12.2026, kullanıcı isteği): unvanın hemen yanında Instagram, TikTok (@emindoktorcom), YouTube logoları (`.who-soc`, yeni sekme; dar ekranda unvanın altına iner). Üst barda da "emindoktor" yazısının iki yanında üçer logo (`.tsoc`; sağdaki grup ekran okuyucuya kapalı). ≤700 px'te üst bar iki satır: saat + Ben kimim (kaydırınca gider), logolu marka satırı sabit. Logolar simple-icons (CC0) paketinden, satır içi SVG.
 - Sosyal medya (23.11.2026): YouTube @emindoktorcom, Instagram @emindoktorcom, Linktree linktr.ee/emindoktor — ana sayfa kartları + JSON-LD sameAs. Hipnoz video ve podcast listeleri sitede, YouTube bağlantılarıyla (20.11.2026 doğrulandı; YouTube Music değil).
 - Mümessil formu linki hazır olunca QR + uygulama içi "Eksik preparat mı var?" bağlantısı.
 - APK sürümü (aynı dosyalardan).

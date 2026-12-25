@@ -38,13 +38,13 @@ Cloudflare Pages GitHub uygulaması yalnızca bu depoya yetkili.
 - Sağlık kurulu: yetişkin enteral beslenme (SUT 4.2.8.A) branş şartı yok → 3 AH uzmanı kurulu ✓ (malnütrisyon: 3 ay, ≤1200 kcal; kanser/tüple beslenen: 6 ay). Kıvam artırıcı, hepatik formül, çocuk enteral AH ✕.
 - Mümessil formu: Google Form (Drive'da "AHU Rapor – Form Betiği"); gelen öneriler doğrudan uygulamaya yazılmaz, önce Medula'da doğrulanır.
 
-## Tema (28.11.2026, v3 "Varsity düzeni" — kullanıcı isteği, varsity.vc örnek alındı)
-- Ana sayfa bölümleri: üst bar (tarih/saat · logo · yeşil "Ben kimim?") → fotoğraf ızgaralı giriş (3×2 hücre, kaydırınca renk) → kaydırmayla toplanan ilgi alanı etiketleri + "Sağlığa geniş bir perspektiften bakmak" → görev yeri şeridi → Ben kimim metni + sayılar → yığılan alan kartları → filtreli araç/eğitim listesi (üzerine gelince yeşil + imleç etiketi) → sosyal ızgara → yayın kolajı → sarı abone bandı → büyük "emindoktor" yazılı alt bilgi.
-- Palet aynı: beyaz, sarı `#f9ba27`, yeşil `#7abe4a`, açık mavi `#d6f1fb`, turkuaz `#14b8b0`; metin `#0d1b2a`. Varsity'nin markası/görselleri/metni kullanılmaz.
-- Yazı: Marcellus (başlık, büyük harf) + Hanken Grotesk (metin/etiket). Türkçe büyük harfte (İ, Ğ, Ç) satır aralığı ≥1.0 tut.
-- Giriş fotoğrafı: `img/hero.webp` (1500 px) + `img/hero-780.webp` — kaynak `/mnt/project-files/emindoktor/ben-kimim/fotograf.webp`.
-- Ana sayfada yollar göreli (`img/...`, `ahurapor/`); `?onizleme` parametresi Ben kimim penceresinin kendiliğinden açılmasını kapatır (ekran görüntüsü için).
-- Alt sayfalar (AHU Rapor, döküntülü rehber) henüz v2 görünümünde. Döküntülü rehberde hastalık başına renkler içerik kodudur, korunur.
+## Tema (25.12.2026, v4 "Vadi" — kullanıcı isteği, mercury.com örnek alındı)
+- Ana sayfa bölümleri: saydam üst bar (Araçlar/Yayınlar/Aşı takvimi · 3 logo + emindoktor + 3 logo · sarı "Ben kimim?") → tam ekran Karadeniz vadisi manzarası, ortada başlık + cam düğmeler → koyu bölümde açılır araç listesi + yanda araç ekranı → kayan kurum adları → fotoğraflı söz kartı (3 söz) → açık zeminde 5 çalışma alanı kartı (satır içi SVG çizimler) + ilgi alanı etiketleri → beyaz zeminde açılır yayın listesi → sayılar → sosyal kartlar → gece manzaralı abone bandı → sütunlu alt bilgi (editör ve düzeltme satırları korunur).
+- Manzara tamamen kodla çizilir: `tools/manzara.py CIKTI` (numpy, scipy, Pillow; ~50 sn) → `img/manzara.webp`, `manzara-m.webp` (telefon), `manzara-gece.webp`. Mercury'nin logosu, metni, fotoğrafı, çizimi kullanılmaz.
+- Palet: gece `#0e1a21`, açık `#f1f4f1`, metin `#13222a`; vurgu sarı `#f9ba27`, yeşil `#7abe4a`, açık mavi `#d6f1fb`, turkuaz `#14b8b0`. Yazı: Host Grotesk (tek aile, ağırlık 450–550; büyük harf başlık yok).
+- Araç ekranlarındaki örnek veriler (aşı ayları, statin sınırları, ICD-10) alt sayfalardan alınmıştır; o sayfalar değişirse `index.html` içindeki `.scr` blokları da güncellenir.
+- `?onizleme` parametresi Ben kimim penceresinin kendiliğinden açılmasını kapatır. Yollar göreli.
+- Alt sayfalar (Aşı takvimi, AHU Rapor, döküntülü rehber) henüz eski görünümlerinde. Döküntülü rehberde hastalık başına renkler içerik kodudur, korunur.
 - Logo: `img/logo-kalp.webp`; favicon `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`.
 
 ## Güncelleme akışı
@@ -56,7 +56,7 @@ Cloudflare Pages GitHub uygulaması yalnızca bu depoya yetkili.
 3. https://emindoktor.com/ahurapor/ açıp kontrol et.
 
 ## Bekleyenler
-- Ben kimim penceresi (24.12.2026, kullanıcı isteği): unvanın hemen yanında Instagram, TikTok (@emindoktorcom), YouTube logoları (`.who-soc`, yeni sekme; dar ekranda unvanın altına iner). Üst barda da "emindoktor" yazısının iki yanında üçer logo (`.tsoc`; sağdaki grup ekran okuyucuya kapalı). ≤700 px'te üst bar iki satır: saat + Ben kimim (kaydırınca gider), logolu marka satırı sabit. Logolar simple-icons (CC0) paketinden, satır içi SVG.
+- Ben kimim penceresi (24.12.2026, kullanıcı isteği): unvanın hemen yanında Instagram, TikTok (@emindoktorcom), YouTube logoları (`.who-soc`, yeni sekme; dar ekranda unvanın altına iner). Üst barda da "emindoktor" yazısının iki yanında üçer logo (`.tsoc`; sağdaki grup ekran okuyucuya kapalı). ≤700 px'te üst bar iki satır: Araçlar/Yayınlar + Ben kimim (kaydırınca gider), logolu marka satırı sabit. Logolar simple-icons (CC0) paketinden, satır içi SVG.
 - Sosyal medya (23.11.2026): YouTube @emindoktorcom, Instagram @emindoktorcom, Linktree linktr.ee/emindoktor — ana sayfa kartları + JSON-LD sameAs. Hipnoz video ve podcast listeleri sitede, YouTube bağlantılarıyla (20.11.2026 doğrulandı; YouTube Music değil).
 - Mümessil formu linki hazır olunca QR + uygulama içi "Eksik preparat mı var?" bağlantısı.
 - APK sürümü (aynı dosyalardan).

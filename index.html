@@ -579,7 +579,7 @@ details summary{cursor:pointer;font-weight:500;padding:14px 0;color:var(--tqd)}
     </details>
     <div class="who-foot">
       <a href="https://orcid.org/0000-0001-9587-4496" target="_blank" rel="noopener">ORCID · 0000-0001-9587-4496 ↗</a>
-      <button type="button" class="who-go" id="whoGo">Siteye geç</button>
+      <button type="button" class="who-go" id="whoGo">Kapat</button>
     </div>
   </div>
 </dialog>
@@ -595,15 +595,17 @@ details summary{cursor:pointer;font-weight:500;padding:14px 0;color:var(--tqd)}
   tick();setInterval(tick,20000);
 
   /* Ben kimim penceresi */
-  var d=document.getElementById('who'),KEY='whoSeen';
+  var d=document.getElementById('who');
   if(d&&typeof d.showModal==='function'){
     var open=function(){if(!d.open)d.showModal()},close=function(){if(d.open)d.close()};
     $('[data-who]').forEach(function(b){b.addEventListener('click',open)});
     document.getElementById('whoX').addEventListener('click',close);
     document.getElementById('whoGo').addEventListener('click',close);
     d.addEventListener('click',function(e){if(e.target===d)close()});
-    var seen=false;try{seen=sessionStorage.getItem(KEY)==='1';sessionStorage.setItem(KEY,'1')}catch(e){}
-    if(!seen&&!/[?&]onizleme/.test(location.search))setTimeout(open,500);
+    /* kendiliğinden açılmaz; alt sayfalardaki "Ben kimim?" düğmesi ../#ben-kimim ile açar */
+    var hash=function(){if(location.hash==='#ben-kimim')open()};
+    addEventListener('hashchange',hash);hash();
+    d.addEventListener('close',function(){if(location.hash==='#ben-kimim')history.replaceState(null,'',location.pathname+location.search)});
   }
 
   /* açılır listeler: biri açılınca diğeri kapanır, yandaki görsel değişir */

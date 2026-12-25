@@ -7,3 +7,8 @@
 
 /asi-takvimi/denetim/*
   X-Robots-Tag: noindex, nofollow
+
+# fotoğraflar değişmez; biri değişirse dosya adı da değiştirilir
+/dokuntulu-hastaliklar/foto/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000

@@ -43,8 +43,10 @@ Cloudflare Pages GitHub uygulaması yalnızca bu depoya yetkili.
 - Manzara tamamen kodla çizilir: `tools/manzara.py CIKTI` (numpy, scipy, Pillow; ~50 sn) → `img/manzara.webp`, `manzara-m.webp` (telefon), `manzara-gece.webp`. Mercury'nin logosu, metni, fotoğrafı, çizimi kullanılmaz.
 - Palet: gece `#0e1a21`, açık `#f1f4f1`, metin `#13222a`; vurgu sarı `#f9ba27`, yeşil `#7abe4a`, açık mavi `#d6f1fb`, turkuaz `#14b8b0`. Yazı: Host Grotesk (tek aile, ağırlık 450–550; büyük harf başlık yok).
 - Araç ekranlarındaki örnek veriler (aşı ayları, statin sınırları, ICD-10) alt sayfalardan alınmıştır; o sayfalar değişirse `index.html` içindeki `.scr` blokları da güncellenir.
-- `?onizleme` parametresi Ben kimim penceresinin kendiliğinden açılmasını kapatır. Yollar göreli.
-- Alt sayfalar (Aşı takvimi, AHU Rapor, döküntülü rehber) henüz eski görünümlerinde. Döküntülü rehberde hastalık başına renkler içerik kodudur, korunur.
+- Ben kimim penceresi kendiliğinden açılmaz (25.12.2026, kullanıcı isteği); düğmelerle ya da `/#ben-kimim` adresiyle açılır, alt sayfalar bu adresi kullanır. Yollar göreli.
+- Alt sayfalar (Aşı takvimi, AHU Rapor, döküntülü rehber) 25.12.2026'da aynı görünüme geçti. Ortak üst bar, gece manzaralı giriş ve alt bilgi: `alt-sayfa.css` (`s-` önekli sınıflar; ana sayfadaki .top/.foot ile aynı ölçüler, biri değişirse diğeri de). Logolar `img/sosyal.svg`. Üst bar alt sayfalarda sabit değil: rehberde arama + içindekiler, AHU'da arama kutusu, aşıda bölüm gezgini sabit. AHU koyu modu destekler; kaynak künyeli açılış ekranı korunur.
+- Döküntülü rehberde hastalık başına renkler (`--c`) içerik kodudur, korunur. Fotoğraflar `dokuntulu-hastaliklar/foto/<hastalık>-<sıra>.jpg` (93 dosya, özgün JPEG baytları; `D.foto[..].src` göreli yol). Sayfaya base64 gömülmez; yeni fotoğraf dosya olarak eklenir, değişen fotoğrafa yeni ad verilir (30 gün önbellek, `_headers`).
+- Aşı takvimi yazdırma kuralları (`@media print`) eski ölçüleri korur: takvim 5, plan 2, hekim formu 2 sayfa; görünüm değişince sayfa sayısına bakılır.
 - Logo: `img/logo-kalp.webp`; favicon `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`.
 
 ## Güncelleme akışı

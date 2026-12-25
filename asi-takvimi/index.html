@@ -12,95 +12,76 @@
 <meta property="og:url" content="https://emindoktor.com/asi-takvimi/">
 <meta property="og:image" content="https://emindoktor.com/img/emin-goktepe.webp">
 <meta property="og:locale" content="tr_TR">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalWebPage","name":"Ulusal Çocukluk Dönemi Aşılama Takvimi (2026)","inLanguage":"tr","url":"https://emindoktor.com/asi-takvimi/","lastReviewed":"2026-12-05","dateModified":"2026-12-05","audience":{"@type":"Audience","audienceType":"Ebeveynler ve hekimler"},"isBasedOn":"https://dosyaism.saglik.gov.tr/Eklenti/284982/0/ek2026-ulusal-cocukluk-donemi-asilama-takvimipdf.pdf","author":{"@type":"Person","name":"Muhammed Emin Göktepe","honorificPrefix":"Dr. Öğr. Üyesi","url":"https://emindoktor.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalWebPage","name":"Ulusal Çocukluk Dönemi Aşılama Takvimi (2026)","inLanguage":"tr","url":"https://emindoktor.com/asi-takvimi/","lastReviewed":"2026-12-05","dateModified":"2026-12-25","audience":{"@type":"Audience","audienceType":"Ebeveynler ve hekimler"},"isBasedOn":"https://dosyaism.saglik.gov.tr/Eklenti/284982/0/ek2026-ulusal-cocukluk-donemi-asilama-takvimipdf.pdf","author":{"@type":"Person","name":"Muhammed Emin Göktepe","honorificPrefix":"Dr. Öğr. Üyesi","url":"https://emindoktor.com/"}}</script>
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F9BA27">
+<meta name="theme-color" content="#0e1a21">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../alt-sayfa.css">
 <style>
 :root{
-  --ink:#0d1b2a;--mute:#5b6b78;--soft:#a3adb5;--white:#fff;--paper:#f4f6f5;--line:#d9dfe2;
-  --sun:#f9ba27;--leaf:#7abe4a;--sky:#d6f1fb;--tq:#14b8b0;--tqd:#0a7470;--sun2:#fde3a3;--leaf2:#cfe8b8;
-  --serif:"Marcellus","Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
-  --hh:70px;--gut:16px;--pad:6%;
+  --ink:#13222a;--mute:#53656c;--soft:#8c9ba0;--white:#fbfcfb;--paper:#f1f4f1;--line:#d5dcd8;--edge:#b4c0bb;
+  --sun:#f9ba27;--leaf:#7abe4a;--sky:#d6f1fb;--tq:#14b8b0;--tqd:#0a6d69;--sun2:#fbe7b4;--leaf2:#dcedcb;--tq2:#cfeeeb;
+  --serif:var(--sans);
+  --hh:0px;--wrapx:max(24px,calc(50% - 560px));--gut:var(--wrapx);--pad:var(--wrapx);--r:12px;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 56px)}
-body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.55 var(--sans)}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:clip}
 a{color:inherit}
 img{display:block;max-width:100%}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--tq);outline-offset:3px}
+:focus-visible{outline:2px solid var(--tqd);outline-offset:3px;border-radius:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.k{font:500 13px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.k{font:500 14.5px/1.2 var(--sans);}
 
-/* üst bar */
-.top{position:sticky;top:0;z-index:50;height:var(--hh);background:var(--white);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--gut)}
-.back{justify-self:start;text-decoration:none;font:500 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;display:inline-flex;gap:10px;padding:10px 0}
-.back:hover{color:var(--tqd)}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 30px/1 var(--serif);letter-spacing:.02em;text-transform:uppercase}
-.mark img{width:22px;height:auto}
-.cta{justify-self:end;appearance:none;border:0;cursor:pointer;background:var(--leaf);color:var(--ink);font:500 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:13px 20px;transition:background .2s}
-.cta:hover{background:var(--sun)}
-
-/* giriş: ızgaralı sarı pano */
-.intro{position:relative;margin:0 var(--gut);background:var(--sun);min-height:min(78svh,720px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr auto;overflow:hidden}
-.intro::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(33.333% - .5px),rgba(13,27,42,.28) calc(33.333% - .5px),rgba(13,27,42,.28) calc(33.333% + .5px),transparent calc(33.333% + .5px),transparent calc(66.666% - .5px),rgba(13,27,42,.28) calc(66.666% - .5px),rgba(13,27,42,.28) calc(66.666% + .5px),transparent calc(66.666% + .5px))}
-.intro>*{position:relative}
-.i-ey{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;padding:22px 24px;border-bottom:1px solid rgba(13,27,42,.28)}
-.intro h1{grid-column:1/-1;align-self:center;margin:0;padding:40px 24px;font:400 clamp(64px,13.5vw,232px)/.86 var(--serif);text-transform:uppercase;letter-spacing:-.015em}
-.intro h1 span{display:block;padding-left:33.333%}
-.intro h1 em{font-style:normal;display:inline-block;background:var(--ink);color:var(--sun);font-size:.36em;line-height:1;padding:.14em .22em .1em;vertical-align:top;margin:.12em 0 0 .18em;letter-spacing:0}
-.hcta{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px}
-.hcta:hover{color:var(--tqd);border-color:var(--tqd)}
-.i-ft{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(13,27,42,.28)}
-.i-ft>div{padding:18px 24px 22px}
-.i-ft p{margin:0;font:500 15px/1.4 var(--sans)}
-.i-ft .k{display:block;margin-bottom:8px;color:rgba(13,27,42,.7)}
-.byline{margin:0 var(--gut);padding:12px 24px;display:flex;flex-wrap:wrap;gap:6px 26px;font:400 14px/1.5 var(--sans);border-bottom:1px solid var(--line)}
-.byline b{font-weight:600}
-.byline a{color:inherit;text-underline-offset:3px}
+.byline{margin:0 var(--gut);padding:18px 0;display:flex;flex-wrap:wrap;gap:6px 26px;font:400 15px/1.5 var(--sans);color:var(--mute);border-bottom:1px solid var(--line)}
+.byline b{font-weight:550;color:var(--ink)}
+.byline a{color:var(--ink);text-underline-offset:3px}
 .byline a:hover{color:var(--tqd)}
 
 /* sayılar */
-.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:0 var(--gut);border-bottom:1px solid var(--ink)}
-.nums div{padding:28px 24px 26px;border-right:1px solid var(--line)}
-.nums div:last-child{border-right:0}
-.nums b{display:block;font:400 clamp(44px,5vw,76px)/1 var(--serif)}
-.nums span{display:block;margin-top:10px;font:500 12px/1.35 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:0 var(--gut);padding:34px 0 30px}
+.nums div{padding:0 20px;border-left:1px solid var(--line)}
+.nums div:last-child{border-left:1px solid var(--line)}
+.nums div:first-child{padding-left:0;border-left:0}
+.nums b{display:block;font:450 clamp(44px,5vw,76px)/1 var(--sans);letter-spacing:-.02em}
+.nums span{display:block;margin-top:10px;font:500 14px/1.35 var(--sans);color:var(--mute)}
 
 /* bölüm gezgini */
-.jump{position:sticky;top:var(--hh);z-index:40;background:var(--white);display:flex;gap:28px;align-items:center;border-bottom:1px solid var(--line);padding:0 var(--pad);height:56px;overflow-x:auto;scrollbar-width:none}
+.jump{position:sticky;top:0;z-index:40;background:rgba(251,252,251,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;gap:6px;align-items:center;box-shadow:0 1px 0 var(--line);padding:0 var(--pad);height:60px;overflow-x:auto;scrollbar-width:none}
 .jump::-webkit-scrollbar{display:none}
-.jump span{color:var(--mute);white-space:nowrap}
-.jump a{text-decoration:none;white-space:nowrap;font:500 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:6px 0;border-bottom:1px solid transparent}
-.jump a:hover,.jump a.on{border-bottom-color:var(--ink)}
+.jump span{color:var(--mute);white-space:nowrap;margin-right:10px}
+.jump a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;text-decoration:none;white-space:nowrap;font:500 15.5px/1 var(--sans)}
+.jump a:hover{background:var(--paper)}
+.jump a.on{background:var(--ink);color:var(--white)}
 
 /* yenilik bandı */
-.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0;margin:56px var(--gut) 0;background:var(--ink);color:var(--white)}
-.news .tag{background:var(--tq);color:var(--ink);padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
-.news .tag b{font:400 clamp(34px,3.6vw,56px)/.95 var(--serif);text-transform:uppercase}
-.news ul{list-style:none;margin:0;padding:10px 24px}
-.news li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);margin:44px var(--gut) 0;border-radius:var(--r);background:var(--night2);color:var(--ice)}
+.news .tag{padding:30px 28px;display:flex;flex-direction:column;gap:12px;}
+.news .tag b{font:450 clamp(26px,2.5vw,34px)/1.14 var(--sans);letter-spacing:-.022em}
+.news .tag .k{color:var(--fog)}
+.news ul{list-style:none;margin:0;padding:14px 28px 14px 0}
+.news li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--hair)}
 .news li:last-child{border-bottom:0}
 .news li .k{color:var(--sun);padding-top:4px}
 .news li p{margin:0;font-size:17px;line-height:1.45}
 .news li strong{color:var(--sun);font-weight:600}
 
 /* bölüm başlıkları */
-.sec{padding:110px 0 0}
-.sec>header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end;padding:0 var(--pad) 34px}
-.sec h2{margin:0;font:400 clamp(40px,5vw,80px)/1 var(--serif);text-transform:uppercase}
-.sec>header p{margin:0;max-width:440px;justify-self:end;font:500 14px/1.5 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.sec{padding:clamp(70px,8vw,116px) 0 0}
+.sec>header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:end;padding:0 var(--pad) 34px}
+.sec h2{margin:0;font:450 clamp(31px,3.6vw,50px)/1.08 var(--sans);letter-spacing:-.025em;text-wrap:balance}
+.sec>header p{margin:0;max-width:34em;justify-self:end;font:400 16px/1.5 var(--sans);color:var(--mute)}
 
 /* gösterim anahtarı */
-.legend{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;padding:18px var(--pad);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.legend span{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
-.legend i{width:26px;height:16px;display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 var(--pad);padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:10px;font:500 14.5px/1 var(--sans);}
+.legend i{width:22px;height:16px;border-radius:5px;display:inline-block}
 .legend .p i{background:var(--sun)}.legend .r i{background:var(--leaf)}.legend .e i{background:var(--tq)}
 .legend .n i{background:var(--white);box-shadow:inset 0 0 0 2px var(--ink)}
 
@@ -108,25 +89,25 @@ button,input{font:inherit;color:inherit}
 .tw{overflow-x:auto;padding:0 var(--pad);-webkit-overflow-scrolling:touch}
 table.tk{width:100%;min-width:980px;border-collapse:collapse;table-layout:fixed}
 .tk th,.tk td{border-bottom:1px solid var(--line);padding:0;text-align:center;vertical-align:middle}
-.tk thead th{padding:22px 4px 16px;border-bottom:1px solid var(--ink);font-weight:400}
-.tk thead th b{display:block;font:400 34px/1 var(--serif)}
-.tk thead th b.w{font-size:20px;text-transform:uppercase;padding-top:6px}
-.tk thead th small{display:block;margin-top:6px;font:500 11px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.tk thead th{padding:22px 4px 14px;border-bottom:1px solid var(--edge);font-weight:400}
+.tk thead th b{display:block;font:450 34px/1 var(--sans);letter-spacing:-.02em}
+.tk thead th b.w{font-size:20px;padding-top:6px}
+.tk thead th small{display:block;margin-top:6px;font:500 14px/1 var(--sans);color:var(--mute)}
 .tk th.vx{width:250px;text-align:left;padding:16px 16px 16px 0}
-.tk thead th.vx{font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);vertical-align:bottom}
+.tk thead th.vx{font:500 14px/1 var(--sans);color:var(--mute);vertical-align:bottom}
 .tk tbody th.vx b{display:block;font:600 17px/1.2 var(--sans)}
-.tk tbody th.vx small{display:block;margin-top:4px;font:400 13px/1.35 var(--sans);color:var(--mute)}
+.tk tbody th.vx small{display:block;margin-top:4px;font:400 14.5px/1.35 var(--sans);color:var(--mute)}
 .tk td{height:74px;padding:8px 4px}
-.tk td.o i{display:block;width:5px;height:5px;margin:auto;background:var(--line)}
+.tk td.o i{display:block;width:5px;height:5px;margin:auto;border-radius:50%;background:var(--line)}
 .tk tbody tr{transition:background .15s}
 .tk tbody tr:hover{background:var(--paper)}
-.ds{display:flex;align-items:center;justify-content:center;height:46px;font:500 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;position:relative}
-.ds.p{background:var(--sun);font:400 22px/1 var(--serif);letter-spacing:.04em}
+.ds{display:flex;align-items:center;justify-content:center;height:46px;border-radius:9px;font:500 15px/1 var(--sans);position:relative}
+.ds.p{background:var(--sun);font:450 22px/1 var(--sans);letter-spacing:-.02em;}
 .ds.r{background:var(--leaf)}
 .ds.e{background:var(--tq)}
 .ds.n{box-shadow:inset 0 0 0 3px var(--ink)}
-.ds.n::after{content:"Yeni";position:absolute;top:-9px;right:-2px;background:var(--ink);color:var(--sun);font:500 10px/1 var(--sans);letter-spacing:.08em;padding:3px 5px}
-.tnote{padding:16px var(--pad) 0;margin:0;color:var(--mute);font-size:14px}
+.ds.n::after{content:"Yeni";position:absolute;top:-9px;right:-2px;background:var(--ink);color:var(--sun);font:500 14px/1 var(--sans);padding:3px 6px;border-radius:99px}
+.tnote{padding:16px var(--pad) 0;margin:0;color:var(--mute);font-size:15px}
 
 /* yaşa göre + hesaplayıcı */
 .calc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin:0 var(--pad);padding:26px 28px;background:var(--sky)}
@@ -135,93 +116,95 @@ table.tk{width:100%;min-width:980px;border-collapse:collapse;table-layout:fixed}
 .calc p{margin:0;font-size:15px;line-height:1.45;max-width:560px}
 .calc .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .calc input{appearance:none;border:0;border-bottom:2px solid var(--ink);background:var(--white);padding:12px 14px;font:500 18px/1 var(--sans);min-width:200px;border-radius:0}
-.calc button{appearance:none;border:0;cursor:pointer;background:transparent;box-shadow:inset 0 0 0 1px var(--ink);font:500 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:15px 16px}
+.calc button{appearance:none;border:0;cursor:pointer;background:transparent;box-shadow:inset 0 0 0 1px var(--edge);font:500 14.5px/1 var(--sans);padding:15px 16px}
 .calc button:hover{background:var(--white)}
-.stops{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
-.stop{display:grid;grid-template-columns:220px minmax(0,1fr);gap:30px;align-items:center;padding:26px var(--pad);border-bottom:1px solid var(--line);transition:background .2s}
-.stop:hover{background:var(--paper)}
-.age b{display:block;font:400 56px/1 var(--serif);text-transform:uppercase}
-.age small{display:block;margin-top:6px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.stops{list-style:none;margin:0 var(--pad);padding:0;border-top:1px solid var(--line)}
+.stop{display:grid;grid-template-columns:200px minmax(0,1fr);gap:30px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.age b{display:block;font:450 40px/1 var(--sans);letter-spacing:-.025em}
+.age small{display:block;margin-top:6px;font:500 14px/1 var(--sans);color:var(--mute)}
 .vl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.vl li{display:inline-flex;align-items:stretch;font:500 14px/1 var(--sans)}
-.vl li b{font-weight:600;background:var(--white);box-shadow:inset 0 0 0 1px var(--ink);padding:11px 12px}
-.vl li span{padding:11px 12px;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+.vl li{border-radius:9px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--edge);display:inline-flex;align-items:stretch;font:500 15px/1 var(--sans)}
+.vl li b{font-weight:550;padding:11px 12px}
+.vl li span{padding:11px 12px;font-size:14.5px}
 .vl li.p span{background:var(--sun)}.vl li.r span{background:var(--leaf)}.vl li.e span{background:var(--tq)}
 .vl li.n b::after{content:" · yeni";color:var(--tqd);font-weight:500}
-.when{justify-self:end;text-align:right;font:500 13px/1.35 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.when strong{display:block;font:400 24px/1.1 var(--serif);letter-spacing:0;color:var(--ink);text-transform:none}
-.stop.past{background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(13,27,42,.035) 14px 15px)}
+.when{justify-self:end;text-align:right;font:500 14.5px/1.35 var(--sans);color:var(--mute)}
+.when strong{display:block;font:450 24px/1.1 var(--sans);letter-spacing:-.02em;color:var(--ink);}
+.stop.past{background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(19,34,42,.035) 14px 15px)}
 .stop.past .age b,.stop.past .vl{opacity:.55}
 .stop.next{background:var(--leaf2)}
 .stop.next .when{color:var(--ink)}
 
 /* erişkin */
-.pntr{margin:0 var(--gut);border:1px solid var(--line);border-top:0;background:var(--white)}
-.pntr-h{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:end;padding:22px 24px;background:var(--tq);color:var(--ink)}
-.pntr-h .k{font:500 13px/1 var(--sans)}.pntr-h h3{margin:0;font:400 clamp(26px,2.4vw,38px)/1.05 var(--serif);text-transform:uppercase}.pntr-h p{margin:0;font:400 14px/1.5 var(--sans)}
+.pntr{margin:16px var(--gut) 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--white)}
+.pntr-h>.k{display:none}
+.pntr-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:end;padding:22px 24px;background:var(--tq2);color:var(--ink)}
+.pntr-h .k{font:500 14.5px/1 var(--sans)}.pntr-h h3{margin:0;font:450 clamp(26px,2.4vw,38px)/1.05 var(--sans);letter-spacing:-.02em;}.pntr-h p{margin:0;font:400 15px/1.5 var(--sans)}
 .pntr-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.pntr-b>div{padding:22px 24px}.pntr-b>div+div{border-left:1px solid var(--line)}
-.pntr .lb{display:block;font:500 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin:4px 0 8px}
+.pntr .lb{display:block;font:550 16px/1.3 var(--sans);color:var(--tqd);margin:4px 0 8px}
 .pntr ul{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid var(--line)}.pntr ul li{padding:10px 0;border-bottom:1px solid var(--line);font:600 15px/1.35 var(--sans)}
-.pntr ul small{display:block;font-weight:400;font-size:14px;line-height:1.5;color:rgba(13,27,42,.78);margin-top:2px}
-.pn-s{margin:0 0 12px;font:400 14px/1.5 var(--sans)}
+.pntr ul small{display:block;font-weight:400;font-size:15px;line-height:1.5;color:rgba(19,34,42,.78);margin-top:2px}
+.pn-s{margin:0 0 12px;font:400 15px/1.5 var(--sans)}
 .flow{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.flow li{padding:12px 0;border-bottom:1px solid var(--line)}
-.flow li>b{display:block;font:600 14px/1.35 var(--sans);margin-bottom:8px}
+.flow li>b{display:block;font:600 15px/1.35 var(--sans);margin-bottom:8px}
 .flow .ch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
-.flow em{font-style:normal;font:600 14px/1 var(--sans);padding:7px 10px;background:var(--sun2);border:1px solid var(--sun)}
-.flow i{font-style:normal;font:500 12px/1.3 var(--sans);color:var(--tqd);display:inline-flex;align-items:center;gap:6px}
+.flow em{border-radius:8px;font-style:normal;font:600 15px/1 var(--sans);padding:7px 10px;background:var(--sun2);border:1px solid var(--sun)}
+.flow i{font-style:normal;font:500 14px/1.3 var(--sans);color:var(--tqd);display:inline-flex;align-items:center;gap:6px}
 .flow i::before{content:"→";font-size:18px;color:var(--tq);font-weight:700}
 @media (max-width:760px){.pntr-h{grid-template-columns:1fr;gap:8px;padding:18px 16px}.pntr-b{grid-template-columns:1fr}.pntr-b>div{padding:18px 16px}.pntr-b>div+div{border-left:0;border-top:1px solid var(--line)}}
-.pnx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 var(--gut);border:1px solid var(--line);border-top:0}
+.pnx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:16px var(--gut) 0;border-radius:var(--r);background:var(--paper)}
 .pnx>div{padding:22px 24px;font:400 15px/1.6 var(--sans)}.pnx>div+div{border-left:1px solid var(--line)}
-.pnx b{display:block;font:500 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}.pnx p{margin:0 0 12px}
-.pnx b.in{display:inline;font:600 15px/1.6 var(--sans);letter-spacing:0;text-transform:none;margin:0 6px 0 0}
+.pnx b{display:block;font:550 17px/1.3 var(--sans);margin-bottom:10px}.pnx p{margin:0 0 12px}
+.pnx b.in{display:inline;font:600 15px/1.6 var(--sans);margin:0 6px 0 0}
 @media (max-width:760px){.pnx{grid-template-columns:1fr}.pnx>div+div{border-left:0;border-top:1px solid var(--line)}.pnx>div{padding:18px 16px}}
-.adult{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 var(--gut)}
-.adult article{background:var(--b);color:var(--ink);padding:24px 24px 28px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
-.adult h3{margin:0;font:400 clamp(28px,2.6vw,42px)/1.02 var(--serif);text-transform:uppercase}
-.adult ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(13,27,42,.35)}
-.adult li{padding:11px 0;border-bottom:1px solid rgba(13,27,42,.2);font:600 16px/1.3 var(--sans)}
-.adult li small{display:block;font-weight:400;font-size:14px;color:var(--ink)}
+.adult{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 var(--gut)}
+.adult article{background:var(--b);color:var(--ink);border-radius:var(--r);padding:22px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.adult article>.k{display:none}
+.adult h3{margin:0;font:500 22px/1.2 var(--sans);letter-spacing:-.018em}
+.adult ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(19,34,42,.2)}
+.adult li{padding:11px 0;border-bottom:1px solid rgba(19,34,42,.2);font:600 16px/1.3 var(--sans)}
+.adult li small{display:block;font-weight:400;font-size:15px;color:var(--ink)}
 
 /* kısaltmalar */
 .abbr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:60px;margin:0;padding:0 var(--pad)}
 .abbr div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
-.abbr dt{font:400 22px/1.2 var(--serif)}
+.abbr dt{font:450 22px/1.2 var(--sans);letter-spacing:-.02em}
 .abbr dd{margin:0;font-size:16px;line-height:1.45}
 
 /* kaynak */
-.src{margin:110px var(--gut) 0;background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
-.src>div{padding:40px 24px}
-.src h2{margin:0;font:400 clamp(36px,3.8vw,60px)/1 var(--serif);text-transform:uppercase}
+.src{margin:clamp(70px,8vw,116px) 0 0;padding:0 var(--gut);background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 40px}
+.src>div{padding:clamp(48px,6vw,80px) 0}
+.src h2{margin:10px 0 0;font:450 clamp(28px,3.2vw,42px)/1.1 var(--sans);letter-spacing:-.025em}
 .src ol{list-style:none;margin:0;padding:0;counter-reset:s}
 .src li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
-.src li::before{content:counter(s,decimal-leading-zero);font:400 20px/1.3 var(--serif);color:var(--tqd)}
+.src li::before{content:counter(s,decimal-leading-zero);font:450 20px/1.3 var(--sans);letter-spacing:-.02em;color:var(--tqd)}
 .src li a{font-weight:600;text-decoration-color:var(--tq);text-underline-offset:3px}
-.src li small{grid-column:2;color:var(--mute);font-size:14px}
-.src .warn{margin:24px 0 0;padding:18px 20px;background:var(--white);border-left:6px solid var(--sun);font-size:15px;line-height:1.5}
+.src li small{grid-column:2;color:var(--mute);font-size:15px}
+.src .warn{margin:24px 0 0;padding:18px 20px;background:var(--white);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);font-size:15px;line-height:1.5}
 
 
 /* kişisel plan sihirbazı */
-.wz{margin:0 var(--pad);border:1px solid var(--ink)}
-.wz-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--ink)}
-.wz-steps li{padding:16px 18px;border-right:1px solid var(--line);font:500 12.5px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:center}
-.wz-steps li:last-child{border-right:0}
-.wz-steps b{font:400 26px/1 var(--serif);color:var(--soft)}
-.wz-steps li.on{background:var(--sun);color:var(--ink)}
+.wz{margin:0 var(--pad);border-radius:16px;overflow:hidden;background:var(--white);box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(14,26,33,.09)}
+.wz-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--paper);border-bottom:1px solid var(--line)}
+.wz-steps li{padding:16px 20px;font:500 14.5px/1.2 var(--sans);color:var(--mute);display:flex;gap:10px;align-items:center}
+.wz-steps b{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px var(--edge);font:500 16px/1 var(--sans);color:var(--mute)}
+.wz-steps li.on{color:var(--ink);font-weight:550}
+.wz-steps li.on b{background:var(--sun);box-shadow:none}
+.wz-steps li.ok b{background:var(--leaf2);box-shadow:none}
 .wz-steps li.on b,.wz-steps li.ok b{color:var(--ink)}
 .wz-steps li.ok{color:var(--ink)}
-.wz-pane{padding:30px 28px 32px}
+.wz-pane{padding:34px 32px 32px}
 .wz-pane[hidden],.fld[hidden],.kids[hidden]{display:none}
-.wz h3{margin:0 0 6px;font:400 clamp(26px,2.6vw,38px)/1.05 var(--serif);text-transform:uppercase}
+.wz h3{margin:0 0 8px;font:450 clamp(26px,2.6vw,36px)/1.12 var(--sans);letter-spacing:-.022em}
 .wz .lead{margin:0 0 24px;max-width:720px;color:var(--mute);font-size:16px}
 .wz-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:34px}
 .fld{display:block;margin-bottom:22px}
 .fld>.k{display:block;margin-bottom:10px}
-.fld input[type=date],.fld input[type=number]{appearance:none;border:0;border-bottom:2px solid var(--ink);background:var(--paper);padding:12px 14px;font:500 18px/1 var(--sans);width:100%;max-width:280px;border-radius:0}
-.fld .age{display:block;margin-top:8px;font:400 22px/1.1 var(--serif)}
+.fld input[type=date],.fld input[type=number]{appearance:none;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--edge);background:var(--white);min-height:52px;padding:12px 16px;font:500 18px/1 var(--sans);width:100%;max-width:300px}
+.fld .age{display:block;margin-top:8px;font:450 22px/1.1 var(--sans);letter-spacing:-.02em}
 .seg{display:inline-flex;flex-wrap:wrap;gap:6px}
-.seg button,.opt{appearance:none;border:0;cursor:pointer;background:var(--white);box-shadow:inset 0 0 0 1px var(--ink);font:500 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:12px 14px;transition:background .15s}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--sun)}
+.seg button,.opt{appearance:none;border:0;cursor:pointer;background:var(--white);box-shadow:inset 0 0 0 1px var(--edge);font:500 15.5px/1 var(--sans);min-height:44px;padding:0 17px;border-radius:99px;transition:background .15s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
 .seg button:hover{background:var(--sun2)}
 .seg button[aria-pressed="true"]:hover{background:var(--ink)}
 .seg button.add[aria-pressed="true"],.seg button.add[aria-pressed="true"]:hover{background:var(--leaf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--leaf)}
@@ -231,184 +214,182 @@ table.tk{width:100%;min-width:980px;border-collapse:collapse;table-layout:fixed}
 .conds label:hover{background:var(--paper)}
 .conds input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink)}
 .conds span{font-size:15.5px;line-height:1.4}
-.conds em{font:500 10.5px/1 var(--sans);font-style:normal;letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;white-space:nowrap;margin-top:2px}
+.conds em{font:500 14px/1 var(--sans);font-style:normal;padding:5px 10px;border-radius:99px;white-space:nowrap;margin-top:1px}
 .lv-kesin{background:var(--ink);color:var(--sun)}
 .lv-onlem,.lv-ertele{background:var(--sun2)}
 .lv-bilgi{background:var(--sky)}
 .cgrp{margin:22px 0 8px}
-details.fc{margin-top:18px;background:var(--leaf2);padding:0 16px}
-details.fc summary{cursor:pointer;padding:14px 0;font:500 13px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+details.fc{margin-top:18px;border-radius:var(--r);background:#e9f3df;padding:0 18px}
+details.fc summary{cursor:pointer;padding:14px 0;font:500 14.5px/1.2 var(--sans);}
 details.fc ul{margin:0;padding:0 0 16px 18px;font-size:15px;line-height:1.5}
-.wz-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--ink)}
-.go{appearance:none;border:0;cursor:pointer;background:var(--leaf);color:var(--ink);font:500 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:16px 22px;transition:background .2s}
-.go:hover{background:var(--sun)}
+.wz-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.go{appearance:none;border:0;border-radius:99px;cursor:pointer;background:var(--sun);color:var(--ink);font:500 16.5px/1 var(--sans);min-height:50px;padding:0 26px;transition:background .2s}
+.go:hover{background:#ffd063}
 .go.dark{background:var(--ink);color:var(--white)}
 .go.dark:hover{background:var(--tqd)}
-.ghost{appearance:none;background:none;border:0;border-bottom:1px solid var(--ink);padding:0 0 5px;cursor:pointer;font:500 13px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase}
-.ghost:hover{color:var(--tqd);border-color:var(--tqd)}
-.err{color:#b42318;font:600 14px/1.4 var(--sans);margin:10px 0 0}
+.ghost{appearance:none;background:none;border:0;padding:12px 0;cursor:pointer;font:500 15.5px/1.3 var(--sans);text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.ghost:hover{color:var(--tqd)}
+.err{color:#b42318;font:600 15px/1.4 var(--sans);margin:10px 0 0}
 .err:empty{display:none}
 /* uyarı */
-.warn-box{background:var(--sun);padding:26px 24px;margin-bottom:22px}
-.warn-box h3{font-size:clamp(34px,4vw,60px)}
+.warn-box{background:var(--sun2);border-radius:var(--r);padding:26px 24px;margin-bottom:22px}
+.warn-box h3{margin-top:8px;font-size:clamp(28px,3vw,42px)}
 .warn-box p{margin:8px 0 0;max-width:640px;font-size:17px}
-.wl{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.wl{list-style:none;margin:0;padding:0}
 .wl li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
 .wl b{font-weight:600}
 .wl span{color:var(--mute);font-size:15px}
 /* geçmiş aşılar */
-.bulk{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px 16px;background:var(--paper);margin-bottom:6px}
+.bulk{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;border-radius:var(--r);padding:8px 18px;background:var(--paper);margin-bottom:6px}
 .bulk .k{color:var(--mute)}
 .hg{border-bottom:1px solid var(--line)}
 .hg-h{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0 10px}
-.hg-h b{font:400 30px/1 var(--serif);text-transform:uppercase}
-.hg-h b small{font:500 11px/1 var(--sans);letter-spacing:.08em;margin-left:8px;color:var(--mute)}
-.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.hg-h b{font:450 30px/1 var(--sans);letter-spacing:-.02em;}
+.hg-h b small{font:500 14px/1 var(--sans);margin-left:8px;color:var(--mute)}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .dr .n{font-weight:600}
-.dr .n small{display:block;font-weight:400;color:var(--mute);font-size:13.5px}
-.dr .seg button{padding:10px 12px;font-size:12px}
+.dr .n small{display:block;font-weight:400;color:var(--mute);font-size:14.5px}
+.dr .seg button{padding:0 14px;font-size:15px}
 .dr[data-s="y"] .n::before{content:"✓ ";color:var(--leaf)}
 .dr[data-s="u"] .n::before{content:"? ";color:var(--tqd)}
-.cnt{font:500 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.cnt{font:500 14.5px/1 var(--sans);}
 /* özel aşılar */
 .oz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.oz article{border:1px solid var(--ink);padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;background:var(--white)}
+.oz article{border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px;background:var(--white)}
 .oz article.no{opacity:.55;border-style:dashed}
-.oz h4{margin:0;font:400 26px/1 var(--serif);text-transform:uppercase}
-.oz p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.oz h4{margin:0;font:500 21px/1.2 var(--sans);letter-spacing:-.02em;}
+.oz p{margin:0;font-size:15px;line-height:1.45;color:var(--mute)}
 .oz .sch{color:var(--ink);font-weight:600}
 .oz p b{color:var(--ink);font-weight:600}
-.oz .sub{display:flex;gap:8px;align-items:center;font-size:14px}
-.wbox{padding:12px 14px;font-size:14px;line-height:1.5;border-left:4px solid}
+.oz .sub{display:flex;gap:8px;align-items:center;font-size:15px}
+.wbox{padding:13px 16px;font-size:15px;line-height:1.5;border-radius:10px}
 .wbox b{font-weight:700}
-.wbox.warn{background:#fdf0ec;border-color:#c2412d;color:#5c1d12}
+.wbox.warn{background:#fbe9e4;color:#5c1d12}
 .wbox.warn b{color:#a3271b;display:block;margin-bottom:2px}
-.wbox.info{background:var(--sky);border-color:var(--tq);color:var(--ink)}
+.wbox.info{background:#e4f4f9;color:var(--ink)}
 .oz .wbox{margin:0}
-.ozd{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:end;padding:12px;background:var(--paper)}
-.ozd label{display:flex;flex-direction:column;gap:4px;font:500 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.ozd select,.ozd input{font:500 15px/1.2 var(--sans);padding:8px;border:1px solid var(--ink);background:var(--white);color:var(--ink);text-transform:none;letter-spacing:0}
-.ozd small{grid-column:1/-1;font-size:12.5px;color:var(--mute);line-height:1.4}
-body.pp .prog{padding:6px 10px;margin-bottom:6px}body.pp .prog-h b{font-size:13px}body.pp .prog-h span{font-size:16px}body.pp .prog small,body.pp .prog p{font-size:8px}body.pp .prog .bar{height:5px;margin:4px 0}
-body.pp .legend2{font-size:8px;margin-bottom:4px}body.pp .ck{width:12px;height:12px;font-size:8px;border-width:1px}body.pp .vd .bd{font-size:7px;padding:2px 5px;margin-top:3px}
-body.pp .vi li{grid-template-columns:14px minmax(0,1fr) auto}body.pp .wbox{font-size:8.5px;padding:5px 8px;margin-bottom:6px}body.pp .guide{margin-bottom:6px}body.pp .guide>summary{font-size:12px;padding:6px 10px}body.pp .gi p{font-size:8.5px}body.pp .gi summary{padding:5px 8px}
+.ozd{border-radius:10px;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:end;padding:12px;background:var(--paper)}
+.ozd label{display:flex;flex-direction:column;gap:4px;font:500 14px/1 var(--sans);color:var(--mute)}
+.ozd select,.ozd input{font:500 15px/1.2 var(--sans);min-height:44px;padding:8px 10px;border:1px solid var(--edge);border-radius:8px;background:var(--white);color:var(--ink);}
+.ozd small{grid-column:1/-1;font-size:14.5px;color:var(--mute);line-height:1.4}
 .prog+.wbox,.p-head~.wbox{margin-bottom:16px}
 .gb{display:flex;flex-direction:column;gap:8px;padding:0 14px 12px}
 /* plan */
-.p-head{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:24px}
+.p-head{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);margin-bottom:24px}
 .p-head div{padding:14px 14px 16px 0}
-.p-head b{display:block;font:400 40px/1 var(--serif)}
-.p-head span{display:block;margin-top:6px;font:500 11.5px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.alert{background:var(--ink);color:var(--white);padding:18px 20px;margin-bottom:22px;font-size:15.5px;line-height:1.5}
+.p-head b{display:block;font:450 40px/1 var(--sans);letter-spacing:-.02em}
+.p-head span{display:block;margin-top:6px;font:500 14px/1.3 var(--sans);color:var(--mute)}
+.alert{border-radius:var(--r);background:var(--night2);color:var(--ice);padding:18px 20px;margin-bottom:22px;font-size:15.5px;line-height:1.5}
 .alert b{color:var(--sun)}
 .alert.hat{background:var(--sky);color:var(--ink)}.alert.hat b,.alert.hat i{color:var(--ink);font-style:normal;font-weight:600}
 .visits{list-style:none;margin:0;padding:0}
 .visit{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
 .visit:first-child{border-top:1px solid var(--line)}
-.visit .vd strong{display:block;font:400 26px/1.1 var(--serif)}
-.visit .vd span{display:block;margin-top:6px;font:500 12px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
-.visit{border:1px solid var(--line);border-top:1px solid var(--line);padding:18px;margin-bottom:12px;background:var(--white)}
+.visit .vd strong{display:block;font:450 26px/1.1 var(--sans);letter-spacing:-.02em}
+.visit .vd span{display:block;margin-top:6px;font:500 14px/1.4 var(--sans);color:var(--mute)}
+.visit{border:1px solid var(--line);border-top:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:12px;background:var(--white)}
 .visit.now{border:2px solid var(--leaf);background:#f4faef}
 .visit.soon{border:2px solid var(--sun);background:#fffaee}
 .visit.done{background:var(--paper)}
-.vd .bd{display:inline-block;margin-top:10px;font:600 11px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;font-style:normal;padding:6px 9px;border-radius:999px}
+.vd .bd{display:inline-block;margin-top:10px;font:600 14px/1 var(--sans);font-style:normal;padding:6px 9px;border-radius:999px}
 .bd.now{background:var(--leaf);color:var(--ink)}
 .bd.soon{background:var(--sun);color:var(--ink)}
 .bd.done{background:var(--line);color:var(--ink)}
-.prog{border:1px solid var(--ink);padding:18px 20px;margin-bottom:22px}
+.prog{border-radius:var(--r);background:var(--paper);padding:20px 22px;margin-bottom:22px}
 .prog-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.prog-h b{font:400 24px/1.1 var(--serif);text-transform:uppercase}
-.prog-h span{font:400 30px/1 var(--serif);color:var(--tqd)}
-.prog small{display:block;margin-top:6px;color:var(--mute);font-size:13px;line-height:1.4}
+.prog-h b{font:450 24px/1.1 var(--sans);letter-spacing:-.02em;}
+.prog-h span{font:450 30px/1 var(--sans);letter-spacing:-.02em;color:var(--tqd)}
+.prog small{display:block;margin-top:6px;color:var(--mute);font-size:14.5px;line-height:1.4}
 .prog .bar{height:10px;background:var(--line);margin:14px 0 12px;border-radius:999px;overflow:hidden}
 .prog .bar i{display:block;height:100%;background:var(--leaf);transition:width .3s}
-.prog p{margin:0;font-size:13.5px;line-height:1.45;color:var(--mute)}
-.guide{border:1px solid var(--ink);margin-bottom:22px;background:var(--sky)}
-.guide>summary{padding:16px 20px;cursor:pointer;font:400 22px/1.1 var(--serif);text-transform:uppercase}
-.guide>summary small{font:500 12px/1 var(--sans);letter-spacing:.06em;color:var(--mute);margin-left:8px}
-.gi{background:var(--white);margin:0 14px 10px;border:1px solid var(--line)}
+.prog p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.guide{border-radius:var(--r);margin-bottom:22px;padding-bottom:4px;background:#e4f4f9}
+.guide>summary{padding:16px 20px;cursor:pointer;font:450 22px/1.1 var(--sans);letter-spacing:-.02em;}
+.guide>summary small{font:500 14px/1 var(--sans);color:var(--mute);margin-left:8px}
+.gi{border-radius:10px;background:var(--white);margin:0 14px 10px;border:1px solid var(--line)}
 .gi summary{padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
 .gi summary b{font-weight:600}
-.gi summary span{font-size:13.5px;color:var(--mute)}
-.gi p{margin:0;padding:0 14px 12px;font-size:14px;line-height:1.5}
+.gi summary span{font-size:14.5px;color:var(--mute)}
+.gi p{margin:0;padding:0 14px 12px;font-size:15px;line-height:1.5}
 .gi p b{font-weight:600}
-.legend2{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 14px;font:500 12px/1 var(--sans);letter-spacing:.04em}
-.legend2 span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-2px}
+.legend2{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 14px;font:500 14px/1 var(--sans);}
+.legend2 span::before{border-radius:4px;content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-2px}
 .l-takvim::before{background:var(--sun)}.l-ozel::before{background:var(--tq)}.l-ab::before{background:var(--sky)}.l-gec::before{background:var(--ink)}
 .l-now::before{border:2px solid var(--leaf);border-radius:50%;background:var(--leaf2)}.l-soon::before{border:2px solid var(--sun);border-radius:50%;background:var(--sun2)}
 .vi{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .vi li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
-.ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--soft);background:var(--white);padding:0;cursor:pointer;display:grid;place-items:center;font:700 13px/1 var(--sans);color:var(--white)}
+.ck{position:relative;width:26px;height:26px;border-radius:50%;border:2px solid var(--soft);background:var(--white);padding:0;cursor:pointer;display:grid;place-items:center;font:700 14.5px/1 var(--sans);color:var(--white)}
+.ck::before{content:"";position:absolute;inset:-10px}
 .ck[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf)}
 .ck[aria-pressed="true"]::after{content:"✓"}
 .vi li.ok .t b{text-decoration:line-through;color:var(--mute);font-weight:500}
 .vi li.ok .tg{opacity:.6}
-.vi .tg{font:500 10.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:5px 7px;white-space:nowrap}
-.tg.gec{background:var(--ink);color:var(--sun)}
+.vi .tg{font:500 14px/1 var(--sans);padding:6px 10px;border-radius:99px;white-space:nowrap}
+.tg.gec{background:var(--ink);color:var(--white)}
 .tg.takvim{background:var(--sun)}
 .tg.ozel{background:var(--tq)}
 .tg.hekim{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .tg.ab{background:var(--sky)}
-.hbw{background:#fff4f2;border-left:6px solid #c8462f;padding:16px 18px;margin-bottom:22px;font-size:15px;line-height:1.5}
+.hbw{border-radius:var(--r);background:#fbe9e4;padding:16px 18px;margin-bottom:22px;font-size:15px;line-height:1.5}
 .hbw b{display:block;margin-bottom:4px}
-.oz-h{font:500 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin:26px 0 10px;grid-column:1/-1}
-.fld small.hint{display:block;margin-top:8px;color:var(--mute);font-size:13px}
+.oz-h{font:500 14px/1.2 var(--sans);margin:26px 0 10px;grid-column:1/-1}
+.fld small.hint{display:block;margin-top:8px;color:var(--mute);font-size:14.5px}
 .vi .t b{font-weight:600}
-.vi .t small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}
+.vi .t small{display:block;color:var(--mute);font-size:14.5px;line-height:1.4}
 .vi .t .hk{color:#8a4b00;font-weight:600}
-.skips{margin:22px 0 0;padding:16px 18px;background:var(--paper);font-size:14.5px;line-height:1.5}
-.skips b{display:block;margin-bottom:6px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.skips{border-radius:var(--r);margin:22px 0 0;padding:16px 18px;background:var(--paper);font-size:15px;line-height:1.5}
+.skips b{display:block;margin-bottom:6px;font:500 14px/1 var(--sans);}
 .skips ul{margin:0;padding-left:18px}
-.disc{margin:18px 0 0;font-size:13.5px;color:var(--mute);line-height:1.5}
-.kids{background:var(--sky);padding:16px 18px;margin:0 0 26px}
+.disc{margin:18px 0 0;font-size:14.5px;color:var(--mute);line-height:1.5}
+.kids{border-radius:var(--r);background:#e4f4f9;padding:18px 20px;margin:0 0 26px}
 .kids>.k{display:block;margin-bottom:10px}
 .kids ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.kids li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--white);padding:10px 12px}
-.kids li b{font-weight:600}.kids li span{color:var(--mute);font-size:13.5px;flex:1}
-.kids button,.save button{appearance:none;border:0;cursor:pointer;font:500 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;background:var(--ink);color:var(--sun)}
-.kids button.del{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.kids small,.save small{display:block;margin-top:10px;color:var(--mute);font-size:12.5px;line-height:1.45}
-.save{margin:22px 0 0;padding:16px 18px;box-shadow:inset 0 0 0 2px var(--ink)}
+.kids li{border-radius:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--white);padding:10px 12px}
+.kids li b{font-weight:600}.kids li span{color:var(--mute);font-size:14.5px;flex:1}
+.kids button,.save button{appearance:none;border:0;cursor:pointer;font:500 15px/1 var(--sans);min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--white)}
+.kids button.del{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge)}
+.kids small,.save small{display:block;margin-top:10px;color:var(--mute);font-size:14.5px;line-height:1.45}
+.save{margin:22px 0 0;padding:20px 22px;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--edge)}
 .save .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.save input{border:0;border-bottom:2px solid var(--ink);background:var(--paper);padding:10px 12px;font:500 16px/1 var(--sans);min-width:0;flex:1;max-width:260px}
-.save .ok{color:var(--tqd);font-weight:600;font-size:14px}
-.dr .dt{display:none;margin-top:6px;font:500 12px/1 var(--sans);letter-spacing:.04em;color:var(--mute)}
+.save input{appearance:none;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--edge);background:var(--white);min-height:44px;padding:0 14px;font:500 16px/1 var(--sans);min-width:0;flex:1;max-width:260px}
+.save .ok{color:var(--tqd);font-weight:600;font-size:15px}
+.dr .dt{display:none;margin-top:6px;font:500 14px/1 var(--sans);color:var(--mute)}
 .dr[data-s="y"] .dt{display:flex;align-items:center;gap:8px}
-.dr .dt input{border:0;border-bottom:1px solid var(--ink);background:var(--paper);padding:6px 8px;font:500 14px/1 var(--sans)}
-.ozt{display:flex;gap:0;margin:0 0 18px;box-shadow:inset 0 0 0 2px var(--ink);width:max-content;max-width:100%}
-.ozt button{appearance:none;border:0;background:none;cursor:pointer;padding:11px 14px;font:500 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
-.ozt button[aria-pressed="true"]{background:var(--ink);color:var(--sun)}
-.hs{margin:0 0 22px;padding:16px 18px;background:var(--paper)}
-.hs>b{display:block;margin-bottom:10px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.dr .dt input{appearance:none;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--edge);background:var(--white);min-height:40px;padding:0 10px;font:500 15px/1 var(--sans)}
+.ozt{display:flex;gap:4px;margin:0 0 18px;padding:4px;border-radius:24px;background:var(--paper);width:max-content;max-width:100%}
+.ozt button{appearance:none;border:0;border-radius:99px;background:none;cursor:pointer;min-height:44px;padding:4px 17px;font:500 15px/1.2 var(--sans)}
+.ozt button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.hs{border-radius:var(--r);margin:0 0 22px;padding:16px 18px;background:var(--paper)}
+.hs>b{display:block;margin-bottom:10px;font:500 14px/1 var(--sans);}
 .hs .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.hs h4{margin:0 0 6px;font:600 13px/1.2 var(--sans)}
-.hs ul{margin:0;padding-left:16px;font-size:13.5px;line-height:1.45}
-.hs .none{color:var(--mute);font-size:13.5px}
-.shared{margin:0 0 18px;padding:12px 16px;background:var(--sky);font-size:14px;line-height:1.45}
-.send{margin:22px 0 0;padding:16px 18px;background:var(--ink);color:var(--white)}
-.send b{display:block;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
+.hs h4{margin:0 0 6px;font:600 14.5px/1.2 var(--sans)}
+.hs ul{margin:0;padding-left:16px;font-size:14.5px;line-height:1.45}
+.hs .none{color:var(--mute);font-size:14.5px}
+.shared{border-radius:10px;margin:0 0 18px;padding:12px 16px;background:#e4f4f9;font-size:15px;line-height:1.45}
+.send{margin:22px 0 0;padding:22px;border-radius:var(--r);background:var(--night2);color:var(--ice)}
+.send b{display:block;font:500 14px/1 var(--sans);color:var(--sun)}
 .send .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.send input{border:0;background:var(--white);color:var(--ink);padding:10px 12px;font:500 16px/1 var(--sans);min-width:0;flex:1;max-width:260px}
-.send button{appearance:none;border:0;cursor:pointer;font:500 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:12px 14px;background:var(--leaf);color:var(--ink)}
-.send small{display:block;margin-top:10px;font-size:12.5px;line-height:1.45;color:#c9d2d8}
-.send .lnk{display:block;margin-top:10px;word-break:break-all;font-size:12px;color:var(--sky)}
-.formbtn{margin:0 0 20px}
-.rdone{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:10px;background:#eaf6e1;color:var(--ink);font-size:14px;line-height:1.4}
-.rdone i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--grn,#7abe4a);color:#fff;font-style:normal;font-weight:700;font-size:13px}
-.ozm{margin:0 0 18px}.ozm .k{display:block;margin-bottom:8px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}.ozm .ozt{margin:0;flex-wrap:wrap}
-.ozm .k2{display:block;margin:10px 0 6px;font:600 13px/1.2 var(--sans)}
+.send input{border:0;border-radius:10px;background:var(--white);color:var(--ink);min-height:46px;padding:0 14px;font:500 16px/1 var(--sans);min-width:0;flex:1;max-width:260px}
+.send button{appearance:none;border:0;cursor:pointer;font:500 14px/1 var(--sans);min-height:46px;padding:0 20px;border-radius:99px;background:var(--sun);color:var(--ink)}
+.send small{display:block;margin-top:10px;font-size:14.5px;line-height:1.45;color:#c9d2d8}
+.send .lnk{display:block;margin-top:10px;word-break:break-all;font-size:14px;color:var(--sky)}
+.formbtn{margin:0 0 16px;padding:0 var(--pad)}
+.rdone{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:10px;background:#eaf6e1;color:var(--ink);font-size:15px;line-height:1.4}
+.rdone i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--grn,#7abe4a);color:#fff;font-style:normal;font-weight:700;font-size:14.5px}
+.ozm{margin:0 0 18px}.ozm .k{display:block;margin-bottom:8px;font:500 14px/1 var(--sans);}.ozm .ozt{margin:0;flex-wrap:wrap}
+.ozm .k2{display:block;margin:10px 0 6px;font:600 14.5px/1.2 var(--sans)}
 .ozm .mdl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px;max-width:760px}
-.ozm .mdl>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;opacity:.75}
+.ozm .mdl>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.45;opacity:.75}
 .ozm .mdl>div.on{opacity:1;border-color:var(--leaf);box-shadow:inset 3px 0 0 var(--leaf)}
 .ozm .mdl p{margin:6px 0 0}.ozm .mdl i{font-style:normal;font-weight:600}
-.ozm small{display:block;margin-top:8px;font-size:13px;line-height:1.45;color:var(--mute);max-width:680px}
+.ozm small{display:block;margin-top:8px;font-size:14.5px;line-height:1.45;color:var(--mute);max-width:680px}
 #form{display:none}
 @media (max-width:700px){.hs .cols{grid-template-columns:1fr}}
 @media (max-width:900px){
   .wz{margin:0 10px}
-  .wz-steps li{padding:10px 8px;font-size:10px;flex-direction:column;align-items:flex-start;gap:4px}
-  .wz-steps b{font-size:20px}
-  .wz-pane{padding:22px 14px 24px}
+  .wz-steps li{padding:12px 6px;font-size:14px;flex-direction:column;align-items:center;text-align:center;gap:6px}
+  .wz-steps b{width:30px;height:30px;font-size:15px}
+  .wz-pane{padding:24px 16px 24px}
   .wz-grid{grid-template-columns:1fr;gap:6px}
   .conds label{grid-template-columns:24px 1fr}
   .conds em{grid-column:2;justify-self:start}
@@ -417,58 +398,27 @@ body.pp .vi li{grid-template-columns:14px minmax(0,1fr) auto}body.pp .wbox{font-
   .oz{grid-template-columns:1fr}
   .p-head{grid-template-columns:1fr 1fr}
   .p-head div{border-bottom:1px solid var(--line)}
-  .visit{grid-template-columns:1fr;gap:10px;padding:14px}
+  .visit{grid-template-columns:1fr;gap:12px;padding:16px}
   .prog-h b{font-size:20px}
   .bulk{padding:12px}
 }
 
-/* alt bilgi */
-footer{padding:80px var(--gut) 22px}
-.fnav{display:flex;justify-content:space-between;gap:30px}
-.fnav ul{list-style:none;margin:0;padding:0}
-.fnav li{margin-bottom:12px}
-.fnav a{text-decoration:none;font:500 16px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase}
-.fnav a:hover{color:var(--tqd)}
-.fnav ul+ul{text-align:right}
-.big{display:block;margin:30px 0 26px;font:400 14.2vw/.8 var(--serif);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;text-align:center}
-.legal{display:flex;justify-content:space-between;gap:20px;font:500 12px/1.4 var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
-.ed{border-top:1px solid var(--line);padding:16px 0 18px;margin-bottom:10px;font:400 14px/1.6 var(--sans)}
-.ed p{margin:0 0 4px}
-.ed b{font-weight:600}
-.ed a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.ed a:hover{color:var(--tqd)}
 .ponly{display:none}
-.swipe{display:none;margin:0 var(--pad) 10px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.swipe{display:none;margin:0 var(--pad) 10px;font:500 14px/1 var(--sans);color:var(--mute)}
 
 /* mobil */
 @media (max-width:900px){
-  :root{--hh:60px;--pad:18px}
-  .top{grid-template-columns:auto 1fr auto;gap:10px}
-  .back span+span{display:none}
-  .back{font-size:20px}
-  .i-ey,.i-ft{background:var(--sun)}
-  .mark{font-size:22px;justify-self:center}
-  .mark img{width:18px}
-  .cta{padding:11px 12px;font-size:12px}
-  .intro{margin:0 10px;min-height:0;grid-template-columns:1fr 1fr}
-  .intro::before{background:linear-gradient(90deg,transparent calc(50% - .5px),rgba(13,27,42,.28) calc(50% - .5px),rgba(13,27,42,.28) calc(50% + .5px),transparent calc(50% + .5px))}
-  .i-ey{flex-direction:column;gap:6px;padding:16px 16px}
-  .intro h1{padding:46px 16px 40px;font-size:clamp(56px,19vw,110px);line-height:.9}
-  .intro h1 span{padding-left:0}
-  .i-ft{grid-template-columns:1fr}
-  .i-ft>div{padding:14px 16px 16px;border-bottom:1px solid rgba(13,27,42,.2)}
-  .i-ft>div:last-child{border-bottom:0}
-  .nums{grid-template-columns:1fr 1fr;margin:0 10px}
-  .nums div{padding:20px 14px;border-bottom:1px solid var(--line)}
-  .nums div:nth-child(2n){border-right:0}
-  .nums div:nth-child(n+3){border-bottom:0}
-  .jump{gap:20px}
+  :root{--gut:18px;--pad:18px}
+  .nums{grid-template-columns:1fr 1fr;gap:22px 0;padding:26px 0 24px}
+  .nums div:nth-child(odd){padding-left:0;border-left:0}
+  .nums div:nth-child(even){padding-left:18px}
+  .jump{gap:4px;height:56px;padding:0 10px}
   .jump span{display:none}
-  .news{grid-template-columns:1fr;margin:36px 10px 0}
-  .news .tag{padding:20px 16px}
-  .news ul{padding:4px 16px}
+  .news{grid-template-columns:1fr;margin-top:32px}
+  .news .tag{padding:24px 20px 6px}
+  .news .tag .k{color:var(--fog)}
+.news ul{padding:4px 20px 8px}
   .news li{grid-template-columns:1fr;gap:6px}
-  .sec{padding-top:80px}
   .sec>header{grid-template-columns:1fr;gap:14px}
   .sec>header p{justify-self:start}
   .legend{gap:10px 18px}
@@ -482,28 +432,26 @@ footer{padding:80px var(--gut) 22px}
   .tk thead th b.w{font-size:15px}
   .swipe{padding-top:12px}
   .tk td{height:62px}
-  .ds{height:40px;font-size:11px}
+  .ds{height:40px;font-size:14px}
   .ds.p{font-size:19px}
   .swipe{display:block}
   .calc{grid-template-columns:1fr;padding:20px 16px}
   .calc input{min-width:0;width:100%;flex:1}
-  .stop{grid-template-columns:92px minmax(0,1fr);gap:8px 16px;padding:20px var(--pad)}
-  .age b{font-size:38px}
-  .age small{font-size:10.5px}
+  .stop{grid-template-columns:88px minmax(0,1fr);gap:8px 14px;padding:18px 0}
+  .age b{font-size:34px}
+  .stop[data-m="0"] .age b{font-size:24px}
+  .age small{font-size:14px}
   .when{grid-column:2;justify-self:start;text-align:left}
   .when:empty{display:none}
   .when strong{display:inline;font-size:18px;margin-right:8px}
-  .vl li b,.vl li span{padding:9px 9px}
-  .adult{grid-template-columns:1fr 1fr;margin:0 10px}
-  .adult article{min-height:0;padding:18px 16px 20px}
+  .vl li b,.vl li span{padding:10px 10px}
+  .adult{grid-template-columns:1fr 1fr;gap:12px}
   .abbr{grid-template-columns:1fr}
   .abbr div{grid-template-columns:120px 1fr;gap:12px}
   .abbr dt{font-size:18px}
-  .src{grid-template-columns:1fr;margin:80px 10px 0}
-  .src>div{padding:28px 16px}
+  .src{grid-template-columns:1fr}
+  .src>div{padding:44px 0 24px}
   .src>div+div{padding-top:0}
-  .fnav a{font-size:14px}
-  .legal{flex-direction:column;gap:6px}
 }
 @media (max-width:520px){
   .adult{grid-template-columns:1fr}
@@ -513,9 +461,20 @@ footer{padding:80px var(--gut) 22px}
 /* yazdırma: tek sayfa yatay A4 */
 @page{size:A4 landscape;margin:10mm}
 @media print{
+  :root{--gut:16px;--pad:6%;--white:#fff;--r:0}
+  body,.wz{background:#fff}
+  .wz{overflow:visible;box-shadow:none;border-radius:0}
+  .ds,.tk .ds.n::after,.pntr,.pnx,.adult article,.vi .tg,.wbox{border-radius:0}
+  .pntr,.pnx{margin-top:0}
+  .pntr ul small,.pntr-h p,.pn-s,.pnx>div{font-size:14px;line-height:1.5}
+  .pntr .lb{font-size:13px}
+  .pnx b{font-size:14px;margin-bottom:6px}
+  body.pp .prog{padding:6px 10px;margin-bottom:6px}body.pp .prog-h b{font-size:13px}body.pp .prog-h span{font-size:16px}body.pp .prog small,body.pp .prog p{font-size:8px}body.pp .prog .bar{height:5px;margin:4px 0}
+  body.pp .legend2{font-size:8px;margin-bottom:4px}body.pp .ck{width:12px;height:12px;font-size:8px;border-width:1px}body.pp .vd .bd{font-size:7px;padding:2px 5px;margin-top:3px}
+  body.pp .vi li{grid-template-columns:14px minmax(0,1fr) auto}body.pp .wbox{font-size:8.5px;padding:5px 8px;margin-bottom:6px}body.pp .guide{margin-bottom:6px}body.pp .guide>summary{font-size:12px;padding:6px 10px}body.pp .gi p{font-size:8.5px}body.pp .gi summary{padding:5px 8px}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{font-size:11px}
-  .top,.jump,.nums,.news,#yasa,.calc,footer,.swipe,.intro,.byline,.sec>header p{display:none!important}
+  .jump,.nums,.news,#yasa,.calc,.swipe,.byline,.sec>header p{display:none!important}
   .ponly{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:4px}
   .ponly h1{margin:0;font:400 24px/1 var(--serif);text-transform:uppercase}
   .ponly p{margin:0;font:500 9px/1.3 var(--sans);letter-spacing:.05em;text-transform:uppercase;text-align:right}
@@ -550,17 +509,17 @@ footer{padding:80px var(--gut) 22px}
   .adult li{font-size:9px;padding:2px 0}
   .adult li small{display:none}
   #kisaltmalar{display:none}
-  .src{margin:6px 0 0;display:block;background:none}
+  .src{margin:6px 0 0;padding:0;display:block;background:none}
   .src>div{padding:0}
   .src>div:first-child{display:none}
   .src ol{display:flex;flex-wrap:wrap;gap:2px 18px}
   .src li{padding:1px 0;font-size:8px;grid-template-columns:18px auto;border:0}
   .src li::before{font-size:8px}
   .src li small{display:none}
-  .src .warn{margin:4px 0 0;padding:4px 8px;font-size:8.5px}
+  .src .warn{margin:4px 0 0;padding:4px 8px;font-size:8.5px;box-shadow:none}
   a{text-decoration:none}
   #plan{display:none!important}
-  body.pp main>*:not(#plan),body.pp .top,body.pp footer{display:none!important}
+  body.pp main>*:not(#plan),body.pp .s-hero,body.pp footer{display:none!important}
   body.pp #plan{display:block!important;padding:0}
   body.pp #plan>header,body.pp .wz-steps,body.pp .wz-nav{display:none!important}
   body.pp .wz{border:0;margin:0}
@@ -584,7 +543,7 @@ footer{padding:80px var(--gut) 22px}
   body.pp .save,body.pp .kids,body.pp .send,body.pp .ozt,body.pp .ozm,body.pp .formbtn{display:none}
   body.pp .hs{padding:6px 10px;margin-bottom:6px}body.pp .hs ul,body.pp .hs .none{font-size:8.5px}body.pp .hs h4{font-size:9px}body.pp .hs>b{font-size:9px;margin-bottom:4px}
   body.pp .shared{font-size:8.5px;padding:4px 8px;margin-bottom:6px}
-  body.pf main>*:not(#form),body.pf .top,body.pf footer{display:none!important}
+  body.pf main>*:not(#form),body.pf .s-hero,body.pf footer{display:none!important}
   body.pf #form{display:block!important;padding:0;font-size:10px}
   #form .fh{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:16px;align-items:start;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:8px}
   #form h2{margin:0;font:400 22px/1.1 var(--serif);text-transform:uppercase}
@@ -599,25 +558,38 @@ footer{padding:80px var(--gut) 22px}
 </style>
 </head>
 <body>
-<header class="top">
-  <a class="back" href="../" aria-label="Ana sayfa"><span aria-hidden="true">←</span><span>Ana sayfa</span></a>
-  <a class="mark" href="../"><img src="../img/logo-kalp.webp" alt="" width="22" height="25">emindoktor</a>
-  <button type="button" class="cta" id="print">Yazdır</button>
-</header>
 
 <main>
   <div class="ponly"><h1>Ulusal Çocukluk Dönemi Aşılama Takvimi (2026)</h1><p>T.C. Sağlık Bakanlığı kartından · 1 Eylül 2026 güncellemesi<br>emindoktor.com/asi-takvimi · son kontrol 4 Aralık 2026</p></div>
 
-  <section class="intro" aria-labelledby="h1">
-    <div class="i-ey k"><span>T.C. Sağlık Bakanlığı · Ulusal program</span><a class="hcta" href="#plan">Kişisel planını çıkar →</a></div>
-    <h1 id="h1">Aşı<span>takvimi<em>2026</em></span></h1>
-    <div class="i-ft">
-      <div><span class="k">Ne?</span><p>Çocukta Bakanlığın ulusal takvimi, kartından aynen aktarıldı. Erişkin, gebe ve 65 yaş üstünde güncel literatür (ACIP/CDC).</p></div>
-      <div><span class="k">Bakanlık güncellemesi</span><p>1 Eylül 2026 itibarıyla geçerli kart.</p></div>
-      <div><span class="k">Sitede son kontrol</span><p>4 Aralık 2026 · Bakanlık aşı kartı (PDF)</p></div>
+  <section class="s-hero" aria-labelledby="h1">
+<img src="../img/manzara-gece.webp" alt="" width="2000" height="938" fetchpriority="high">
+<header class="s-top">
+  <nav class="s-nav" aria-label="Site"><a href="../#araclar">Araçlar</a><a href="../#yayinlar">Yayınlar</a><a href="../asi-takvimi/" aria-current="page">Aşı takvimi</a></nav>
+  <div class="s-brand">
+    <div class="s-soc" role="group" aria-label="Sosyal medya">
+      <a href="https://www.instagram.com/emindoktorcom" target="_blank" rel="noopener me" style="--g:#ff0069" aria-label="Instagram: @emindoktorcom (yeni sekmede açılır)" title="Instagram"><svg aria-hidden="true"><use href="../img/sosyal.svg#i-ig"/></svg></a>
+      <a href="https://www.tiktok.com/@emindoktorcom" target="_blank" rel="noopener me" style="--g:#000" aria-label="TikTok: @emindoktorcom (yeni sekmede açılır)" title="TikTok"><svg aria-hidden="true"><use href="../img/sosyal.svg#i-tt"/></svg></a>
+      <a href="https://www.youtube.com/@emindoktorcom" target="_blank" rel="noopener me" style="--g:#f00" aria-label="YouTube: @emindoktorcom (yeni sekmede açılır)" title="YouTube"><svg aria-hidden="true"><use href="../img/sosyal.svg#i-yt"/></svg></a>
     </div>
+    <a class="s-mark" href="../" aria-label="emindoktor, ana sayfa"><span><img src="../img/logo-kalp.webp" alt="" width="19" height="22"></span>emindoktor</a>
+    <div class="s-soc" aria-hidden="true">
+      <a href="https://www.instagram.com/emindoktorcom" target="_blank" rel="noopener me" style="--g:#ff0069" tabindex="-1" title="Instagram"><svg aria-hidden="true"><use href="../img/sosyal.svg#i-ig"/></svg></a>
+      <a href="https://www.tiktok.com/@emindoktorcom" target="_blank" rel="noopener me" style="--g:#000" tabindex="-1" title="TikTok"><svg aria-hidden="true"><use href="../img/sosyal.svg#i-tt"/></svg></a>
+      <a href="https://www.youtube.com/@emindoktorcom" target="_blank" rel="noopener me" style="--g:#f00" tabindex="-1" title="YouTube"><svg aria-hidden="true"><use href="../img/sosyal.svg#i-yt"/></svg></a>
+    </div>
+  </div>
+  <a class="s-pill" href="../#ben-kimim">Ben kimim?</a>
+</header>
+<div class="s-in">
+<a class="s-back" href="../">← Ana sayfa</a>
+<h1 id="h1">Aşı takvimi 2026</h1>
+<p class="s-lead">Çocukta Bakanlığın ulusal takvimi, kartından aynen aktarıldı. Erişkin, gebe ve 65 yaş üstünde güncel literatür (ACIP/CDC).</p>
+<div class="s-go"><a class="s-pill" href="#plan">Kişisel planını çıkar</a><a class="s-pill gl" href="#takvim">Takvimi gör</a><button type="button" class="s-pill gl" id="print">Yazdır</button></div>
+<dl class="s-facts"><div><dt>T.C. Sağlık Bakanlığı · Ulusal program</dt><dd>1 Eylül 2026 itibarıyla geçerli kart</dd></div><div><dt>Sitede son kontrol</dt><dd>4 Aralık 2026 · Bakanlık aşı kartı (PDF)</dd></div></dl>
+</div>
   </section>
-  <p class="byline"><span><b>Hazırlayan:</b> Dr. Öğr. Üyesi Muhammed Emin Göktepe, aile hekimliği uzmanı</span><span><b>Sayfa son güncelleme:</b> 11 Aralık 2026</span><a href="#editor">Hata mı gördünüz? Düzeltme bildirin</a></p>
+  <p class="byline"><span><b>Hazırlayan:</b> Dr. Öğr. Üyesi Muhammed Emin Göktepe, aile hekimliği uzmanı</span><span><b>Sayfa son güncelleme:</b> 25 Aralık 2026</span><a href="#editor">Hata mı gördünüz? Düzeltme bildirin</a></p>
 
   <div class="nums" aria-label="Özet">
     <div><b>10</b><span>Aşı</span></div>
@@ -820,7 +792,7 @@ footer{padding:80px var(--gut) 22px}
       <article style="--b:var(--sun2)"><span class="k">01</span><div><h3>Rutin<br>(Bakanlık)</h3></div><ul><li>KPA13, 3 doz (2+1)<small>2. ve 4. ay sonu, 12. ayda rapel; dozlar arası en az 8 hafta</small></li><li>Ücretsiz<small>Genişletilmiş Bağışıklama Programı kapsamında (SPD)</small></li><li>Prematüre bebek<small>Takvim yaşına göre, tam doz. 28. hafta ve öncesi doğanda ilk dozdan sonra 48–72 saat hastanede gözlem</small></li><li>KPA20’ye geçiş<small>Sağlıklı çocukta seri kaldığı yerden sürer, önceki dozlar tekrarlanmaz</small></li></ul></article>
       <article style="--b:var(--leaf2)"><span class="k">02</span><div><h3>Geç kalan sağlıklı çocuk</h3></div><ul><li>7–11 ay<small>2 doz (8 hafta ara), 12. aydan sonra ve en az 8 hafta sonra rapel</small></li><li>12–23 ay<small>8 hafta arayla 2 doz; 12 aydan önce 2 doz yapıldıysa 1 doz</small></li><li>24–59 ay<small>Tek doz yeterli</small></li><li>59 aydan sonra<small>Sağlıklı çocukta gerekmez</small></li></ul></article>
       <article style="--b:var(--sky)"><span class="k">03</span><div><h3>Risk grubundaki çocuk</h3></div><ul><li>Kimler<small>Kronik kalp, akciğer (orta ya da ağır astım dahil), böbrek, karaciğer hastalığı; diyabet; koklear implant; BOS kaçağı; dalak yokluğu ya da orak hücre; HIV; bağışıklık yetmezliği ya da baskılayıcı tedavi; nakil</small></li><li>7 aydan küçük<small>3+1: 2, 4, 6. ay ve 12–15. ayda rapel; tercihen KPA20</small></li><li>24–71 ay<small>3 dozdan azsa 2 doz; KPA13 ile 3 doz yapıldıysa 1 doz KPA20 (ya da PPSV23)</small></li><li>6–18 yaş<small>1 doz KPA20 (ya da KPA13 ve 8 hafta sonra PPSV23)</small></li></ul></article>
-      <article style="--b:var(--tq)"><span class="k">04</span><div><h3>Erişkin<br>(ACIP/CDC)</h3></div><ul><li>Kimler<small>50 yaş ve üzeri herkes; 19–49 yaşta sigara, alkol, kronik hastalık, diyabet, koklear implant, BOS kaçağı, bağışıklık baskılanması, dalak yokluğu</small></li><li>Aşısız ya da bilinmiyor<small>Tek doz PCV20 ya da PCV21; ya da PCV15 ve 1 yıl sonra PPSV23 (bağışıklık baskılanması, dalak yokluğu, koklear implant, BOS kaçağında 8 hafta)</small></li><li>Daha önce aşılı<small>Yalnız PCV13 ya da yalnız PPSV23: 1 yıl sonra PCV20/21. İkisi de yapıldıysa 5 yıl sonra; 19–49 yaşta yalnız sigara ya da kronik hastalıkta 50 yaşını bekleyin</small></li><li>PCV20 ya da PCV21 sonrası<small>Başka doz gerekmez. Gebelikte öneri yok</small></li></ul></article>
+      <article style="--b:var(--tq2)"><span class="k">04</span><div><h3>Erişkin<br>(ACIP/CDC)</h3></div><ul><li>Kimler<small>50 yaş ve üzeri herkes; 19–49 yaşta sigara, alkol, kronik hastalık, diyabet, koklear implant, BOS kaçağı, bağışıklık baskılanması, dalak yokluğu</small></li><li>Aşısız ya da bilinmiyor<small>Tek doz PCV20 ya da PCV21; ya da PCV15 ve 1 yıl sonra PPSV23 (bağışıklık baskılanması, dalak yokluğu, koklear implant, BOS kaçağında 8 hafta)</small></li><li>Daha önce aşılı<small>Yalnız PCV13 ya da yalnız PPSV23: 1 yıl sonra PCV20/21. İkisi de yapıldıysa 5 yıl sonra; 19–49 yaşta yalnız sigara ya da kronik hastalıkta 50 yaşını bekleyin</small></li><li>PCV20 ya da PCV21 sonrası<small>Başka doz gerekmez. Gebelikte öneri yok</small></li></ul></article>
     </div>
     <div class="pntr" id="pnomokok-tr">
       <div class="pntr-h"><span class="k">05</span><h3>Türkiye’de uygulama · erişkin</h3><p>Bilgi notu. Türk Toraks Derneği’nin 10 Aralık 2026 aşılama kartı ve dayandığı EKMUD Erişkin Bağışıklama Rehberi 2026 (henüz taslak). Kişisel plan erişkinde ACIP/CDC’ye göre hesaplanır; temel öneri aynı: tek doz KPA20.</p></div>
@@ -873,7 +845,7 @@ footer{padding:80px var(--gut) 22px}
       <article style="--b:var(--sky)"><span class="k">01</span><div><h3>Her erişkin</h3></div><ul><li>Td / Tdab<small>Erişkinlikte 1 kez Tdab, sonra 10 yılda bir Td ya da Tdab; temel seri eksikse 3 doz</small></li><li>Grip<small>Her yıl</small></li><li>COVID-19<small>Güncel sezon aşısı</small></li><li>Hepatit B<small>19–59 yaş rutin; 60 yaş ve üzerinde risk varsa önerilir, yoksa isteğe göre</small></li><li>KKK ve suçiçeği<small>Kayıt ya da bağışıklık kanıtı yoksa</small></li></ul></article>
       <article style="--b:var(--leaf2)"><span class="k">02</span><div><h3>Yaşa göre</h3></div><ul><li>HPV<small>26 yaşa kadar; 27–45 yaş hekimle birlikte karar</small></li><li>Pnömokok<small>50 yaş ve üzeri, önceki aşılara göre; aşısızda tek doz PCV20 ya da PCV21, ya da PCV15 ve 1 yıl sonra PPSV23</small></li><li>Zona (Shingrix)<small>50 yaş ve üzeri, 2 doz; zona geçirmiş olana da</small></li><li>Grip<small>65 yaş ve üzerinde yüksek doz, rekombinant ya da adjuvanlı tercih</small></li><li>RSV<small>75 yaş ve üzeri, tek doz</small></li></ul></article>
       <article style="--b:var(--sun2)"><span class="k">03</span><div><h3>Gebelik</h3></div><ul><li>Tdab<small>Her gebelikte, 27–36. hafta</small></li><li>Grip<small>Gebeliğin her döneminde</small></li><li>RSV (Abrysvo)<small>ACIP/CDC: 32+0 ile 36+6. hafta; Eylül–Ocak penceresi ABD’deki RSV sezonuna göre</small></li><li>Yapılmaz (canlı aşı)<small>KKK, suçiçeği; doğumdan sonra</small></li><li>Ertelenir<small>HPV’nin kalan dozları ve zona, doğumdan sonra</small></li></ul></article>
-      <article style="--b:var(--tq)"><span class="k">04</span><div><h3>Risk grubu ve bağışıklık baskılanması</h3></div><ul><li>Pnömokok<small>19–49 yaşta kronik hastalık, sigara, bağışıklık baskılanması</small></li><li>Zona (Shingrix)<small>19 yaş ve üzeri, bağışıklığı baskılanmış</small></li><li>RSV<small>50–74 yaşta ağır RSV riski</small></li><li>Hepatit A<small>Kronik karaciğer hastalığı, HIV, seyahat, iş riski; isteyen her erişkin</small></li><li>Meningokok ACWY<small>Dalak yokluğu, HIV, kompleman bozukluğu ya da inhibitörü, hac ve umre, yurtta kalan öğrenci</small></li><li>Meningokok B<small>Dalak yokluğu, kompleman bozukluğu ya da inhibitörü</small></li><li>Hib<small>Dalak yokluğu, kök hücre nakli</small></li><li>Canlı aşılar<small>Yalnız ağır bağışıklık baskılanmasında yapılmaz (KKK, suçiçeği); diğer risk gruplarında engel değildir</small></li></ul></article>
+      <article style="--b:var(--tq2)"><span class="k">04</span><div><h3>Risk grubu ve bağışıklık baskılanması</h3></div><ul><li>Pnömokok<small>19–49 yaşta kronik hastalık, sigara, bağışıklık baskılanması</small></li><li>Zona (Shingrix)<small>19 yaş ve üzeri, bağışıklığı baskılanmış</small></li><li>RSV<small>50–74 yaşta ağır RSV riski</small></li><li>Hepatit A<small>Kronik karaciğer hastalığı, HIV, seyahat, iş riski; isteyen her erişkin</small></li><li>Meningokok ACWY<small>Dalak yokluğu, HIV, kompleman bozukluğu ya da inhibitörü, hac ve umre, yurtta kalan öğrenci</small></li><li>Meningokok B<small>Dalak yokluğu, kompleman bozukluğu ya da inhibitörü</small></li><li>Hib<small>Dalak yokluğu, kök hücre nakli</small></li><li>Canlı aşılar<small>Yalnız ağır bağışıklık baskılanmasında yapılmaz (KKK, suçiçeği); diğer risk gruplarında engel değildir</small></li></ul></article>
     </div>
     <div class="pnx" id="eriskin-tr">
       <div><b>Türkiye’de durum · bilgi notu</b>
@@ -963,26 +935,21 @@ footer{padding:80px var(--gut) 22px}
     <table><thead><tr><th>Zaman</th><th>Aşı · doz</th><th>Yapıldı</th><th>Tarih</th></tr></thead><tbody><tr><td>Doğum</td><td>Hep-B · I</td><td class="b">☐</td><td class="t"></td></tr><tr><td>2. ay</td><td>BCG</td><td class="b">☐</td><td class="t"></td></tr><tr><td>2. ay</td><td>KPA · I</td><td class="b">☐</td><td class="t"></td></tr><tr><td>2. ay</td><td>Altılı karma (DaBT-İPA-Hib-HepB) · I</td><td class="b">☐</td><td class="t"></td></tr><tr><td>4. ay</td><td>KPA · II</td><td class="b">☐</td><td class="t"></td></tr><tr><td>4. ay</td><td>Altılı karma · II</td><td class="b">☐</td><td class="t"></td></tr><tr><td>6. ay</td><td>Altılı karma · III</td><td class="b">☐</td><td class="t"></td></tr><tr><td>6. ay</td><td>OPA (ağızdan polio) · I</td><td class="b">☐</td><td class="t"></td></tr><tr><td>9. ay</td><td>KKK · Ek doz</td><td class="b">☐</td><td class="t"></td></tr><tr><td>12. ay</td><td>KPA · Rapel</td><td class="b">☐</td><td class="t"></td></tr><tr><td>12. ay</td><td>KKK · I</td><td class="b">☐</td><td class="t"></td></tr><tr><td>12. ay</td><td>Suçiçeği · I</td><td class="b">☐</td><td class="t"></td></tr><tr><td>18. ay</td><td>Altılı karma · Rapel</td><td class="b">☐</td><td class="t"></td></tr><tr><td>18. ay</td><td>OPA · II</td><td class="b">☐</td><td class="t"></td></tr><tr><td>18. ay</td><td>Hep-A · I</td><td class="b">☐</td><td class="t"></td></tr><tr><td>24. ay</td><td>Hep-A · II</td><td class="b">☐</td><td class="t"></td></tr><tr><td>48. ay</td><td>DaBT-İPA · Rapel</td><td class="b">☐</td><td class="t"></td></tr><tr><td>48. ay</td><td>KKK · II</td><td class="b">☐</td><td class="t"></td></tr><tr><td>48. ay</td><td>Suçiçeği · II</td><td class="b">☐</td><td class="t"></td></tr><tr><td>13 yaş</td><td>Td · Rapel</td><td class="b">☐</td><td class="t"></td></tr><tr><td>Özel</td><td>Rotavirüs (Rotarix / RotaTeq) · doz sayısı: ___</td><td class="b">☐</td><td class="t"></td></tr><tr><td>Özel</td><td>RSV antikoru (Beyfortus)</td><td class="b">☐</td><td class="t"></td></tr><tr><td>Özel</td><td>Meningokok ACWY (Nimenrix, Menveo…) · doz sayısı: ___</td><td class="b">☐</td><td class="t"></td></tr><tr><td>Özel</td><td>Meningokok B (Bexsero) · doz sayısı: ___</td><td class="b">☐</td><td class="t"></td></tr><tr><td>Özel</td><td>HPV (Gardasil 9) · doz sayısı: ___</td><td class="b">☐</td><td class="t"></td></tr><tr><td>Özel</td><td>Grip (Vaxigrip, Influvac, Fluarix) · bu sezon</td><td class="b">☐</td><td class="t"></td></tr></tbody></table>
     <p class="ft">14 Nisan 2025'ten önce beşli karma ve ayrı Hep-B ile aşılanmaya başlamış çocuklarda önceki dozlar bu şekilde kayıtlı olabilir; devam dozları altılı karmayla tamamlanır. Aynı satıra işaretleyin. Anne HBsAg pozitifse 1. ay sonunda ek tekli Hep-B yapılır; tarihini Doğum satırının yanına yazın. Bilgilendirme amaçlıdır; kesin planı aile hekiminiz yapar.</p>
   </section>
-<footer>
-  <div class="fnav">
-    <ul>
-      <li><a href="../#araclar">Klinik araçlar</a></li>
-      <li><a href="../ahurapor/">AHU Rapor</a></li>
-      <li><a href="../dokuntulu-hastaliklar/">Döküntülü hastalıklar</a></li>
-    </ul>
-    <ul>
-      <li><a href="https://www.youtube.com/@emindoktorcom" target="_blank" rel="noopener">YouTube</a></li>
-      <li><a href="https://www.instagram.com/emindoktorcom" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a href="https://linktr.ee/emindoktor" target="_blank" rel="noopener" lang="en">Linktree</a></li>
-    </ul>
-  </div>
-  <span class="big" aria-hidden="true">emindoktor</span>
-  <div class="ed" id="editor">
+<footer class="s-foot">
+  <div class="s-wrap">
+    <div class="s-cols">
+      <div><h2>Klinik araçlar</h2><ul><li><a href="../asi-takvimi/">Aşı takvimi</a></li><li><a href="../ahurapor/">AHU Rapor</a></li><li><a href="../dokuntulu-hastaliklar/">Döküntülü hastalıklar</a></li></ul></div>
+      <div><h2>Eğitim</h2><ul><li><a href="../#hipnoz">Hipnoz eğitimi</a></li><li><a href="../#yayinlar">Yayınlar</a></li></ul></div>
+      <div><h2>Hakkımda</h2><ul><li><a href="../#ben-kimim">Ben kimim</a></li><li><a href="https://orcid.org/0000-0001-9587-4496" target="_blank" rel="noopener">ORCID</a></li></ul></div>
+      <div><h2>Takip</h2><ul><li><a href="https://www.youtube.com/@emindoktorcom" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/emindoktorcom" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@emindoktorcom" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://linktr.ee/emindoktor" target="_blank" rel="noopener" lang="en">Linktree</a></li></ul></div>
+    </div>
+    <div class="s-ed" id="editor">
     <p><b>Hazırlayan ve site editörü:</b> Dr. Öğr. Üyesi Muhammed Emin Göktepe, aile hekimliği uzmanı · <a href="mailto:muhammedemingoktepe@trabzon.edu.tr">muhammedemingoktepe@trabzon.edu.tr</a> · <a href="mailto:drmeg38@gmail.com">drmeg38@gmail.com</a> (yedek)</p>
-    <p><b>Sayfa son güncelleme:</b> 11 Aralık 2026 · Hatalı ya da eskimiş bir bilgi mi gördünüz? <a href="mailto:muhammedemingoktepe@trabzon.edu.tr?cc=drmeg38@gmail.com&amp;subject=A%C5%9F%C4%B1%20takvimi%20d%C3%BCzeltme%20bildirimi">Düzeltme bildirin</a> (lütfen çocuğunuzun ya da kendinizin sağlık bilgisini yazmayın)</p>
+    <p><b>Sayfa son güncelleme:</b> 25 Aralık 2026 · Hatalı ya da eskimiş bir bilgi mi gördünüz? <a href="mailto:muhammedemingoktepe@trabzon.edu.tr?cc=drmeg38@gmail.com&amp;subject=A%C5%9F%C4%B1%20takvimi%20d%C3%BCzeltme%20bildirimi">Düzeltme bildirin</a> (lütfen çocuğunuzun ya da kendinizin sağlık bilgisini yazmayın)</p>
     <p>Reklam ya da izleme çerezi kullanılmaz; ziyaretler Cloudflare Web Analytics ile adsız ve toplu sayılır. Plana girdiğiniz bilgiler sunucuya gönderilmez.</p>
+    </div>
+    <div class="s-legal"><span>Bilgilendirme amaçlıdır; güncel takvim için asi.saglik.gov.tr ve aile hekiminiz.</span><span>© 2026 emindoktor.com</span></div>
   </div>
-  <div class="legal"><span>Bilgilendirme amaçlıdır; güncel takvim için asi.saglik.gov.tr ve aile hekiminiz.</span><span>© 2026 emindoktor.com</span></div>
 </footer>
 
 <script>
